@@ -10,6 +10,7 @@
 - carabineros.json  ENUSC: evaluación del trabajo de Carabineros (6 aspectos) y presencia en el barrio,
               con el reparto completo de respuestas y el IC de cada categoría.
 - serie_enusc.json  serie regional larga ENUSC 2008-2025 (base interanual del INE, 102 comunas históricas).
+- homicidios.json  víctimas de homicidio consumado (informe oficial): por región y año, y por comuna del último año.
 - ine.json    estadísticas policiales anuales del INE por región (denuncias, detenciones, víctimas).
 - territorios.json, delitos_catalogo.json, meta.json, chile.topojson (copias).
 """
@@ -204,6 +205,24 @@ def serie_enusc() -> dict:
     }
 
 
+def homicidios() -> dict:
+    """homicidios.json: regiones[cut] = víctimas por año (cut 0 = país); comunas[cut] = víctimas del año comunal.
+
+    Las comunas que no aparecen tuvieron cero víctimas ese año (el informe solo lista las que tuvieron).
+    """
+    r = read("homicidios_region_anio")
+    c = read("homicidios_comuna_anio")
+    anios = list(range(int(r.anio.min()), int(r.anio.max()) + 1))
+    t = r.pivot(index="cut_region", columns="anio", values="victimas").reindex(columns=anios)
+    if t.isna().any().any():
+        raise ValueError("homicidios: faltan años en alguna región")
+    regiones = {str(int(cut)): [int(v) for v in fila] for cut, fila in t.iterrows()}
+    regiones["0"] = [int(v) for v in t.sum()]
+    anio_c = int(c.anio.max())
+    return {"anios": anios, "regiones": regiones, "anio_comunal": anio_c,
+            "comunas": {str(int(x.cut_comuna)): int(x.victimas) for x in c[c.anio == anio_c].itertuples()}}
+
+
 def main() -> None:
     DEST.mkdir(parents=True, exist_ok=True)
     d = read("delitos_comuna_mes")
@@ -243,6 +262,7 @@ def main() -> None:
 
     (DEST / "carabineros.json").write_text(json.dumps(carabineros(), ensure_ascii=False, separators=(",", ":")))
     (DEST / "ine.json").write_text(json.dumps(ine(), ensure_ascii=False, separators=(",", ":")))
+    (DEST / "homicidios.json").write_text(json.dumps(homicidios(), ensure_ascii=False, separators=(",", ":")))
     (DEST / "serie_enusc.json").write_text(json.dumps(serie_enusc(), ensure_ascii=False, separators=(",", ":")))
 
     for f in ("territorios.json", "delitos_catalogo.json", "meta.json"):

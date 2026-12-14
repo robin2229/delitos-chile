@@ -1,0 +1,15 @@
+{
+ "fuente": "homicidios",
+ "archivos": {
+  "informe 2025": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://www.fiscaliadechile.cl/sites/default/files/2026-03/Informe%20de%20vi%CC%81ctimas%20de%20homicidios%20consumados%202025_VF.pdf",
+    "bytes": 2641695,
+    "sha256": "610b676ecfda34fb891ca534d16e316e0160f03d98bef73a5ef9a81c8e48d1e2",
+    "ruta": "data/raw/homicidios/2026-12-14/informe_homicidios_2025.pdf"
+   }
+  ]
+ }
+}

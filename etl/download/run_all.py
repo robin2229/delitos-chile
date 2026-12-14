@@ -27,7 +27,7 @@ def huella() -> dict:
 
 def main() -> int:
     antes = huella()
-    pasos = [["bcn.py"], ["ine.py"]] + ([] if "--sin-cead" in sys.argv else [["cead.py"]])
+    pasos = [["bcn.py"], ["ine.py"], ["homicidios.py"]] + ([] if "--sin-cead" in sys.argv else [["cead.py"]])
     errores = []
     for p in pasos:
         print(f"== {p[0]}", flush=True)

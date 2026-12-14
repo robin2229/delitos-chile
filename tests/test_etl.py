@@ -344,3 +344,16 @@ def test_serie_enusc_regional():
     web = json.loads((OUT.parent.parent / "web" / "public" / "data" / "serie_enusc.json").read_text())
     assert len(web["anios"]) == 18 and web["quiebre"] == 2023
     assert web["valores"]["PAD"]["8"][web["anios"].index(2014)] is None
+
+
+def test_homicidios_informe_oficial():
+    r = read("homicidios_region_anio")
+    c = read("homicidios_comuna_anio")
+    pais = r.groupby("anio").victimas.sum()
+    # Totales nacionales del Informe Nacional de Víctimas de Homicidios Consumados 2025 (Tabla 1).
+    assert pais.to_dict() == {2018: 845, 2019: 924, 2020: 1115, 2021: 906, 2022: 1330, 2023: 1249, 2024: 1209, 2025: 1091}
+    assert r.cut_region.nunique() == 16
+    anio = c.anio.max()
+    assert c.victimas.sum() == pais[anio], "las comunas suman el total nacional del año comunal"
+    v = c.set_index("cut_comuna").victimas
+    assert v[13201] == 46 and v[13101] == 44 and v[13112] == 40  # Puente Alto, Santiago, La Pintana

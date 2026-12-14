@@ -295,3 +295,15 @@ describe("Serie larga ENUSC", () => {
     for (const ind of S.indicadores) expect(Object.keys(S.valores[ind.id]).length).toBe(17);
   });
 });
+
+describe("Homicidios (informe oficial)", () => {
+  const H = JSON.parse(readFileSync(new URL("../public/data/homicidios.json", import.meta.url), "utf8"));
+  it("las tasas regionales calzan con la Tabla 2 del informe (misma población base 2017)", () => {
+    const k = H.anios.indexOf(2025);
+    // Tabla 2, 2025: Arica 10,6; RM 6,2; Ñuble 2,9; Biobío 5,7; país 5,4.
+    for (const [cut, esperado] of [[15, 10.6], [13, 6.2], [16, 2.9], [8, 5.7], [0, 5.4]] as const) {
+      const t = (H.regiones[String(cut)][k] / poblacionAnio(cubo, comunasDe(cubo, cut), 2025)) * 1e5;
+      expect(Math.abs(t - esperado)).toBeLessThan(0.1);
+    }
+  });
+});

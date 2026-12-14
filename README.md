@@ -7,6 +7,8 @@ por región y comuna.
 
 - Python 3.9+ con un entorno virtual: `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`
 - Node 18+ (el paso de geometrías usa `npx mapshaper`)
+- `pdftotext` de poppler (`brew install poppler`): lee el informe oficial de homicidios. Cada año hay que agregar la URL del
+  informe nuevo en `etl/download/homicidios.py`.
 
 ## Actualizar los datos
 

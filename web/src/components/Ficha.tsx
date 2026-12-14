@@ -183,6 +183,8 @@ export default function Ficha({ datos, estado, r, cut, nombre, tema, enComparado
 
       <BloqueCarabineros datos={datos} cut={cut} cutReg={esComuna ? cutReg : cut} esComuna={esComuna} regionNombre={regionNombre ?? ""} nombre={nombre} tema={tema} />
 
+      <BloqueHomicidios datos={datos} cut={cut} cutReg={cutReg} esComuna={esComuna} nombre={nombre} regionNombre={regionNombre ?? ""} tema={tema} />
+
       <BloqueIne datos={datos} cutReg={cutReg} esComuna={esComuna} regionNombre={regionNombre ?? ""} tema={tema} />
 
       <p className="ficha-pob">Población estimada: {fmt.entero(v.poblacion)} (INE, base {datos.meta.poblacion.base}).</p>
@@ -418,6 +420,9 @@ function BloqueCarabineros({ datos, cut, cutReg, esComuna, regionNombre, nombre,
 }
 
 const CUT_NUBLE = 16;
+/** Nombre de región que cabe como etiqueta al final de una línea (el gráfico corta sobre 12 caracteres). */
+const ABREVIATURAS: Record<string, string> = { Metropolitana: "RM", "Arica y Parinacota": "Arica y P." };
+const rotuloRegion = (corto: string | undefined) => (corto ? ABREVIATURAS[corto] ?? corto : "Región");
 const CUT_BIOBIO = 8;
 
 function BloqueSerieEnusc({ datos, cutReg, esComuna, regionNombre, tema }: { datos: Datos; cutReg: number; esComuna: boolean; regionNombre: string; tema: Tema }) {
@@ -436,7 +441,7 @@ function BloqueSerieEnusc({ datos, cutReg, esComuna, regionNombre, tema }: { dat
   const min = conDato.reduce((m, x) => (valor(x.e)! < valor(m.e)! ? x : m));
   const max = conDato.reduce((m, x) => (valor(x.e)! > valor(m.e)! ? x : m));
   const fin = reg[ultimo];
-  const corto = datos.cubo.regiones.find((r) => r.cut === cutReg)?.corto ?? "Región";
+  const corto = rotuloRegion(datos.cubo.regiones.find((r) => r.cut === cutReg)?.corto);
 
   return (
     <section className="ficha-bloque">
@@ -498,6 +503,75 @@ function BloqueSerieEnusc({ datos, cutReg, esComuna, regionNombre, tema }: { dat
         </table>
         {poco.length > 0 && <p className="ficha-nota">* Estimación poco fiable.</p>}
       </details>
+    </section>
+  );
+}
+
+function BloqueHomicidios({ datos, cut, cutReg, esComuna, nombre, regionNombre, tema }: { datos: Datos; cut: number; cutReg: number; esComuna: boolean; nombre: string; regionNombre: string; tema: Tema }) {
+  const H = datos.homicidios;
+  const { cubo, catalogo } = datos;
+  const series = useMemo(() => {
+    const idxR = comunasDe(cubo, cutReg), idxP = comunasDe(cubo, 0);
+    const tasa = (v: number[], idx: number[]) => H.anios.map((a, i) => (v[i] / poblacionAnio(cubo, idx, a)) * 1e5);
+    const cead = casosAnuales(cubo, serieMensual(cubo, catalogo, "g101", idxR), H.anios);
+    return { reg: tasa(H.regiones[String(cutReg)], idxR), pais: tasa(H.regiones["0"], idxP), cead };
+  }, [H, cubo, catalogo, cutReg]);
+  const k = H.anios.length - 1;
+  const anio = H.anios[k];
+  const vReg = H.regiones[String(cutReg)][k];
+  const neutro = tema === "oscuro" ? "#a3aab2" : "#59616a";
+  const corto = rotuloRegion(cubo.regiones.find((r) => r.cut === cutReg)?.corto);
+  // Comuna: víctimas del año del informe comunal (0 si no aparece en la lista).
+  const ac = H.anio_comunal;
+  const vCom = esComuna ? H.comunas[String(cut)] ?? 0 : null;
+  const pobCom = esComuna ? poblacionAnio(cubo, comunasDe(cubo, cut), ac) : 0;
+  const tCom = vCom !== null ? (vCom / pobCom) * 1e5 : null;
+  const cead = series.cead[k];
+
+  return (
+    <section className="ficha-bloque">
+      <h3>Víctimas de homicidio</h3>
+      <p className="ficha-nota">
+        Cifra oficial de víctimas de homicidio consumado (informe del Centro para la Prevención de Homicidios, validado por el
+        Ministerio Público). Cuenta personas fallecidas, no casos policiales.
+      </p>
+      <dl className="ficha-kpi">
+        {vCom !== null && (
+          <div>
+            <dt>{nombre} en {ac}</dt>
+            <dd>{fmt.entero(vCom)} {vCom === 1 ? "víctima" : "víctimas"}</dd>
+            <p className="ficha-comp">{fmt.tasa(tCom!)} por 100.000 hab.</p>
+            {vCom < 10 && vCom > 0 && <p className="ficha-comp">Con tan pocos casos, la tasa cambia mucho de un año a otro.</p>}
+          </div>
+        )}
+        <div>
+          <dt>{esComuna ? regionNombre : nombre} en {anio}</dt>
+          <dd>{fmt.entero(vReg)} víctimas</dd>
+          <p className="ficha-comp">{fmt.tasa(series.reg[k])} por 100.000 hab.; país {fmt.tasa(series.pais[k])}</p>
+          {k > 0 && <p className="ficha-comp">{fmt.entero(H.regiones[String(cutReg)][k - 1])} en {anio - 1}</p>}
+        </div>
+      </dl>
+      <Descargable titulo={`Tasa de víctimas de homicidio consumado: ${esComuna ? regionNombre : nombre} y el país, ${H.anios[0]}–${anio}`}
+        subtitulo="Víctimas por cada 100.000 habitantes"
+        fuente={`Fuente: Informe Nacional de Víctimas de Homicidios Consumados ${anio} (Centro para la Prevención de Homicidios y Delitos Violentos, Observatorio de Homicidios; validado por el Ministerio Público). Población: INE.`} tema={tema}>
+        <Lineas
+          series={[
+            { id: "r", nombre: corto, valores: series.reg, color: SERIES[tema][0] },
+            { id: "p", nombre: "País", valores: series.pais, color: neutro, trazo: "guiones" },
+          ]}
+          desde={0} porAnio={1} leyenda etiqueta={(j) => String(H.anios[j])} anio={(j) => H.anios[j]} esEnero={() => true}
+          formato={fmt.tasa}
+          titulo={`Tasa de víctimas de homicidio consumado por 100.000 habitantes en la ${regionNombre || nombre} y el país, ${H.anios[0]} a ${anio}`}
+        />
+      </Descargable>
+      {cead !== null && (
+        <p className="enusc-frase">
+          En {anio}, el CEAD registra {fmt.entero(cead)} casos policiales de homicidio y femicidio en {esComuna ? `la ${regionNombre}` : nombre};
+          el informe oficial cuenta {fmt.entero(vReg)} víctimas. No calzan porque un caso puede tener varias víctimas o cambiar de
+          calificación durante la investigación.
+        </p>
+      )}
+      {esComuna && <p className="ficha-nota">Por comuna solo hay cifras de {ac}; la serie es regional.</p>}
     </section>
   );
 }

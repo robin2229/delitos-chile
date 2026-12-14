@@ -53,6 +53,17 @@ export default function Acerca({ datos }: { datos: Datos }) {
         </li>
       </ul>
 
+      <h4>Víctimas de homicidio</h4>
+      <p>
+        La ficha muestra también la cifra oficial de víctimas de homicidio consumado, del Informe Nacional de Víctimas de
+        Homicidios Consumados que elabora el Centro para la Prevención de Homicidios y Delitos Violentos (Subsecretaría de
+        Prevención del Delito) con datos del Observatorio de Homicidios, validados por el Ministerio Público. Cuenta personas
+        fallecidas, no casos policiales: un caso puede tener varias víctimas y se recalifica durante el proceso penal. Por eso
+        no calza con "Homicidios" del CEAD. Hay datos por región desde 2018 y por comuna solo del último informe. Las tasas
+        del sitio usan la misma población que el resto (INE, base {m.poblacion.base}), así que pueden diferir en un decimal de
+        las del informe.
+      </p>
+
       <h4>Cambios en las series</h4>
       <p>
         Algunas cifras cambian por razones que no son la delincuencia: leyes que crean delitos, categorías que el CEAD dejó de usar
@@ -127,6 +138,8 @@ export default function Acerca({ datos }: { datos: Datos }) {
         <dd>Versiones {anios}. Revisado el {fecha(m.enusc?.verificado)}.</dd>
         <dt>Estadísticas policiales (INE)</dt>
         <dd>Años {m.ine_policiales?.anios.join(" a ")}. Revisado el {fecha(m.ine_policiales?.verificado)}.</dd>
+        <dt>Víctimas de homicidio</dt>
+        <dd>Años {m.homicidios?.anios.join(" a ")}; por comuna, {m.homicidios?.anio_comunal}. Revisado el {fecha(m.homicidios?.verificado)}.</dd>
         <dt>Población (INE)</dt>
         <dd>Proyecciones base {m.poblacion.base}. Revisado el {fecha(m.poblacion.verificado)}.</dd>
         <dt>Límites comunales (BCN)</dt>

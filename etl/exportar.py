@@ -67,6 +67,9 @@ def main() -> None:
                       **fecha_descarga("ine_poblacion", r"comunas")},
         "ine_policiales": {"anios": [int(x) for x in read("ine_regional_anual").anio.agg(["min", "max"])],
                            **fecha_descarga("ine_policiales", r"\.xlsx?$")},
+        "homicidios": {"anios": [int(x) for x in read("homicidios_region_anio").anio.agg(["min", "max"])],
+                       "anio_comunal": int(read("homicidios_comuna_anio").anio.max()),
+                       **fecha_descarga("homicidios")},
         "geo": {"fuente": "BCN", **fecha_descarga("bcn_geo", "comunas"),
                 "sin_poligono": sorted(set(t.cut_comuna) - _cuts_geo())},
     }

@@ -11,7 +11,7 @@ export interface NotaSerie {
 }
 
 export const NOTAS_SERIE: NotaSerie[] = [
-  { delito: 10101, texto: "Homicidios: son casos policiales (denuncias y detenciones), no víctimas. La cifra oficial de víctimas de homicidio consumado viene de otro informe, de la Subsecretaría de Prevención del Delito y la Fiscalía (1.091 víctimas en 2025)." },
+  { delito: 10101, texto: "Homicidios: son casos policiales (denuncias y detenciones), no víctimas. La cifra oficial de víctimas de homicidio consumado viene de otro informe y aparece más abajo en la ficha." },
   { delito: 10102, texto: "Femicidios: es un delito desde fines de 2010 (Ley 20.480); no hay casos antes de 2011." },
   { delito: 10203, texto: "Acosos sexuales: el acoso sexual en espacios públicos es delito desde 2019 (Ley 21.153); no hay casos antes." },
   { delito: 20102, texto: "Robo violento de vehículo motorizado: es delito desde 2019 (Ley 21.170) y el CEAD lo registra desde 2020; antes esos casos se contaban como otros robos con violencia, así que no se compara con años anteriores." },

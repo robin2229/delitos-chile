@@ -47,6 +47,7 @@ export interface Meta {
   poblacion: { base: string; verificado?: string };
   geo: { sin_poligono: number[]; verificado?: string };
   ine_policiales?: { anios: [number, number]; verificado?: string };
+  homicidios?: { anios: [number, number]; anio_comunal: number; verificado?: string };
   enusc?: { tabulados?: Record<string, { comunas: number }>; verificado?: string };
   [k: string]: unknown;
 }
@@ -98,6 +99,14 @@ export interface SerieEnusc {
   valores: Record<string, Record<string, (Estimacion | null)[]>>;
 }
 
+/** Víctimas de homicidio consumado (informe oficial): regiones[cut] por año (cut 0 = país); comunas del año comunal. */
+export interface Homicidios {
+  anios: number[];
+  regiones: Record<string, number[]>;
+  anio_comunal: number;
+  comunas: Record<string, number>; // las comunas que no aparecen tuvieron 0 víctimas
+}
+
 export interface Datos {
   cubo: Cubo;
   catalogo: Familia[];
@@ -107,6 +116,7 @@ export interface Datos {
   ine: Ine;
   carabineros: Carabineros;
   serieEnusc: SerieEnusc;
+  homicidios: Homicidios;
   comunasGeo: FeatureCollection<Geometry, Props>;
   regionesGeo: FeatureCollection<Geometry, Props>;
   sinDemarcarGeo: FeatureCollection<Geometry, Props>;
@@ -121,7 +131,7 @@ async function json<T>(f: string): Promise<T> {
 }
 
 export async function cargarDatos(): Promise<Datos> {
-  const [indice, bin, catalogo, busqueda, meta, percepcion, ine, carabineros, serieEnusc, topo] = await Promise.all([
+  const [indice, bin, catalogo, busqueda, meta, percepcion, ine, carabineros, serieEnusc, homicidios, topo] = await Promise.all([
     json<Omit<Cubo, "casos">>("cubo.json"),
     fetch(url("casos.bin")).then((r) => {
       if (!r.ok) throw new Error(`No se pudo cargar casos.bin (${r.status})`);
@@ -134,6 +144,7 @@ export async function cargarDatos(): Promise<Datos> {
     json<Ine>("ine.json"),
     json<Carabineros>("carabineros.json"),
     json<SerieEnusc>("serie_enusc.json"),
+    json<Homicidios>("homicidios.json"),
     json<Topology>("chile.topojson"),
   ]);
   const casos = new Uint16Array(bin);
@@ -149,6 +160,7 @@ export async function cargarDatos(): Promise<Datos> {
     percepcion,
     ine,
     serieEnusc,
+    homicidios,
     carabineros,
     comunasGeo: capa("comunas"),
     regionesGeo: capa("regiones"),
