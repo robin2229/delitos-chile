@@ -42,6 +42,20 @@ Todo se regenera con `python etl/run_all.py` desde `data/raw/`. La llave territo
 - `delitos_catalogo.json`: árbol familia → grupo → delito.
 - `meta.json`: cobertura y fechas de descarga de cada fuente (sección "Acerca de los datos").
 
+## Datos que publica el sitio (`web/public/data/`, generados por `etl/web.py`)
+
+- `casos.bin` + `cubo.json`: cubo denso Uint16 [comuna][delito][mes] de casos CEAD y sus índices
+  (orden de comunas y delitos, primer y último mes, población por año).
+- `percepcion.json`: solo los indicadores ENUSC que son proporciones con intervalo de confianza
+  (`indicadores[]` con `comparable` entre 2023 y 2025); `valores[año][indicador][cut] = [valor, ic_inf, ic_sup, calidad]`
+  con calidad `f` fiable, `p` poco fiable, `n` no fiable, `c` cero muestral; `sae` es la estimación experimental
+  para comunas fuera de la muestra (no se pinta en el mapa).
+- `territorios.json`, `delitos_catalogo.json`, `meta.json` y `chile.topojson`, copiados de `data/processed`.
+
+El front calcula todo lo demás (tasas, variaciones, tasa móvil de 12 meses, rankings, desglose por delito)
+desde el cubo, en `web/src/calc.ts`. Vistas: mapa con ficha, ranking, comparador (hasta 4 territorios),
+percepción vs. casos y "Acerca de los datos"; cada una descarga su tabla en CSV (`;`, coma decimal).
+
 ## Geometrías (`data/processed/geo/chile.topojson`)
 
 Capas `comunas` (345, propiedad `cut_comuna`), `regiones` (16, `cut_region`) y `sin_demarcar` (Campo de Hielo Sur).

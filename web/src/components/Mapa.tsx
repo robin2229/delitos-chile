@@ -1,11 +1,10 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import maplibregl, { type LngLatBoundsLike, type Map as MLMap, type MapGeoJSONFeature } from "maplibre-gl";
 import type { Feature, Geometry, Position } from "geojson";
 import type { Datos, Props } from "../data";
-import type { Metrica, Nivel, Valor } from "../calc";
-import { POBLACION_PEQUENA } from "../calc";
+import type { Nivel } from "../calc";
 import { MAPA, type Tema } from "../colores";
-import * as fmt from "../formato";
+import { OPACIDAD_ATENUADA } from "./Leyenda";
 
 export const CHILE_CONTINENTAL: LngLatBoundsLike = [[-76.2, -56.1], [-66.0, -17.4]];
 
@@ -17,12 +16,11 @@ export interface Enfoque {
 interface PropsMapa {
   datos: Datos;
   nivel: Nivel;
-  metrica: Metrica;
   tema: Tema;
   colores: string[];
   clase: (cut: number) => number | null;
-  valores: Map<number, Valor>;
-  nombres: Map<number, { nombre: string; region?: string }>;
+  atenuado: (cut: number) => boolean; // estimación poco fiable: se pinta con opacidad baja
+  tip: (cut: number) => ReactNode; // contenido del tooltip (null: sin tooltip)
   seleccion: number | null;
   enfoque: Enfoque | null;
   onSeleccionar: (cut: number | null) => void;
@@ -41,7 +39,8 @@ function bbox(f: Feature<Geometry>): [[number, number], [number, number]] {
   return [[x0, y0], [x1, y1]];
 }
 
-/** Índice de color por territorio → expresión de MapLibre sobre el feature-state "c". */
+/** Índice de color por territorio → expresión de MapLibre sobre el feature-state "c".
+ *  Sin dato va como -1: to-number(null) da 0 y lo pintaría como la primera clase. */
 function pintura(colores: string[], sinDato: string) {
   const expr: unknown[] = ["match", ["to-number", ["feature-state", "c"], -1]];
   colores.forEach((c, i) => expr.push(i, c));
@@ -66,7 +65,7 @@ export default function Mapa(p: PropsMapa) {
       style: { version: 8, sources: {}, layers: [{ id: "fondo", type: "background", paint: { "background-color": t.fondo } }] },
       bounds: CHILE_CONTINENTAL,
       fitBoundsOptions: { padding: 24 },
-      attributionControl: { compact: true, customAttribution: "Límites: BCN. Datos: CEAD" },
+      attributionControl: { compact: true, customAttribution: "Límites: BCN. Datos: CEAD e INE" },
       dragRotate: false,
       pitchWithRotate: false,
       maxZoom: 13,
@@ -80,7 +79,10 @@ export default function Mapa(p: PropsMapa) {
       m.addSource("hielo", { type: "geojson", data: d.sinDemarcarGeo });
       m.addLayer({ id: "hielo", type: "fill", source: "hielo", paint: { "fill-color": t.hielo } });
       for (const s of ["comunas", "regiones"] as const) {
-        m.addLayer({ id: `${s}-relleno`, type: "fill", source: s, paint: { "fill-color": t.sinDato } });
+        m.addLayer({ id: `${s}-relleno`, type: "fill", source: s, paint: {
+          "fill-color": t.sinDato,
+          "fill-opacity": ["case", ["boolean", ["feature-state", "a"], false], OPACIDAD_ATENUADA, 1],
+        } });
         m.addLayer({ id: `${s}-borde`, type: "line", source: s, paint: { "line-color": t.borde, "line-width": s === "comunas" ? 0.5 : 1 } });
       }
       // Límite regional siempre visible como referencia.
@@ -152,10 +154,10 @@ export default function Mapa(p: PropsMapa) {
       : ["regiones", p.datos.regionesGeo, "cut_region"] as const;
     for (const f of geo.features) {
       const cut = (f.properties as Props)[campo]!;
-      m.setFeatureState({ source: fuente, id: cut }, { c: p.clase(cut) });
+      m.setFeatureState({ source: fuente, id: cut }, { c: p.clase(cut) ?? -1, a: p.atenuado(cut) });
     }
     m.setPaintProperty(`${fuente}-relleno`, "fill-color", pintura(p.colores, t.sinDato));
-  }, [p.clase, p.colores, p.nivel, p.tema, p.datos, listo]);
+  }, [p.clase, p.atenuado, p.colores, p.nivel, p.tema, p.datos, listo]);
 
   // Colores de cromo al cambiar de tema.
   useEffect(() => {
@@ -190,6 +192,7 @@ export default function Mapa(p: PropsMapa) {
     if (!m || !listo || !p.enfoque) return;
     const cut = p.enfoque.cut;
     if (cut === 0) {
+      m.resize();
       m.fitBounds(CHILE_CONTINENTAL, { padding: 24, duration: 600 });
       return;
     }
@@ -197,28 +200,19 @@ export default function Mapa(p: PropsMapa) {
     const campo = cut < 100 ? "cut_region" : "cut_comuna";
     const f = geo.features.find((x) => (x.properties as Props)[campo] === cut);
     if (!f) return;
+    m.resize(); // el mapa pudo estar oculto (otra vista) hasta este mismo render
     const reduccion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     m.fitBounds(bbox(f), { padding: 64, maxZoom: 10, duration: reduccion ? 0 : 900 });
   }, [p.enfoque, listo, p.datos]);
 
-  const v = tip ? p.valores.get(tip.cut) : undefined;
-  const n = tip ? p.nombres.get(tip.cut) : undefined;
+  const contenido = tip ? p.tip(tip.cut) : null;
   const ancho = div.current?.clientWidth ?? 0;
   return (
     <div className="mapa">
       <div ref={div} className="mapa-lienzo" role="application" aria-label="Mapa de Chile por comuna; use el buscador o la lista de regiones para navegar con teclado" />
-      {tip && v && n && (
+      {tip && contenido && (
         <div className="tip" style={{ left: Math.min(tip.x + 14, ancho - 250), top: tip.y + 14 }} role="status">
-          <strong>{n.nombre}</strong>
-          {n.region && <span className="tip-region">{n.region}</span>}
-          <dl>
-            <dt>Casos</dt><dd>{fmt.entero(v.casos)}</dd>
-            <dt>Tasa</dt><dd>{fmt.tasa(v.tasa)}</dd>
-            <dt>Variación</dt><dd>{fmt.pct(v.variacion)}</dd>
-          </dl>
-          {v.poblacion < POBLACION_PEQUENA && p.metrica === "tasa" && (
-            <span className="tip-nota">Menos de {fmt.entero(POBLACION_PEQUENA)} habitantes: la tasa varía mucho con pocos casos.</span>
-          )}
+          {contenido}
         </div>
       )}
     </div>

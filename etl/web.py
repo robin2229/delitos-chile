@@ -5,6 +5,8 @@
               navegador calcula cualquier combinación de período × delito × territorio.
 - cubo.json   índices del cubo: orden de comunas y delitos, primer y último mes, población
               por comuna y año, regiones.
+- percepcion.json  indicadores ENUSC (proporciones con IC) por año, indicador y territorio,
+              más la estimación SAE experimental para comunas fuera de la muestra.
 - territorios.json, delitos_catalogo.json, meta.json, chile.topojson (copias).
 """
 from __future__ import annotations
@@ -17,6 +19,65 @@ import numpy as np
 from lib import OUT, ROOT, read
 
 DEST = ROOT / "web" / "public" / "data"
+
+# Indicadores ENUSC que muestra el sitio. Solo los que el INE publica como una proporción con
+# intervalo de confianza en comuna, región y país: sumar categorías (p. ej. "bueno" + "muy bueno")
+# daría un valor sin error estándar conocido. `categoria` elige la fila cuando el tabulado de ese
+# año viene desagregado por respuesta. `comparable`: el INE mantiene la pregunta entre 2023 y 2025
+# (ver enusc_meta.json → mismo_titulo_2023_2025) y la medida es la misma.
+INDICADORES = [
+    ("PCOS", "Se siente inseguro caminando de noche", "persona", {}, False),
+    ("PADC", "Cree que la delincuencia aumentó en su comuna", "persona", {}, True),
+    ("PADB", "Cree que la delincuencia aumentó en su barrio", "persona", {}, True),
+    ("PAD", "Cree que la delincuencia aumentó en el país", "persona", {}, True),
+    ("PED", "Cree que será víctima de un delito en los próximos 12 meses", "persona", {}, False),
+    ("VH_DC", "Hogares víctimas de algún delito en el último año", "hogar", {}, True),
+    ("DEN_VHDC", "Hogares víctimas que denunciaron", "hogar", {}, True),
+    ("P_INCIVILIDADES_7", "Dice que en su barrio siempre hay balaceras o disparos", "persona", {2025: "Siempre"}, False),
+    ("P_DESORDENES_4", "Dice que en su barrio siempre hay consumo de alcohol o drogas en la calle", "persona", {2025: "Siempre"}, False),
+]
+CALIDAD = {"fiable": "f", "poco_fiable": "p", "no_fiable": "n", "cero_muestral": "c"}
+
+
+def percepcion() -> dict:
+    """percepcion.json: valores[año][indicador][cut] = [valor, ic_inf, ic_sup, calidad] (pct, 1 decimal).
+
+    cut 0 = país, < 100 = región, resto = comuna. Las comunas fuera de la muestra no aparecen.
+    Incluye la estimación experimental SAE (victimización por delitos violentos, por comuna).
+    """
+    p = read("percepcion_territorio")
+    r1 = lambda x: None if x != x else round(float(x), 1)  # noqa: E731 (NaN → None)
+    indicadores, valores = [], {}
+    for cod, nombre, unidad, cats, comparable in INDICADORES:
+        sub = p[p.indicador == cod]
+        anios = sorted(int(a) for a in sub.anio.unique())
+        if not anios:
+            raise ValueError(f"percepcion: {cod} no está en percepcion_territorio")
+        preguntas = {}
+        for a in anios:
+            s = sub[sub.anio == a]
+            s = s[s.categoria == cats[a]] if a in cats else s[s.categoria.isna()]
+            if s.empty or s[s.nivel == "pais"].empty:
+                raise ValueError(f"percepcion: {cod} {a} sin fila de país (categoría {cats.get(a)})")
+            if s.duplicated(["nivel", "cut"]).any():
+                raise ValueError(f"percepcion: {cod} {a} tiene filas duplicadas por territorio")
+            preguntas[str(a)] = s.titulo.iloc[0] + (f" (respuesta: {cats[a]})" if a in cats else "")
+            valores.setdefault(str(a), {})[cod] = {
+                str(int(x.cut)): [r1(x.valor_pct), r1(x.ic_inf), r1(x.ic_sup), CALIDAD[x.calidad]]
+                for x in s.itertuples()
+            }
+        indicadores.append({"id": cod, "nombre": nombre, "unidad": unidad, "anios": anios,
+                            "comparable": comparable, "pregunta": preguntas})
+    sae = read("enusc_comunal_experimental")
+    return {
+        "indicadores": indicadores,
+        "valores": valores,
+        "sae": {
+            "anio": int(sae.anio.iloc[0]),
+            "nombre": "Hogares víctimas de delitos violentos (estimación experimental)",
+            "valores": {str(int(x.cut_comuna)): [r1(x.valor_pct), r1(x.ic_inf), r1(x.ic_sup)] for x in sae.itertuples()},
+        },
+    }
 
 
 def main() -> None:
@@ -53,6 +114,8 @@ def main() -> None:
                      for r in regiones.itertuples()],
     }
     (DEST / "cubo.json").write_text(json.dumps(indice, ensure_ascii=False, separators=(",", ":")))
+
+    (DEST / "percepcion.json").write_text(json.dumps(percepcion(), ensure_ascii=False, separators=(",", ":")))
 
     for f in ("territorios.json", "delitos_catalogo.json", "meta.json"):
         shutil.copy(OUT / "json" / f, DEST / f)

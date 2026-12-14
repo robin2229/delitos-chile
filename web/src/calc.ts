@@ -176,3 +176,72 @@ export function serieMensual(c: Cubo, catalogo: Familia[], delito: string, comun
     }
   return out;
 }
+
+/** Índices (en el orden del cubo) de las comunas de un territorio: comuna, región o país (0). */
+export function comunasDe(c: Cubo, cut: number): number[] {
+  if (cut === 0) return c.comunas.map((_, i) => i);
+  if (cut < 100) return c.region_de_comuna.flatMap((r, i) => (r === cut ? [i] : []));
+  const i = c.comunas.indexOf(cut);
+  return i >= 0 ? [i] : [];
+}
+
+/**
+ * Tasa por 100.000 hab. de los 12 meses que terminan en cada mes (null en los primeros 11).
+ * Suaviza la estacionalidad y se lee igual que la tasa anual.
+ */
+export function tasaMovil(c: Cubo, mensual: number[], comunasIdx: number[]): (number | null)[] {
+  const pobAnio = c.anios_poblacion.map((_, k) => comunasIdx.reduce((s, ci) => s + c.poblacion[ci][k], 0));
+  const out: (number | null)[] = new Array(mensual.length).fill(null);
+  let suma = 0;
+  for (let t = 0; t < mensual.length; t++) {
+    suma += mensual[t] - (t >= 12 ? mensual[t - 12] : 0);
+    if (t < 11) continue;
+    const k = c.anios_poblacion.indexOf(mesDeIdx(c, t)[0]);
+    const pob = pobAnio[k >= 0 ? k : pobAnio.length - 1];
+    out[t] = pob > 0 ? (suma / pob) * 1e5 : null;
+  }
+  return out;
+}
+
+export interface Parte {
+  sel: string; // selector del árbol ("f…", "g…", "d…")
+  nombre: string;
+  casos: number;
+  actual: boolean; // es la selección vigente (cuando se muestran sus hermanos)
+}
+
+/** Selectores hijos para el desglose: qué partes componen la selección actual. */
+function hijos(sel: string, catalogo: Familia[]): { sels: string[]; actual?: string } {
+  const delitosDeGrupo = (g: Familia["grupos"][number]) => g.delitos.map((d) => `d${d.codigo}`);
+  if (sel === "todos") return { sels: catalogo.map((f) => `f${f.codigo}`) };
+  if (sel === "robos")
+    return { sels: catalogo.flatMap((f) => f.grupos.filter((g) => GRUPOS_ROBO.includes(g.codigo)).flatMap(delitosDeGrupo)) };
+  const cod = Number(sel.slice(1));
+  for (const f of catalogo) {
+    const grupos = () => (f.grupos.length > 1 ? f.grupos.map((g) => `g${g.codigo}`) : delitosDeGrupo(f.grupos[0]));
+    if (sel[0] === "f" && f.codigo === cod) return { sels: grupos() };
+    for (const g of f.grupos) {
+      if (sel[0] === "g" && g.codigo === cod)
+        return g.delitos.length > 1 ? { sels: delitosDeGrupo(g) } : { sels: grupos(), actual: sel };
+      if (sel[0] === "d" && g.delitos.some((d) => d.codigo === cod))
+        return g.delitos.length > 1 ? { sels: delitosDeGrupo(g), actual: sel } : { sels: grupos(), actual: f.grupos.length > 1 ? `g${g.codigo}` : sel };
+    }
+  }
+  return { sels: [] };
+}
+
+/** Casos del período por cada parte de la selección (o por sus hermanas), de mayor a menor. */
+export function desglose(c: Cubo, catalogo: Familia[], sel: string, comunasIdx: number[], f: Pick<Filtro, "desde" | "hasta">): Parte[] {
+  const i0 = Math.max(0, idxMes(c, f.desde));
+  const i1 = Math.min(c.meses - 1, idxMes(c, f.hasta));
+  const idx = new Map(c.delitos.map((d, i) => [d, i]));
+  const { sels, actual } = hijos(sel, catalogo);
+  return sels
+    .map((s) => {
+      const dis = delitosDe(s, catalogo).map((d) => idx.get(d)!);
+      let casos = 0;
+      for (const ci of comunasIdx) casos += sumar(c, ci, dis, i0, i1);
+      return { sel: s, nombre: nombreDelito(s, catalogo), casos, actual: s === actual };
+    })
+    .sort((a, b) => b.casos - a.casos);
+}

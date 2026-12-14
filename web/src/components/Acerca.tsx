@@ -1,0 +1,94 @@
+import type { Datos } from "../data";
+import * as fmt from "../formato";
+
+const fecha = (iso?: string) => {
+  if (!iso) return "sin fecha";
+  const [a, m, d] = iso.slice(0, 10).split("-").map(Number);
+  return `${d} de ${fmt.MESES[m - 1]} de ${a}`;
+};
+
+/** Notas metodológicas y fechas de cada fuente. */
+export default function Acerca({ datos }: { datos: Datos }) {
+  const m = datos.meta;
+  const [ua, um] = m.cead.ultimo_mes.split("-").map(Number);
+  const anios = Object.keys(m.enusc?.tabulados ?? {}).join(" y ");
+
+  return (
+    <article className="vista vista-acerca" aria-labelledby="acerca-titulo">
+      <h2 id="acerca-titulo">Acerca de los datos</h2>
+
+      <h3>Casos policiales (CEAD)</h3>
+      <p>
+        El mapa, el ranking y el comparador usan los casos policiales que publica el Centro de Estudios y Análisis del Delito (CEAD)
+        de la Subsecretaría de Prevención del Delito: denuncias que reciben Carabineros y la PDI, más las detenciones en flagrancia.
+        Hay datos por comuna y mes desde {fmt.MESES[0]} de {m.cead.primer_mes.slice(0, 4)} hasta {fmt.MESES[um - 1]} de {ua}.
+      </p>
+      <ul>
+        <li>
+          Un caso policial no es lo mismo que un delito ocurrido. Muchos delitos no se denuncian (la "cifra negra"), y eso cambia
+          según el delito y el lugar. La encuesta ENUSC mide esa diferencia: vea la ficha de cada comuna.
+        </li>
+        <li>
+          El CEAD clasifica por tipo de delito, no por objeto robado: por eso no hay un filtro de "celulares" o "autos" salvo cuando
+          el delito lo indica (robo de vehículo motorizado, por ejemplo).
+        </li>
+        <li>
+          "Todos los robos" reúne los robos violentos (con violencia o intimidación, por sorpresa) y los robos con fuerza (en
+          vivienda, en lugar no habitado, de vehículos y de objetos de vehículos). No incluye hurtos ni robos frustrados.
+        </li>
+        <li>
+          La tasa es el número de casos del período por cada 100.000 habitantes, con la población proyectada por el INE (base {m.poblacion.base}).
+          En comunas con menos de 5.000 habitantes, pocos casos mueven mucho la tasa: el ranking permite excluirlas.
+        </li>
+        <li>
+          La variación compara con el mismo período un año antes. Queda "sin base" si ese período tuvo cero casos.
+        </li>
+        <li>
+          Al cruzar los totales anuales con las denuncias que publica el INE (Carabineros y PDI), el CEAD resulta algo mayor
+          porque suma las detenciones en flagrancia y usa otra fecha de registro. Son fuentes con definiciones distintas.
+        </li>
+      </ul>
+
+      <h3>Percepción y victimización (ENUSC)</h3>
+      <p>
+        La Encuesta Nacional Urbana de Seguridad Ciudadana (ENUSC) del INE pregunta a personas y hogares cómo perciben la
+        delincuencia y si fueron víctimas. Por comuna existe en {anios}, para una muestra de {m.enusc?.tabulados?.["2025"]?.comunas ?? 136} comunas.
+      </p>
+      <ul>
+        <li>Es una encuesta urbana: no representa a la población rural.</li>
+        <li>
+          Cada valor tiene margen de error. La ficha muestra el intervalo de confianza de 95 % y la calificación de calidad del INE.
+          En el mapa, las estimaciones poco o no fiables se pintan atenuadas; en el gráfico de percepción, con puntos huecos.
+        </li>
+        <li>
+          Las comunas fuera de la muestra aparecen en gris como "sin datos de encuesta". Nunca se estiman valores a partir de
+          comunas vecinas.
+        </li>
+        <li>
+          Algunas preguntas cambiaron entre 2023 y 2025 (por ejemplo, la inseguridad al caminar de noche pasó de "por la calle" a
+          "por su barrio"). En esos casos el sitio muestra los dos años pero avisa que no son comparables.
+        </li>
+        <li>
+          La victimización de hogares por delitos violentos de {datos.percepcion.sae.anio} es una estimación experimental del INE
+          (estimación para áreas pequeñas) y se rotula como tal.
+        </li>
+      </ul>
+
+      <h3>Fechas de actualización</h3>
+      <dl className="acerca-fechas">
+        <dt>Casos policiales (CEAD)</dt>
+        <dd>Hasta {fmt.MESES[um - 1]} de {ua}. Revisado el {fecha(m.cead.verificado)}.</dd>
+        <dt>Encuesta ENUSC (INE)</dt>
+        <dd>Versiones {anios}. Revisado el {fecha(m.enusc?.verificado)}.</dd>
+        <dt>Población (INE)</dt>
+        <dd>Proyecciones base {m.poblacion.base}. Revisado el {fecha(m.poblacion.verificado)}.</dd>
+        <dt>Límites comunales (BCN)</dt>
+        <dd>Revisado el {fecha(m.geo.verificado)}.</dd>
+      </dl>
+      <p className="vista-nota">
+        Las fuentes se revisan cada semana y el sitio se actualiza solo cuando alguna publica datos nuevos. El código y la
+        documentación de cada fuente están en el repositorio del proyecto.
+      </p>
+    </article>
+  );
+}

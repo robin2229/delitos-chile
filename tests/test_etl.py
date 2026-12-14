@@ -260,3 +260,26 @@ def test_json_front():
     meta = json.loads((j / "meta.json").read_text())
     assert meta["geo"]["sin_poligono"] == [ANTARTICA]
     assert {"cead", "enusc", "poblacion", "ine_policiales"} <= set(meta)
+
+
+def test_percepcion_web_solo_proporciones_con_intervalo():
+    """El sitio usa indicadores ENUSC con valor e IC en comuna, región y país, sin imputar comunas."""
+    import web
+
+    d = web.percepcion()
+    for ind in d["indicadores"]:
+        for a in ind["anios"]:
+            vals = d["valores"][str(a)][ind["id"]]
+            assert "0" in vals, (ind["id"], a)
+            assert sum(1 for c in vals if int(c) >= 1000) == 136, (ind["id"], a)
+            assert sum(1 for c in vals if 0 < int(c) < 100) == 16, (ind["id"], a)
+            for v, lo, hi, q in vals.values():
+                assert q in "fpnc"
+                if v is not None and lo is not None and hi is not None:
+                    assert lo - 0.05 <= v <= hi + 0.05, (ind["id"], a, v, lo, hi)
+    # Solo se declaran comparables los que el INE mantuvo con el mismo título.
+    import json
+    meta = json.loads((web.OUT / "enusc_meta.json").read_text())
+    for ind in d["indicadores"]:
+        if ind["comparable"]:
+            assert ind["id"] in meta["mismo_titulo_2023_2025"]

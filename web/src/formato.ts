@@ -7,7 +7,7 @@ export const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "ju
 const MESES_CORTOS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
 
 export const entero = (n: number) => nf0.format(n);
-export const tasa = (n: number) => (n >= 100 ? nf0.format(n) : nf1.format(n));
+export const tasa = (n: number) => (n >= 100 || n === 0 ? nf0.format(n) : nf1.format(n));
 export const pct = (p: number | null) => (p === null ? "sin base" : `${p > 0 ? "+" : p < 0 ? "−" : ""}${nf1.format(Math.abs(p * 100))} %`);
 
 export const pctEntero = (p: number) => `${p > 0 ? "+" : p < 0 ? "−" : ""}${nf0.format(Math.abs(p * 100))} %`;
@@ -30,3 +30,7 @@ export const NOMBRE_METRICA: Record<Metrica, string> = {
   casos: "Casos policiales",
   variacion: "Variación respecto del mismo período del año anterior",
 };
+
+/** Porcentaje ya expresado en 0–100 (ENUSC), con un decimal. */
+export const porcentaje = (v: number) => `${nf1.format(v)} %`;
+export const intervalo = (a: number | null, b: number | null) => (a === null || b === null ? "sin intervalo" : `${nf1.format(a)} a ${nf1.format(b)} %`);

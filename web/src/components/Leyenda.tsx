@@ -1,14 +1,19 @@
-import type { Escala, Metrica } from "../calc";
-import * as fmt from "../formato";
+import type { Escala } from "../calc";
+
+export interface Extra {
+  color: string;
+  texto: string;
+  atenuado?: boolean; // muestra el color con la misma opacidad baja que usa el mapa
+}
 
 interface Props {
   escala: Escala;
   coloresClase: string[]; // un color por clase, el mismo arreglo que usa el mapa
-  sinDato: string;
-  metrica: Metrica;
+  formato: (v: number) => string;
   titulo: string;
   subtitulo: string;
-  haySinDato: boolean;
+  extras: Extra[];
+  nota?: string;
 }
 
 /** Colores por clase: con menos de 7 clases se reparten a lo largo de toda la rampa. */
@@ -18,12 +23,13 @@ export function coloresPorClase(escala: Escala, rampa: string[]): string[] {
   return Array.from({ length: n }, (_, k) => rampa[Math.round((k * (rampa.length - 1)) / Math.max(1, n - 1))]);
 }
 
-/** Leyenda de clases: cada muestra con su rango. Cuantiles para casos y tasa; cortes fijos para la variación. */
-export default function Leyenda({ escala, coloresClase, sinDato, metrica, titulo, subtitulo, haySinDato }: Props) {
+export const OPACIDAD_ATENUADA = 0.4;
+
+/** Leyenda de clases: cada muestra con su rango, más las entradas especiales (sin datos, poco fiable). */
+export default function Leyenda({ escala, coloresClase, formato, titulo, subtitulo, extras, nota }: Props) {
   const c = escala.cortes;
   const n = c.length + 1;
-  const f = (v: number) => (metrica === "variacion" ? fmt.pctEntero(v) : fmt.valor(metrica, v));
-  const rango = (k: number) => (k === 0 ? `menos de ${f(c[0])}` : k === n - 1 ? `${f(c[k - 1])} o más` : `${f(c[k - 1])} a ${f(c[k])}`);
+  const rango = (k: number) => (k === 0 ? `menos de ${formato(c[0])}` : k === n - 1 ? `${formato(c[k - 1])} o más` : `${formato(c[k - 1])} a ${formato(c[k])}`);
 
   return (
     <figure className="leyenda" aria-label="Leyenda del mapa">
@@ -38,13 +44,14 @@ export default function Leyenda({ escala, coloresClase, sinDato, metrica, titulo
             {c.length === 0 ? "todos iguales" : rango(k)}
           </li>
         ))}
-        {haySinDato && (
-          <li>
-            <i style={{ background: sinDato }} />
-            {metrica === "variacion" ? "sin casos el año anterior" : "sin datos"}
+        {extras.map((x) => (
+          <li key={x.texto}>
+            <i style={{ background: x.color, opacity: x.atenuado ? OPACIDAD_ATENUADA : 1 }} />
+            {x.texto}
           </li>
-        )}
+        ))}
       </ol>
+      {nota && <p className="leyenda-nota">{nota}</p>}
     </figure>
   );
 }

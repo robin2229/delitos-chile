@@ -1,28 +1,61 @@
-import type { Metrica, Valor } from "../calc";
-import { POBLACION_PEQUENA } from "../calc";
+import { useMemo } from "react";
+import type { Datos } from "../data";
+import { comunasDe, desglose, idxMes, mesDeIdx, nombreDelito, POBLACION_PEQUENA, ranking, serieMensual, tasaMovil, type calcular, type Valor } from "../calc";
+import type { Estado } from "../url";
+import { SERIES, type Tema } from "../colores";
 import * as fmt from "../formato";
+import { anioDe, estimacion, indicador, NOMBRE_CALIDAD, valorUsable } from "../percepcion";
+import { Barras, Lineas, type Serie } from "./graficos";
 
 interface Props {
+  datos: Datos;
+  estado: Estado;
+  r: ReturnType<typeof calcular>;
+  cut: number;
   nombre: string;
-  region?: string;
-  esComuna: boolean;
-  valor: Valor;
-  regionValor?: Valor;
-  pais: Valor;
-  rankNacional?: number;
-  totalNacional: number;
-  rankRegional?: number;
-  totalRegional?: number;
-  metrica: Metrica;
-  delito: string;
-  periodo: string;
-  sinPoligono: boolean;
+  tema: Tema;
+  enComparador: boolean;
+  comparadorLleno: boolean;
+  onComparar: () => void;
   onCerrar: () => void;
 }
 
-/** Ficha básica del territorio. El desglose, la serie mensual y las comparaciones llegan en la fase 4. */
-export default function Ficha(p: Props) {
-  const v = p.valor;
+/** Indicadores ENUSC que la ficha muestra siempre (más el elegido en el mapa, si es otro). */
+const CLAVE_ENUSC = ["PCOS", "PADC", "VH_DC"];
+const ANIOS_ANTES = 4; // la serie arranca 4 años antes del período elegido
+
+export default function Ficha({ datos, estado, r, cut, nombre, tema, enComparador, comparadorLleno, onComparar, onCerrar }: Props) {
+  const { cubo, catalogo } = datos;
+  const esComuna = cut >= 1000;
+  const ci = esComuna ? cubo.comunas.indexOf(cut) : -1;
+  const cutReg = esComuna ? cubo.region_de_comuna[ci] : cut;
+  const regionNombre = cubo.regiones.find((x) => x.cut === cutReg)?.nombre;
+  const v: Valor | undefined = esComuna ? r.comunas[ci] : r.regiones.find((x) => x.cut === cut);
+  const regionValor = esComuna ? r.regiones.find((x) => x.cut === cutReg) : undefined;
+
+  const i0 = Math.max(0, idxMes(cubo, estado.desde));
+  const i1 = Math.min(cubo.meses - 1, idxMes(cubo, estado.hasta));
+  const desde = Math.max(0, i0 - ANIOS_ANTES * 12);
+
+  const series = useMemo(() => {
+    const idx = comunasDe(cubo, cut);
+    const mensual = serieMensual(cubo, catalogo, estado.delito, idx);
+    const propia = tasaMovil(cubo, mensual, idx);
+    const reg = esComuna ? tasaMovil(cubo, serieMensual(cubo, catalogo, estado.delito, comunasDe(cubo, cutReg)), comunasDe(cubo, cutReg)) : null;
+    const todas = comunasDe(cubo, 0);
+    const pais = tasaMovil(cubo, serieMensual(cubo, catalogo, estado.delito, todas), todas);
+    return { mensual, propia, reg, pais };
+  }, [cubo, catalogo, estado.delito, cut, cutReg, esComuna]);
+
+  const partes = useMemo(() => desglose(cubo, catalogo, estado.delito, comunasDe(cubo, cut), estado), [cubo, catalogo, estado.delito, estado.desde, estado.hasta, cut]);
+
+  if (!v) return null;
+  const rk = ranking(esComuna ? r.comunas : r.regiones, estado.metrica);
+  const mismos = esComuna ? r.comunas.filter((_, i) => cubo.region_de_comuna[i] === cutReg) : [];
+  const rkReg = esComuna ? ranking(mismos, estado.metrica) : undefined;
+  const nombreRanking = estado.metrica === "casos" ? "casos" : estado.metrica === "tasa" ? "tasa" : "variación";
+  const delito = nombreDelito(estado.delito, catalogo);
+  const etiquetaMes = (i: number) => fmt.mesCorto(mesDeIdx(cubo, i));
   const comparar = (o: Valor | undefined, quien: string) =>
     o && o.tasa > 0 ? (
       <p className="ficha-comp">
@@ -32,18 +65,34 @@ export default function Ficha(p: Props) {
         ({fmt.tasa(o.tasa)})
       </p>
     ) : null;
-  const nombreRanking = p.metrica === "casos" ? "casos" : p.metrica === "tasa" ? "tasa" : "variación";
+
+  const neutro = tema === "oscuro" ? "#a3aab2" : "#59616a";
+  const lineasTasa: Serie[] = [
+    { id: "t", nombre, valores: series.propia, color: SERIES[tema][0] },
+    ...(series.reg ? [{ id: "r", nombre: "Región", valores: series.reg, color: neutro, trazo: "guiones" as const }] : []),
+    { id: "p", nombre: "País", valores: series.pais, color: neutro },
+  ];
+  const totalPartes = partes.reduce((s, x) => s + x.casos, 0);
+  const sinPoligono = datos.meta.geo.sin_poligono.includes(cut);
+  // Con la capa de percepción en el mapa, ese bloque va primero.
+  const percepcion = <BloquePercepcion datos={datos} estado={estado} cut={cut} cutReg={esComuna ? cutReg : 0} esComuna={esComuna} />;
 
   return (
     <section className="ficha" aria-labelledby="ficha-titulo">
       <header>
         <div>
-          <h2 id="ficha-titulo">{p.nombre}</h2>
-          {p.region && <p className="ficha-region">{p.region}</p>}
+          <h2 id="ficha-titulo">{nombre}</h2>
+          {esComuna && regionNombre && <p className="ficha-region">{regionNombre}</p>}
         </div>
-        <button type="button" className="cerrar" onClick={p.onCerrar} aria-label="Cerrar ficha">×</button>
+        <button type="button" className="cerrar" onClick={onCerrar} aria-label="Cerrar ficha">×</button>
       </header>
-      <p className="ficha-contexto">{p.delito}, {p.periodo}</p>
+      <p className="ficha-contexto">{delito}, {fmt.periodo(estado.desde, estado.hasta)}</p>
+      <button type="button" className="boton-secundario" onClick={onComparar} disabled={!enComparador && comparadorLleno}
+        aria-pressed={enComparador}>
+        {enComparador ? "Quitar del comparador" : comparadorLleno ? "Comparador lleno (4)" : "Agregar al comparador"}
+      </button>
+
+      {estado.capa === "enusc" && percepcion}
 
       <dl className="ficha-kpi">
         <div>
@@ -53,24 +102,22 @@ export default function Ficha(p: Props) {
         <div>
           <dt>Tasa por 100.000 hab.</dt>
           <dd>{fmt.tasa(v.tasa)}</dd>
-          {comparar(p.regionValor, "la región")}
-          {comparar(p.pais, "el país")}
+          {comparar(regionValor, "la región")}
+          {comparar(r.pais, "el país")}
         </div>
         <div>
           <dt>Respecto del año anterior</dt>
           <dd className={v.variacion === null ? "" : v.variacion > 0 ? "alza" : "baja"}>{fmt.pct(v.variacion)}</dd>
           {v.casosAnterior !== null && <p className="ficha-comp">{fmt.entero(v.casosAnterior)} casos en el mismo período</p>}
         </div>
-        {p.rankNacional !== undefined && (
+        {rk.has(cut) && (
           <div>
             <dt>Lugar por {nombreRanking}</dt>
             <dd>
-              {p.rankNacional} de {p.totalNacional}
-              <span className="ficha-sub">{p.esComuna ? " comunas del país" : " regiones"}</span>
+              {rk.get(cut)} de {rk.size}
+              <span className="ficha-sub">{esComuna ? " comunas del país" : " regiones"}</span>
             </dd>
-            {p.rankRegional !== undefined && (
-              <p className="ficha-comp">{p.rankRegional} de {p.totalRegional} en su región</p>
-            )}
+            {rkReg?.has(cut) && <p className="ficha-comp">{rkReg.get(cut)} de {rkReg.size} en su región</p>}
           </div>
         )}
       </dl>
@@ -80,8 +127,117 @@ export default function Ficha(p: Props) {
           Tiene unos {fmt.entero(v.poblacion)} habitantes. Con tan poca población, unos pocos casos mueven mucho la tasa.
         </p>
       )}
-      {p.sinPoligono && <p className="aviso">Esta comuna no tiene límite en el mapa de la BCN, por eso no aparece dibujada.</p>}
-      <p className="ficha-pob">Población estimada: {fmt.entero(v.poblacion)} (INE, base 2017).</p>
+      {sinPoligono && <p className="aviso">Esta comuna no tiene límite en el mapa de la BCN, por eso no aparece dibujada.</p>}
+
+      <section className="ficha-bloque">
+        <h3>Casos por mes</h3>
+        <p className="ficha-nota">El período elegido va sombreado.</p>
+        <Lineas
+          series={[{ id: "c", nombre: "Casos", valores: series.mensual, color: SERIES[tema][0] }]}
+          desde={desde} banda={[i0, i1]} etiqueta={etiquetaMes}
+          anio={(i) => mesDeIdx(cubo, i)[0]} esEnero={(i) => mesDeIdx(cubo, i)[1] === 1}
+          formato={fmt.entero} titulo={`Casos por mes de ${delito} en ${nombre}`}
+        />
+      </section>
+
+      <section className="ficha-bloque">
+        <h3>Tasa de los últimos 12 meses</h3>
+        <p className="ficha-nota">Casos de cada 12 meses por 100.000 habitantes, comparada con {esComuna ? "la región y " : ""}el país.</p>
+        <Lineas
+          series={lineasTasa} desde={Math.max(11, desde)} leyenda etiqueta={etiquetaMes}
+          anio={(i) => mesDeIdx(cubo, i)[0]} esEnero={(i) => mesDeIdx(cubo, i)[1] === 1}
+          formato={fmt.tasa} titulo={`Tasa móvil de 12 meses de ${delito} en ${nombre}, su región y el país`}
+        />
+      </section>
+
+      {partes.length > 1 && (
+        <section className="ficha-bloque">
+          <h3>Por tipo de delito</h3>
+          <p className="ficha-nota">
+            Casos en el período{partes.some((x) => x.actual) ? "; en negrita, el delito elegido entre los de su grupo" : ""}.
+          </p>
+          <Barras
+            titulo={`Casos por tipo de delito en ${nombre}`}
+            items={partes.map((x) => ({
+              clave: x.sel, nombre: x.nombre, valor: x.casos, destacada: x.actual,
+              texto: `${fmt.entero(x.casos)} (${totalPartes ? fmt.entero((x.casos / totalPartes) * 100) : 0} %)`,
+            }))}
+          />
+        </section>
+      )}
+
+      {estado.capa !== "enusc" && percepcion}
+
+      <p className="ficha-pob">Población estimada: {fmt.entero(v.poblacion)} (INE, base {datos.meta.poblacion.base}).</p>
+    </section>
+  );
+}
+
+function BloquePercepcion({ datos, estado, cut, cutReg, esComuna }: { datos: Datos; estado: Estado; cut: number; cutReg: number; esComuna: boolean }) {
+  const P = datos.percepcion;
+  const ids = [...CLAVE_ENUSC];
+  if (estado.capa === "enusc" && !ids.includes(estado.indicador)) ids.push(estado.indicador);
+  const enMuestra = P.indicadores.some((ind) => ind.anios.some((a) => estimacion(P, ind.id, a, cut)));
+  // Fuera de la muestra se muestran los valores de su región, rotulados como tales (nunca se imputa).
+  const fuente = enMuestra ? cut : cutReg;
+
+  const vic = (a: number) => valorUsable(estimacion(P, "VH_DC", a, fuente));
+  const den = (a: number) => valorUsable(estimacion(P, "DEN_VHDC", a, fuente));
+  const ultimo = indicador(P, "VH_DC").anios.at(-1)!;
+  const sae = esComuna ? P.sae.valores[String(cut)] : undefined;
+
+  return (
+    <section className="ficha-bloque">
+      <h3>Percepción y victimización</h3>
+      <p className="ficha-nota">
+        Encuesta ENUSC del INE: es urbana y tiene margen de error.{" "}
+        {!enMuestra && esComuna && "Esta comuna no está en la muestra comunal; se muestran los valores de su región."}
+      </p>
+      <ul className="enusc">
+        {ids.map((id) => {
+          const ind = indicador(P, id);
+          const a = anioDe(ind, estado.anioEnusc);
+          const e = estimacion(P, id, a, fuente);
+          const val = valorUsable(e);
+          const reg = fuente !== cutReg && cutReg ? valorUsable(estimacion(P, id, a, cutReg)) : null;
+          const pais = valorUsable(estimacion(P, id, a, 0));
+          const previo = ind.anios.filter((x) => x < a).at(-1);
+          const vPrev = previo ? valorUsable(estimacion(P, id, previo, fuente)) : null;
+          return (
+            <li key={id}>
+              <span className="enusc-nombre">{ind.nombre}</span>
+              <span className="enusc-valor">{val === null ? "sin dato" : fmt.porcentaje(val)}</span>
+              <span className="enusc-detalle">
+                {a}{e && e[3] !== "f" ? `, estimación ${NOMBRE_CALIDAD[e[3]]}` : ""}
+                {e && val !== null ? `. Intervalo de 95 %: ${fmt.intervalo(e[1], e[2])}` : ""}
+              </span>
+              <span className="enusc-detalle">
+                {reg !== null && `Región ${fmt.porcentaje(reg)}. `}
+                {pais !== null && fuente !== 0 && `País ${fmt.porcentaje(pais)}.`}
+              </span>
+              {previo && vPrev !== null && (
+                <span className="enusc-detalle">
+                  {ind.comparable
+                    ? `En ${previo}: ${fmt.porcentaje(vPrev)}.`
+                    : `En ${previo}: ${fmt.porcentaje(vPrev)}, con otra pregunta; no es comparable.`}
+                </span>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+      {vic(ultimo) !== null && den(ultimo) !== null && (
+        <p className="enusc-frase">
+          En {ultimo}, el {fmt.porcentaje(vic(ultimo)!)} de los hogares {enMuestra || !esComuna ? "" : "de la región "}fue víctima de algún
+          delito y, de esos hogares, el {fmt.porcentaje(den(ultimo)!)} lo denunció. Los casos policiales solo cuentan lo denunciado.
+        </p>
+      )}
+      {sae && (
+        <p className="ficha-nota">
+          {P.sae.nombre}, {P.sae.anio}: {fmt.porcentaje(sae[0])} (intervalo {fmt.intervalo(sae[1], sae[2])}).
+          Es un dato experimental del INE.
+        </p>
+      )}
     </section>
   );
 }

@@ -1,17 +1,16 @@
-import type { Familia } from "../data";
-import type { Mes, Metrica, Nivel } from "../calc";
+import type { Familia, IndicadorEnusc } from "../data";
+import type { Mes } from "../calc";
+import type { Estado } from "../url";
 import { MESES } from "../formato";
+import { anioDe } from "../percepcion";
 
 interface Props {
   catalogo: Familia[];
+  indicadores: IndicadorEnusc[];
   inicio: Mes;
   fin: Mes;
-  desde: Mes;
-  hasta: Mes;
-  delito: string;
-  metrica: Metrica;
-  nivel: Nivel;
-  onCambio: (c: Partial<{ desde: Mes; hasta: Mes; delito: string; metrica: Metrica; nivel: Nivel }>) => void;
+  estado: Estado;
+  onCambio: (c: Partial<Estado>) => void;
 }
 
 const igual = (a: Mes, b: Mes) => a[0] === b[0] && a[1] === b[1];
@@ -50,13 +49,44 @@ function SelectorMes({ etiqueta, valor, inicio, fin, onCambio }: { etiqueta: str
   );
 }
 
-export default function Filtros(p: Props) {
+/** Selector de indicador ENUSC y año (solo los años en que existe el indicador). */
+function FiltroEnusc({ indicadores, estado, onCambio }: Pick<Props, "indicadores" | "estado" | "onCambio">) {
+  const ind = indicadores.find((i) => i.id === estado.indicador) ?? indicadores[0];
+  const anio = anioDe(ind, estado.anioEnusc);
+  return (
+    <>
+      <label className="campo campo-ancho">
+        <span>Indicador de la encuesta</span>
+        <select value={ind.id} onChange={(e) => onCambio({ indicador: e.target.value })}>
+          {indicadores.map((i) => <option key={i.id} value={i.id}>{i.nombre}</option>)}
+        </select>
+      </label>
+      <fieldset className="segmentado">
+        <legend>Año de la encuesta</legend>
+        {ind.anios.map((a) => (
+          <label key={a}>
+            <input type="radio" name="anio-enusc" value={a} checked={anio === a} onChange={() => onCambio({ anioEnusc: a })} />
+            <span>{a}</span>
+          </label>
+        ))}
+      </fieldset>
+    </>
+  );
+}
+
+export default function Filtros(props: Props) {
+  const { estado: e, onCambio } = props;
+  const p = { ...props, desde: e.desde, hasta: e.hasta, delito: e.delito, metrica: e.metrica, nivel: e.nivel, onCambio };
   const ps = presets(p.inicio, p.fin);
+  const mapaPercepcion = e.vista === "mapa" && e.capa === "enusc";
+  const verMetrica = (e.vista === "mapa" && e.capa === "cead") || e.vista === "ranking";
+  const verNivel = e.vista === "mapa" || e.vista === "ranking";
   const actual = ps.find((x) => igual(x.desde, p.desde) && igual(x.hasta, p.hasta))?.id ?? "otro";
   const sangria = " ";
 
   return (
     <div className="filtros">
+      {!mapaPercepcion && (<>
       <label className="campo">
         <span>Período</span>
         <select
@@ -103,8 +133,23 @@ export default function Filtros(p: Props) {
           ))}
         </select>
       </label>
+      </>)}
 
-      <fieldset className="segmentado">
+      {e.vista === "mapa" && (
+        <fieldset className="segmentado">
+          <legend>El mapa muestra</legend>
+          {([["cead", "Casos policiales"], ["enusc", "Percepción (encuesta)"]] as const).map(([v, n]) => (
+            <label key={v}>
+              <input type="radio" name="capa" value={v} checked={e.capa === v} onChange={() => onCambio({ capa: v })} />
+              <span>{n}</span>
+            </label>
+          ))}
+        </fieldset>
+      )}
+
+      {(mapaPercepcion || e.vista === "percepcion") && <FiltroEnusc indicadores={props.indicadores} estado={e} onCambio={onCambio} />}
+
+      {verMetrica && <fieldset className="segmentado">
         <legend>Mostrar</legend>
         {([["tasa", "Tasa"], ["casos", "Casos"], ["variacion", "Variación"]] as const).map(([v, n]) => (
           <label key={v}>
@@ -112,9 +157,9 @@ export default function Filtros(p: Props) {
             <span>{n}</span>
           </label>
         ))}
-      </fieldset>
+      </fieldset>}
 
-      <fieldset className="segmentado">
+      {verNivel && <fieldset className="segmentado">
         <legend>Ver por</legend>
         {([["comuna", "Comunas"], ["region", "Regiones"]] as const).map(([v, n]) => (
           <label key={v}>
@@ -122,7 +167,8 @@ export default function Filtros(p: Props) {
             <span>{n}</span>
           </label>
         ))}
-      </fieldset>
+      </fieldset>}
+
     </div>
   );
 }

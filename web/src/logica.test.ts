@@ -2,8 +2,10 @@
 // Las cifras de referencia se calcularon en Python sobre data/processed/delitos_comuna_mes.parquet.
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { calcular, delitosDe, escala, idxMes, mesDeIdx, ranking } from "./calc";
-import type { Cubo, EntradaBusqueda, Familia } from "./data";
+import { calcular, comunasDe, delitosDe, desglose, escala, idxMes, mesDeIdx, ranking, serieMensual, tasaMovil } from "./calc";
+import type { Cubo, EntradaBusqueda, Familia, Percepcion } from "./data";
+import { aCsv } from "./csv";
+import { anioDe, estimacion, indicador, valorUsable } from "./percepcion";
 import { buscar, norm } from "./search";
 import { escribirUrl, leerUrl, type Estado } from "./url";
 
@@ -13,6 +15,7 @@ const buf = readFileSync(new URL("casos.bin", dir));
 const cubo: Cubo = { ...leer("cubo.json"), casos: new Uint16Array(buf.buffer, buf.byteOffset, buf.byteLength / 2) };
 const catalogo: Familia[] = leer("delitos_catalogo.json");
 const busqueda: EntradaBusqueda[] = leer("territorios.json");
+const percepcion: Percepcion = leer("percepcion.json");
 const iStgo = cubo.comunas.indexOf(13101);
 
 describe("cubo y cálculo", () => {
@@ -105,13 +108,100 @@ describe("búsqueda", () => {
   });
 });
 
+describe("ficha y comparador", () => {
+  const f2025 = { desde: [2025, 1], hasta: [2025, 12] } as const;
+
+  it("territorios: comuna, región y país", () => {
+    expect(comunasDe(cubo, 13101)).toEqual([iStgo]);
+    expect(comunasDe(cubo, 13)).toHaveLength(52);
+    expect(comunasDe(cubo, 0)).toHaveLength(346);
+  });
+
+  it("desglose de robos en Santiago 2025: 8 delitos que suman el total (cifras del ETL)", () => {
+    const d = desglose(cubo, catalogo, "robos", [iStgo], { desde: [2025, 1], hasta: [2025, 12] });
+    expect(d).toHaveLength(8);
+    expect(d.reduce((s, x) => s + x.casos, 0)).toBe(21951);
+    expect(d[0]).toMatchObject({ sel: "d20201", casos: 9860 });
+    expect(d[1]).toMatchObject({ sel: "d20101", casos: 5818 });
+  });
+
+  it("desglose de un delito muestra a sus hermanos y marca el elegido", () => {
+    const g = catalogo.flatMap((f) => f.grupos).find((x) => x.delitos.length > 1)!;
+    const elegido = `d${g.delitos[1].codigo}`;
+    const d = desglose(cubo, catalogo, elegido, [iStgo], f2025 as never);
+    expect(d.map((x) => x.sel).sort()).toEqual(g.delitos.map((x) => `d${x.codigo}`).sort());
+    expect(d.filter((x) => x.actual).map((x) => x.sel)).toEqual([elegido]);
+  });
+
+  it("un delito único en su grupo (robo por sorpresa) se muestra entre los grupos de su familia", () => {
+    const d = desglose(cubo, catalogo, "d20201", [iStgo], f2025 as never);
+    expect(d.filter((x) => x.actual).map((x) => x.sel)).toEqual(["g202"]);
+    expect(d.every((x) => x.sel.startsWith("g"))).toBe(true);
+  });
+
+  it("desglose de todos los delitos: por familia, cuadra con el total del país", () => {
+    const todas = comunasDe(cubo, 0);
+    const d = desglose(cubo, catalogo, "todos", todas, { desde: [2025, 10], hasta: [2026, 9] });
+    expect(d.every((x) => x.sel.startsWith("f"))).toBe(true);
+    expect(d.reduce((s, x) => s + x.casos, 0)).toBe(1930971);
+  });
+
+  it("tasa móvil de 12 meses = casos de 12 meses / población del año", () => {
+    const m = serieMensual(cubo, catalogo, "robos", [iStgo]);
+    const t = tasaMovil(cubo, m, [iStgo]);
+    expect(t[10]).toBeNull();
+    const k = cubo.anios_poblacion.indexOf(2025);
+    expect(t[idxMes(cubo, [2025, 12])]).toBeCloseTo((21951 / cubo.poblacion[iStgo][k]) * 1e5, 6);
+  });
+});
+
+describe("percepción (ENUSC)", () => {
+  it("Santiago, inseguridad al caminar de noche 2025 coincide con el tabulado", () => {
+    expect(estimacion(percepcion, "PCOS", 2025, 13101)).toEqual([78.9, 74.7, 82.6, "f"]);
+    expect(valorUsable(estimacion(percepcion, "PCOS", 2025, 0))).toBe(65.5);
+  });
+
+  it("balaceras 2025 usa la respuesta \"siempre\"", () => {
+    expect(estimacion(percepcion, "P_INCIVILIDADES_7", 2025, 13101)?.[0]).toBe(2.2);
+  });
+
+  it("comunas fuera de la muestra no tienen valor (no se imputa)", () => {
+    const enMuestra = cubo.comunas.filter((c) => estimacion(percepcion, "PCOS", 2025, c));
+    expect(enMuestra.length).toBe(136);
+    expect(valorUsable(estimacion(percepcion, "PCOS", 2025, 12202))).toBeNull();
+  });
+
+  it("calidad poco fiable se conserva", () => {
+    expect(estimacion(percepcion, "PCOS", 2023, 6201)?.[3]).toBe("p");
+  });
+
+  it("año inexistente para el indicador cae en el último disponible", () => {
+    expect(anioDe(indicador(percepcion, "PED"), 2023)).toBe(2025);
+  });
+});
+
+describe("CSV", () => {
+  it("separador punto y coma, coma decimal y comillas cuando hace falta", () => {
+    expect(aCsv(["a", "b"], [[1.5, 'dice "hola"; chao'], [null, 1234567]])).toBe('a;b\r\n1,5;"dice ""hola""; chao"\r\n;1234567');
+  });
+});
+
 describe("URL", () => {
-  const base: Estado = { desde: [2025, 10], hasta: [2026, 9], delito: "robos", metrica: "tasa", nivel: "comuna", territorio: null };
+  const base: Estado = {
+    vista: "mapa", desde: [2025, 10], hasta: [2026, 9], delito: "robos", metrica: "tasa", nivel: "comuna", territorio: null,
+    capa: "cead", indicador: "PCOS", anioEnusc: 2025, comparar: [],
+  };
   it("ida y vuelta", () => {
     const e: Estado = { ...base, delito: "g601", metrica: "variacion", territorio: 13101 };
     expect(leerUrl(escribirUrl(e), base)).toEqual(e);
   });
-  it("ignora valores inválidos", () => {
-    expect(leerUrl("#m=foo&d=<x>&p=2025-13_2026-01", base)).toEqual(base);
+  it("ida y vuelta con vista, capa de percepción y comparador", () => {
+    const e: Estado = { ...base, vista: "comparar", capa: "enusc", indicador: "VH_DC", anioEnusc: 2023, comparar: [13101, 5101, 13] };
+    expect(escribirUrl(e)).toContain("c=13101,5101,13");
+    expect(leerUrl(escribirUrl(e), base)).toEqual(e);
+  });
+  it("ignora valores inválidos y limita el comparador a 4", () => {
+    expect(leerUrl("#m=foo&d=<x>&p=2025-13_2026-01&v=nada&capa=x&i=<b>", base)).toEqual(base);
+    expect(leerUrl("#c=1,2,2,3,4,5", base).comparar).toEqual([1, 2, 3, 4]);
   });
 });

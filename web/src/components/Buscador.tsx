@@ -5,10 +5,12 @@ import { buscar } from "../search";
 interface Props {
   entradas: EntradaBusqueda[];
   onElegir: (e: EntradaBusqueda) => void;
+  placeholder?: string;
+  limpiar?: boolean; // vaciar el campo después de elegir (para agregar varios)
 }
 
 /** Combobox accesible: flechas para moverse, Enter para elegir, Escape para cerrar. */
-export default function Buscador({ entradas, onElegir }: Props) {
+export default function Buscador({ entradas, onElegir, placeholder = "Buscar región o comuna", limpiar }: Props) {
   const [q, setQ] = useState("");
   const [abierto, setAbierto] = useState(false);
   const [activo, setActivo] = useState(0);
@@ -18,17 +20,17 @@ export default function Buscador({ entradas, onElegir }: Props) {
 
   const elegir = (e: EntradaBusqueda) => {
     onElegir(e);
-    setQ(e.nombre);
+    setQ(limpiar ? "" : e.nombre);
     setAbierto(false);
   };
 
   return (
     <div className="buscador">
-      <label htmlFor={`${id}-q`} className="visualmente-oculto">Buscar región o comuna</label>
+      <label htmlFor={`${id}-q`} className="visualmente-oculto">{placeholder}</label>
       <input
         id={`${id}-q`}
         type="search"
-        placeholder="Buscar región o comuna"
+        placeholder={placeholder}
         autoComplete="off"
         spellCheck={false}
         role="combobox"

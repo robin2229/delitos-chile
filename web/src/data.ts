@@ -44,18 +44,39 @@ export interface EntradaBusqueda {
 
 export interface Meta {
   cead: { ultimo_mes: string; primer_mes: string; descargado: string; verificado: string };
-  poblacion: { base: string };
-  geo: { sin_poligono: number[] };
+  poblacion: { base: string; verificado?: string };
+  geo: { sin_poligono: number[]; verificado?: string };
+  enusc?: { tabulados?: Record<string, { comunas: number }>; verificado?: string };
   [k: string]: unknown;
 }
 
 export type Props = { cut_comuna?: number; cut_region?: number };
+
+/** Calidad según la nota del INE: fiable, poco fiable, no fiable, cero muestral. */
+export type Calidad = "f" | "p" | "n" | "c";
+export type Estimacion = [valor: number | null, icInf: number | null, icSup: number | null, calidad: Calidad];
+
+export interface IndicadorEnusc {
+  id: string;
+  nombre: string;
+  unidad: "persona" | "hogar";
+  anios: number[];
+  comparable: boolean; // el INE mantiene la pregunta entre años
+  pregunta: Record<string, string>; // por año, texto del tabulado
+}
+
+export interface Percepcion {
+  indicadores: IndicadorEnusc[];
+  valores: Record<string, Record<string, Record<string, Estimacion>>>; // año → indicador → cut
+  sae: { anio: number; nombre: string; valores: Record<string, [number, number, number]> };
+}
 
 export interface Datos {
   cubo: Cubo;
   catalogo: Familia[];
   busqueda: EntradaBusqueda[];
   meta: Meta;
+  percepcion: Percepcion;
   comunasGeo: FeatureCollection<Geometry, Props>;
   regionesGeo: FeatureCollection<Geometry, Props>;
   sinDemarcarGeo: FeatureCollection<Geometry, Props>;
@@ -70,7 +91,7 @@ async function json<T>(f: string): Promise<T> {
 }
 
 export async function cargarDatos(): Promise<Datos> {
-  const [indice, bin, catalogo, busqueda, meta, topo] = await Promise.all([
+  const [indice, bin, catalogo, busqueda, meta, percepcion, topo] = await Promise.all([
     json<Omit<Cubo, "casos">>("cubo.json"),
     fetch(url("casos.bin")).then((r) => {
       if (!r.ok) throw new Error(`No se pudo cargar casos.bin (${r.status})`);
@@ -79,6 +100,7 @@ export async function cargarDatos(): Promise<Datos> {
     json<Familia[]>("delitos_catalogo.json"),
     json<EntradaBusqueda[]>("territorios.json"),
     json<Meta>("meta.json"),
+    json<Percepcion>("percepcion.json"),
     json<Topology>("chile.topojson"),
   ]);
   const casos = new Uint16Array(bin);
@@ -91,6 +113,7 @@ export async function cargarDatos(): Promise<Datos> {
     catalogo,
     busqueda,
     meta,
+    percepcion,
     comunasGeo: capa("comunas"),
     regionesGeo: capa("regiones"),
     sinDemarcarGeo: capa("sin_demarcar"),
