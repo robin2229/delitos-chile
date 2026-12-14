@@ -34,6 +34,8 @@ SELECCION = [
     ("enusc", r"cuadros estad.*tabulados (comunales|regionales)", "Tabulados oficiales ENUSC comunales y regionales"),
     ("enusc", r"manuales.*diccionario", "Libro de códigos de cada año"),
     ("enusc", r"bases de datos > 2025.*interanual.*\.csv$", "Base interanual 2008-2025 (serie regional larga)"),
+    ("enusc", r"bases de datos > 2025 > base de datos - enusc 2025\.rds$", "Microdatos ENUSC 2025 en .rds (26 MB; indicadores que no están tabulados)"),
+    ("enusc", r"bases de datos > 2023 > base de datos - enusc 2023 \(actualizacion 2025\)\.zip$", "Microdatos ENUSC 2023 con factores actualizados (comparables con 2025)"),
     ("enusc_sae", r"\.xlsx?$", "Estimaciones comunales experimentales (SAE)"),
     ("enusc_sae", r"metodol", "Metodología SAE"),
     ("poblacion", r"base 2017.*comunas\.csv$", "Proyecciones comunales base 2017 (2002-2035)"),

@@ -103,6 +103,14 @@ export default function Acerca({ datos }: { datos: Datos }) {
           {datos.serieEnusc.quiebre} cambió el diseño muestral, así que comparar con los años anteriores es solo referencial.
         </li>
         <li>
+          "Se siente inseguro solo en su casa", de noche y de día, no viene en los tabulados del INE: el sitio lo calcula con los
+          microdatos de la encuesta ({datos.percepcion.indicadores.find((i) => i.propio)?.anios.join(" y ") ?? "2023 y 2025"}), con
+          el mismo método de error estándar, intervalo y calidad del INE. Cuenta a quienes se sienten inseguros o muy inseguros,
+          sobre el total de personas encuestadas. Con ese método, el indicador "inseguro caminando de noche" calculado desde los
+          microdatos da exactamente lo que publica el INE en todas las comunas, regiones y el país. Para 2023 se usa la base que
+          el INE actualizó en 2025 para compararla con 2025.
+        </li>
+        <li>
           La evaluación de Carabineros ({datos.carabineros.anio}) se muestra con el reparto completo de respuestas, cada una con su
           intervalo. El total "bueno o muy bueno" suma dos estimaciones y no tiene intervalo propio. La encuesta comunal de 2023
           no publicó estos resultados por comuna, así que no hay comparación entre años.

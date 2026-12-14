@@ -109,6 +109,28 @@
     "ruta": "data/raw/ine_enusc/2026-12-14/bases_de_datos_2025__base_de_datos_-_interanual_2008_-_2025.csv",
     "motivo": "Base interanual 2008-2025 (serie regional larga)"
    }
+  ],
+  "BASES DE DATOS > 2025 > Base de datos - ENUSC 2025.rds": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://www.ine.gob.cl/docs/default-source/seguridad-ciudadana/bbdd/2025/base-de-datos---enusc-2025.rds?sfvrsn=bc8cb97e_5&download=true",
+    "bytes": 25802377,
+    "sha256": "e4905ae21dea374f95b048cc9a06ea9a0f80738c8becfa50820d40843ffa8c76",
+    "ruta": "data/raw/ine_enusc/2026-12-14/bases_de_datos_2025__base_de_datos_-_enusc_2025.rds",
+    "motivo": "Microdatos ENUSC 2025 en .rds (26 MB; indicadores que no están tabulados)"
+   }
+  ],
+  "BASES DE DATOS > 2023 > Base de datos - ENUSC 2023 (actualizacion 2025).zip": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://www.ine.gob.cl/docs/default-source/seguridad-ciudadana/bbdd/2023/base-de-datos---enusc-2023-(actualizacion-2025).zip?sfvrsn=b908e883_2",
+    "bytes": 30896069,
+    "sha256": "b17ecf609abde26584c921f8fd431937a332a90c4ca32c5586cb224bbe2dc6ea",
+    "ruta": "data/raw/ine_enusc/2026-12-14/bases_de_datos_2023__base_de_datos_-_enusc_2023_actualizacion_2025.zip",
+    "motivo": "Microdatos ENUSC 2023 con factores actualizados (comparables con 2025)"
+   }
   ]
  }
 }

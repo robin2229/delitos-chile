@@ -65,6 +65,7 @@ export interface IndicadorEnusc {
   anios: number[];
   comparable: boolean; // el INE mantiene la pregunta entre años
   pregunta: Record<string, string>; // por año, texto del tabulado
+  propio?: boolean; // calculado en el ETL desde los microdatos (el INE no lo tabula)
 }
 
 export interface Percepcion {

@@ -17,6 +17,7 @@ Todo se regenera con `python etl/run_all.py` desde `data/raw/`. La llave territo
 | `percepcion_territorio` | territorio × año × indicador × categoría | `nivel` (pais/region/comuna), `cut`, `anio`, `indicador`, `titulo`, `unidad` (persona/hogar), `categoria`, `valor_pct`, `ic_inf`, `ic_sup`, `se_aprox`, `cv_aprox`, `n_muestral`, `calidad`, `confiable`, `subpoblacion`, `fuente` |
 | `enusc_comunal_experimental` | comuna (136) | SAE 2024: `valor_pct`, `ic_inf`, `ic_sup`, `cv_log`, `tipo_estimacion`, `experimental` |
 | `enusc_serie_regional` | año × territorio × indicador | serie ENUSC 2008-2025 de la base interanual: `anio`, `cut` (0 = país), `indicador`, `valor`, `inf`, `sup`, `se`, `n`, `gl`, `calidad` |
+| `enusc_microdatos` | año × territorio × indicador | ENUSC 2023 y 2025 calculado desde los microdatos ("inseguro solo en su casa" de noche y de día; no tabulado por el INE), en el formato de `percepcion_territorio`: `nivel`, `cut`, `anio`, `indicador`, `titulo`, `unidad`, `valor_pct`, `ic_inf`, `ic_sup`, `se`, `n_muestral`, `gl`, `calidad`, `fuente` = microdatos. El ETL verifica que PCOS calculado igual calce con el tabulado en todos los territorios |
 | `homicidios_region_anio` | región × año | víctimas de homicidio consumado (informe oficial, Tabla 1): `anio`, `cut_region`, `victimas` |
 | `homicidios_comuna_anio` | comuna × año | víctimas del año comunal; solo comunas con víctimas (las demás = 0): `anio`, `cut_comuna`, `victimas` |
 | `ine_regional_anual` | institución × medida × año × región | `institucion` (carabineros/pdi), `medida` (denuncias, detenciones, personas_detenidas, victimas), `anio`, `cut_region` (0 = total), `valor`, `publicacion` |
@@ -52,7 +53,7 @@ Todo se regenera con `python etl/run_all.py` desde `data/raw/`. La llave territo
 - `casos.bin` + `cubo.json`: cubo denso Uint16 [comuna][delito][mes] de casos CEAD y sus índices
   (orden de comunas y delitos, primer y último mes, población por año).
 - `percepcion.json`: solo los indicadores ENUSC que son proporciones con intervalo de confianza
-  (`indicadores[]` con `comparable` entre 2023 y 2025); `valores[año][indicador][cut] = [valor, ic_inf, ic_sup, calidad]`
+  (`indicadores[]` con `comparable` entre 2023 y 2025 y `propio: true` si sale de `enusc_microdatos`); `valores[año][indicador][cut] = [valor, ic_inf, ic_sup, calidad]`
   con calidad `f` fiable, `p` poco fiable, `n` no fiable, `c` cero muestral; `sae` es la estimación experimental
   para comunas fuera de la muestra (no se pinta en el mapa).
 - `carabineros.json`: evaluación de Carabineros (ENUSC 2025, 6 aspectos) y presencia en el barrio; por territorio

@@ -20,6 +20,7 @@ import json
 import shutil
 
 import numpy as np
+import pandas as pd
 
 from lib import OUT, ROOT, read
 
@@ -34,8 +35,12 @@ DEST = ROOT / "web" / "public" / "data"
 # en 2023 y "por su barrio" en 2025, pero en los dos años se preguntó P_INSEG_OSCURO_1, "por su barrio").
 # La Nota Técnica N°2 (2025) ajustó cuatro indicadores de denuncia (violentos, robos no violentos, económicos
 # y ciberdelitos); ninguno se usa aquí. DEN_VHDC (delitos consultados) no cambió.
+# PCASA_*: cálculo propio desde los microdatos (enusc_microdatos.py), con el método del INE y validado contra sus
+# tabulados; 2023 sale de la base "actualizacion 2025", la que el INE compara con 2025, y la pregunta es la misma.
 INDICADORES = [
     ("PCOS", "Se siente inseguro caminando de noche", "persona", {}, True),
+    ("PCASA_NOCHE", "Se siente inseguro solo en su casa de noche", "persona", {}, True),
+    ("PCASA_DIA", "Se siente inseguro solo en su casa de día", "persona", {}, True),
     ("PADC", "Cree que la delincuencia aumentó en su comuna", "persona", {}, True),
     ("PADB", "Cree que la delincuencia aumentó en su barrio", "persona", {}, True),
     ("PAD", "Cree que la delincuencia aumentó en el país", "persona", {}, True),
@@ -54,7 +59,8 @@ def percepcion() -> dict:
     cut 0 = país, < 100 = región, resto = comuna. Las comunas fuera de la muestra no aparecen.
     Incluye la estimación experimental SAE (victimización por delitos violentos, por comuna).
     """
-    p = read("percepcion_territorio")
+    p = pd.concat([read("percepcion_territorio"), read("enusc_microdatos")], ignore_index=True)
+    propios = set(read("enusc_microdatos").indicador)
     r1 = lambda x: None if x != x else round(float(x), 1)  # noqa: E731 (NaN → None)
     indicadores, valores = [], {}
     for cod, nombre, unidad, cats, comparable in INDICADORES:
@@ -76,7 +82,8 @@ def percepcion() -> dict:
                 for x in s.itertuples()
             }
         indicadores.append({"id": cod, "nombre": nombre, "unidad": unidad, "anios": anios,
-                            "comparable": comparable, "pregunta": preguntas})
+                            "comparable": comparable, "pregunta": preguntas,
+                            **({"propio": True} if cod in propios else {})})
     sae = read("enusc_comunal_experimental")
     return {
         "indicadores": indicadores,

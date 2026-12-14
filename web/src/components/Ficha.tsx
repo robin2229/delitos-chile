@@ -24,7 +24,7 @@ interface Props {
 }
 
 /** Indicadores ENUSC que la ficha muestra siempre (más el elegido en el mapa, si es otro). */
-const CLAVE_ENUSC = ["PCOS", "PADC", "VH_DC"];
+const CLAVE_ENUSC = ["PCOS", "PCASA_NOCHE", "PADC", "VH_DC"];
 const ANIOS_ANTES = 4; // la serie arranca 4 años antes del período elegido
 
 export default function Ficha({ datos, estado, r, cut, nombre, tema, enComparador, comparadorLleno, onComparar, onCerrar }: Props) {
@@ -231,6 +231,7 @@ function BloquePercepcion({ datos, estado, cut, cutReg, esComuna }: { datos: Dat
               <span className="enusc-detalle">
                 {a}{e && e[3] !== "f" ? `, estimación ${NOMBRE_CALIDAD[e[3]]}` : ""}
                 {e && val !== null ? `. Intervalo de 95 %: ${fmt.intervalo(e[1], e[2])}` : ""}
+                {ind.propio ? ". Cálculo propio con los microdatos del INE" : ""}
               </span>
               <span className="enusc-detalle">
                 {reg !== null && `Región ${fmt.porcentaje(reg)}. `}

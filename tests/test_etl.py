@@ -346,6 +346,30 @@ def test_serie_enusc_regional():
     assert web["valores"]["PAD"]["8"][web["anios"].index(2014)] is None
 
 
+def test_enusc_microdatos_reproduce_tabulados_y_exporta_inseguro_en_casa():
+    import enusc_microdatos as em
+    t, valid = em.calcular()
+    # PCOS calculado desde los microdatos = tabulado oficial del INE en todos los territorios (2023 y 2025).
+    of = read("percepcion_territorio")
+    of = of[(of.indicador == "PCOS") & of.categoria.isna()]
+    m = valid.merge(of, on=["anio", "cut"], suffixes=("", "_ine"))
+    assert len(m) == len(valid) == 2 * (1 + 16 + 136)
+    assert (m.valor_pct - m.valor_pct_ine).abs().max() < 0.01
+    assert (m.ic_inf - m.ic_inf_ine).abs().max() < 0.06 and (m.ic_sup - m.ic_sup_ine).abs().max() < 0.06
+    assert (m.calidad == m.calidad_ine).all()
+    # Lo exportado: mismos territorios que la muestra, proporciones dentro de su intervalo.
+    x = read("enusc_microdatos")
+    assert set(x.indicador) == {"PCASA_NOCHE", "PCASA_DIA"} and set(x.anio) == {2023, 2025}
+    assert ((x.ic_inf <= x.valor_pct) & (x.valor_pct <= x.ic_sup)).all()
+    noche = x[(x.indicador == "PCASA_NOCHE") & (x.cut == 0)].set_index("anio").valor_pct.round(1)
+    assert noche[2023] == 24.1 and noche[2025] == 21.7
+    web = json.loads((OUT.parent.parent / "web" / "public" / "data" / "percepcion.json").read_text())
+    ind = {i["id"]: i for i in web["indicadores"]}
+    assert ind["PCASA_NOCHE"]["propio"] and ind["PCASA_NOCHE"]["anios"] == [2023, 2025]
+    assert "propio" not in ind["PCOS"]
+    assert len(web["valores"]["2025"]["PCASA_NOCHE"]) == 1 + 16 + 136
+
+
 def test_homicidios_informe_oficial():
     r = read("homicidios_region_anio")
     c = read("homicidios_comuna_anio")

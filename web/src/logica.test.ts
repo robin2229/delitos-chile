@@ -164,6 +164,15 @@ describe("percepción (ENUSC)", () => {
     expect(valorUsable(estimacion(percepcion, "PCOS", 2025, 0))).toBe(65.5);
   });
 
+  it("inseguro en casa de noche: cálculo propio desde microdatos, comparable 2023-2025", () => {
+    const ind = indicador(percepcion, "PCASA_NOCHE");
+    expect(ind.propio).toBe(true);
+    expect(ind.comparable).toBe(true);
+    expect(ind.anios).toEqual([2023, 2025]);
+    expect(valorUsable(estimacion(percepcion, "PCASA_NOCHE", 2025, 0))).toBe(21.7);
+    expect(estimacion(percepcion, "PCASA_NOCHE", 2025, 13101)).toEqual([8.4, 6.2, 11.4, "f"]);
+  });
+
   it("balaceras 2025 usa la respuesta \"siempre\"", () => {
     expect(estimacion(percepcion, "P_INCIVILIDADES_7", 2025, 13101)?.[0]).toBe(2.2);
   });

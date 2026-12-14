@@ -6,3 +6,4 @@ xlrd>=2.0
 pyshp>=2.3
 pyproj>=3.6
 pytest>=8
+pyreadr==0.5.2  # lee microdatos ENUSC en .rds; última versión con wheel para Python 3.9

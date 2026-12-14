@@ -13,7 +13,7 @@ from pathlib import Path
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))
 
-PASOS = ["territorios", "poblacion", "delitos", "enusc", "enusc_serie", "ine_policiales", "homicidios", "geo", "exportar", "web"]
+PASOS = ["territorios", "poblacion", "delitos", "enusc", "enusc_serie", "enusc_microdatos", "ine_policiales", "homicidios", "geo", "exportar", "web"]
 
 
 def main() -> int:
