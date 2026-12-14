@@ -1,4 +1,6 @@
 import type { Datos } from "../data";
+import { useState } from "react";
+import { autoria, cita, LICENCIA, WHATSAPP } from "../credito";
 import * as fmt from "../formato";
 
 const fecha = (iso?: string) => {
@@ -82,6 +84,19 @@ export default function Acerca({ datos }: { datos: Datos }) {
         </li>
       </ul>
 
+      <h3 id="como-citar">Cómo citar y reutilizar</h3>
+      <p>
+        Este dashboard lo desarrolló {autoria()}. Sus gráficos, textos y datos procesados están bajo la licencia{" "}
+        <a href={LICENCIA.url} target="_blank" rel="license noopener">Creative Commons Atribución 4.0 ({LICENCIA.nombre})</a>:
+        se pueden copiar, adaptar y publicar, también con fines comerciales, siempre que se cite la fuente.
+        Los datos originales son de sus instituciones (CEAD, INE y BCN) y también hay que nombrarlas.
+      </p>
+      <Cita texto={cita(new Date().getFullYear())} />
+      <p>
+        Para consultas, colaboraciones o usos en medios: WhatsApp{" "}
+        <a href={WHATSAPP.url} target="_blank" rel="noopener">{WHATSAPP.texto}</a>.
+      </p>
+
       <h3>Fechas de actualización</h3>
       <dl className="acerca-fechas">
         <dt>Casos policiales (CEAD)</dt>
@@ -100,5 +115,26 @@ export default function Acerca({ datos }: { datos: Datos }) {
         documentación de cada fuente están en el repositorio del proyecto.
       </p>
     </article>
+  );
+}
+
+function Cita({ texto }: { texto: string }) {
+  const [copiada, setCopiada] = useState(false);
+  const copiar = async () => {
+    try {
+      await navigator.clipboard.writeText(texto);
+      setCopiada(true);
+      setTimeout(() => setCopiada(false), 2500);
+    } catch {
+      setCopiada(false);
+    }
+  };
+  return (
+    <figure className="cita">
+      <figcaption>Cita sugerida</figcaption>
+      <blockquote>{texto}</blockquote>
+      <button type="button" className="boton-secundario" onClick={copiar}>{copiada ? "Cita copiada" : "Copiar cita"}</button>
+      <span className="visualmente-oculto" role="status">{copiada ? "Cita copiada al portapapeles" : ""}</span>
+    </figure>
   );
 }

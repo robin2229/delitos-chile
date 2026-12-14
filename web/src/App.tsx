@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { autoria, LICENCIA } from "./credito";
 import { cargarDatos, type Datos, type EntradaBusqueda } from "./data";
 import { calcular, escala as crearEscala, nombreDelito, POBLACION_PEQUENA, valorMetrica, type Mes } from "./calc";
 import { DIVERGENTE, MAPA, SECUENCIAL, SECUENCIAL_PERCEPCION, type Tema } from "./colores";
@@ -353,6 +354,14 @@ function Tablero({ datos }: { datos: Datos }) {
           {fmt.MESES[fin[1] - 1]} de {fin[0]}; no incluyen delitos que no se denuncian. Percepción: encuesta ENUSC del INE (urbana).
           Población: proyecciones del INE.{" "}
           <button type="button" className="enlace" onClick={() => cambiar({ vista: "acerca" })}>Acerca de los datos</button>
+        </p>
+        <p className="pie-credito">
+          Desarrollado por {autoria()}. Contenido bajo licencia{" "}
+          <a href={LICENCIA.url} target="_blank" rel="license noopener">{LICENCIA.nombre}</a>: se puede reutilizar citando la fuente.{" "}
+          <button type="button" className="enlace"
+            onClick={() => { cambiar({ vista: "acerca" }); setTimeout(() => document.getElementById("como-citar")?.scrollIntoView(), 0); }}>
+            Cómo citar
+          </button>
         </p>
       </footer>
     </div>

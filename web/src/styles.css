@@ -557,3 +557,11 @@ button, input, select { font: inherit; color: inherit; }
 .leyenda .leyenda-tira i:last-child { border-radius: 0 2px 2px 0; }
 .leyenda.plegada { padding: 6px 10px; }
 .leyenda-boton:focus-visible { outline: 2px solid var(--tinta); outline-offset: 2px; border-radius: 3px; }
+
+/* Crédito y cita */
+.pie-credito { margin-top: 2px !important; }
+.pie a { color: var(--tinta); }
+.cita { position: relative; margin: 10px 0 14px; padding: 12px 14px; border: 1px solid var(--linea); border-radius: 6px; background: var(--superficie); }
+.cita figcaption { font-size: 0.8rem; color: var(--tinta-2); margin-bottom: 4px; }
+.cita blockquote { margin: 0 0 10px; line-height: 1.5; }
+.vista-acerca a { color: var(--tinta); text-underline-offset: 2px; }

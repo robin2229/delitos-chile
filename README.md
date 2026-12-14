@@ -36,3 +36,7 @@ En GitHub Actions solo queda la verificación del código (`.github/workflows/ve
 
 - Fuentes, cobertura y limitaciones: [data/FUENTES.md](data/FUENTES.md)
 - Tablas y reglas del modelo de datos: [data/MODELO.md](data/MODELO.md)
+
+## Licencia
+
+El contenido del dashboard está bajo CC BY 4.0: ver [LICENCIA.md](LICENCIA.md).
