@@ -7,6 +7,8 @@
               por comuna y año, regiones.
 - percepcion.json  indicadores ENUSC (proporciones con IC) por año, indicador y territorio,
               más la estimación SAE experimental para comunas fuera de la muestra.
+- carabineros.json  ENUSC: evaluación del trabajo de Carabineros (6 aspectos) y presencia en el barrio,
+              con el reparto completo de respuestas y el IC de cada categoría.
 - ine.json    estadísticas policiales anuales del INE por región (denuncias, detenciones, víctimas).
 - territorios.json, delitos_catalogo.json, meta.json, chile.topojson (copias).
 """
@@ -85,6 +87,54 @@ def percepcion() -> dict:
     }
 
 
+# Evaluación de Carabineros (ENUSC 2025). El INE publica cada categoría de respuesta con su intervalo;
+# sumar "bueno" + "muy bueno" daría un valor sin intervalo conocido, así que el sitio muestra el reparto
+# completo. La ENUSC 2023 comunal no trae estos tabulados: no hay comparación entre años.
+ASPECTOS_CARAB = {
+    "EVAL_CARAB_COMUNA_1": "Patrullaje y vigilancia de las calles",
+    "EVAL_CARAB_COMUNA_2": "Coordinación y comunicación con los vecinos",
+    "EVAL_CARAB_COMUNA_3": "Prevención de delitos y faltas",
+    "EVAL_CARAB_COMUNA_4": "Control del tráfico de drogas",
+    "EVAL_CARAB_COMUNA_5": "Control del tránsito",
+    "EVAL_CARAB_COMUNA_6": "Control de armas",
+}
+ESCALA_CARAB = ["Muy malo", "Malo", "Ni bueno ni malo", "Bueno", "Muy bueno"]
+ESCALA_PRESENCIA = ["Disminuyó", "Se mantuvo", "Aumentó"]
+SIN_RESPUESTA = ["No sabe", "No responde"]
+
+
+def carabineros() -> dict:
+    """carabineros.json: valores[cut][indicador] = [[valor, ic_inf, ic_sup, calidad] por categoría], en el orden
+    de `escala` (o `escala_presencia`) seguido de `sin_respuesta`. Solo comunas de la muestra, regiones y país."""
+    p = read("percepcion_territorio")
+    r1 = lambda x: None if x != x else round(float(x), 1)  # noqa: E731
+    ids = {**{k: ESCALA_CARAB for k in ASPECTOS_CARAB}, "PRESENCIA_CARABINEROS": ESCALA_PRESENCIA}
+    s = p[p.indicador.isin(ids)]
+    anios = sorted(s.anio.unique())
+    if len(anios) != 1:
+        raise ValueError(f"carabineros: se esperaba un solo año, hay {anios}")
+    valores: dict[str, dict[str, list]] = {}
+    for (ind, cut), g in s.groupby(["indicador", "cut"]):
+        cats = ids[ind] + SIN_RESPUESTA
+        extra = set(g.categoria) - set(cats)
+        if extra:
+            raise ValueError(f"carabineros: {ind} trae categorías inesperadas {extra}")
+        fila = g.set_index("categoria")
+        valores.setdefault(str(int(cut)), {})[ind] = [
+            [r1(fila.at[c, "valor_pct"]), r1(fila.at[c, "ic_inf"]), r1(fila.at[c, "ic_sup"]), CALIDAD[fila.at[c, "calidad"]]]
+            if c in fila.index else None
+            for c in cats
+        ]
+    return {
+        "anio": int(anios[0]),
+        "aspectos": [{"id": k, "nombre": v} for k, v in ASPECTOS_CARAB.items()],
+        "escala": ESCALA_CARAB,
+        "escala_presencia": ESCALA_PRESENCIA,
+        "sin_respuesta": SIN_RESPUESTA,
+        "valores": valores,
+    }
+
+
 # Medidas de ine_regional_anual que usa el sitio: clave corta → (institución, medida).
 MEDIDAS_INE = {
     "den_c": ("carabineros", "denuncias"),
@@ -154,6 +204,7 @@ def main() -> None:
 
     (DEST / "percepcion.json").write_text(json.dumps(percepcion(), ensure_ascii=False, separators=(",", ":")))
 
+    (DEST / "carabineros.json").write_text(json.dumps(carabineros(), ensure_ascii=False, separators=(",", ":")))
     (DEST / "ine.json").write_text(json.dumps(ine(), ensure_ascii=False, separators=(",", ":")))
 
     for f in ("territorios.json", "delitos_catalogo.json", "meta.json"):

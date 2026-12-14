@@ -3,7 +3,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { calcular, casosAnuales, comunasDe, poblacionAnio, delitosDe, desglose, escala, idxMes, mesDeIdx, ranking, serieMensual, tasaMovil } from "./calc";
-import type { Cubo, EntradaBusqueda, Familia, Ine, Percepcion } from "./data";
+import type { Carabineros, Cubo, EntradaBusqueda, Familia, Ine, Percepcion } from "./data";
 import { COMPARABLE_CEAD, serieIne } from "./ine";
 import { aCsv } from "./csv";
 import { anioDe, diferencia, estimacion, indicador, valorUsable } from "./percepcion";
@@ -18,6 +18,7 @@ const catalogo: Familia[] = leer("delitos_catalogo.json");
 const busqueda: EntradaBusqueda[] = leer("territorios.json");
 const percepcion: Percepcion = leer("percepcion.json");
 const ine: Ine = leer("ine.json");
+const carab: Carabineros = leer("carabineros.json");
 const iStgo = cubo.comunas.indexOf(13101);
 
 describe("cubo y cálculo", () => {
@@ -249,5 +250,22 @@ describe("cambio 2023 → 2025 en la encuesta", () => {
   it("los indicadores con dos años son comparables (PCOS incluido) y sin intervalo no hay prueba", () => {
     for (const ind of percepcion.indicadores) if (ind.anios.length > 1) expect(ind.comparable, ind.id).toBe(true);
     expect(diferencia([50, null, null, "f"], [40, 35, 45, "f"])).toBeNull();
+  });
+});
+
+describe("evaluación de Carabineros", () => {
+  it("cuadra con la síntesis 2025 de Ñuñoa: control del tránsito 42,4 % bueno o muy bueno; presencia se mantuvo 60,1 %", () => {
+    const t = carab.valores["13120"]["EVAL_CARAB_COMUNA_5"];
+    const n = carab.escala.length;
+    expect(t[n - 2]![0]! + t[n - 1]![0]!).toBeCloseTo(42.4, 1);
+    expect(carab.valores["13120"]["PRESENCIA_CARABINEROS"][1]![0]).toBe(60.1);
+  });
+  it("cada aspecto suma ~100 % entre escala y sin respuesta, en país, regiones y comunas de la muestra", () => {
+    expect(Object.keys(carab.valores)).toHaveLength(1 + 16 + 136);
+    for (const [cut, inds] of Object.entries(carab.valores))
+      for (const [id, es] of Object.entries(inds)) {
+        const s = es.reduce((a, e) => a + (e?.[0] ?? 0), 0);
+        expect(Math.abs(s - 100), `${cut} ${id}`).toBeLessThan(0.6);
+      }
   });
 });

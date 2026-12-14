@@ -296,3 +296,17 @@ def test_ine_web_regiones_suman_pais_y_vacios_en_null():
             if None not in regs:
                 assert sum(regs) == pais, (clave, d["anios"][k])
     assert d["regiones"]["16"]["den_p"][d["anios"].index(2018)] is None
+
+
+def test_carabineros_web_reparto_completo_con_intervalos():
+    """carabineros.json: 6 aspectos + presencia, categorías en orden fijo, sin categorías inesperadas."""
+    import web
+
+    d = web.carabineros()
+    assert [a["id"] for a in d["aspectos"]] == list(web.ASPECTOS_CARAB)
+    assert len(d["valores"]) == 1 + 16 + 136
+    for cut, inds in d["valores"].items():
+        assert set(inds) == set(web.ASPECTOS_CARAB) | {"PRESENCIA_CARABINEROS"}, cut
+        for ind, es in inds.items():
+            n = len(d["escala_presencia" if ind == "PRESENCIA_CARABINEROS" else "escala"]) + len(d["sin_respuesta"])
+            assert len(es) == n, (cut, ind)

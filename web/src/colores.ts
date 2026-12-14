@@ -28,6 +28,14 @@ export const SECUENCIAL_PERCEPCION: Record<Tema, string[]> = {
   oscuro: [...NARANJA].reverse(),
 };
 
+// Escala de respuestas (muy malo → muy bueno): divergente rojo ↔ azul con gris neutro al centro.
+// Validada con el script de la guía de gráficos: categorías vecinas separadas (ΔE ≥ 15 con visión normal
+// y en daltonismo). El gris y los pasos claros quedan bajo 3:1 contra el fondo: la tabla da los valores.
+export const ESCALA_RESPUESTA: Record<Tema, string[]> = {
+  claro: ["#c93334", "#f08a86", "#dcdfe2", "#7fb3ee", "#1f66c2"],
+  oscuro: ["#f6a5a2", "#e0484a", "#383c41", "#3580dc", "#9cc8f7"],
+};
+
 // Series del comparador (hasta 4 líneas): primeros cuatro tonos de la paleta categórica validada,
 // en su orden fijo. El color sigue al territorio según su posición en la lista, nunca a su ranking.
 export const SERIES: Record<Tema, string[]> = {

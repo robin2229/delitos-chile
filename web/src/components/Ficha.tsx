@@ -1,12 +1,12 @@
 import { useMemo } from "react";
-import type { Datos } from "../data";
+import type { Datos, Estimacion } from "../data";
 import { casosAnuales, comunasDe, desglose, poblacionAnio, idxMes, mesDeIdx, nombreDelito, POBLACION_PEQUENA, ranking, serieMensual, tasaMovil, type calcular, type Valor } from "../calc";
 import type { Estado } from "../url";
-import { SERIES, type Tema } from "../colores";
+import { ESCALA_RESPUESTA, SERIES, type Tema } from "../colores";
 import * as fmt from "../formato";
 import { anioDe, diferencia, estimacion, indicador, NOMBRE_CALIDAD, valorUsable } from "../percepcion";
 import { COMPARABLE_CEAD, INDICADORES_INE, serieIne } from "../ine";
-import { Barras, Lineas, type Serie } from "./graficos";
+import { Barras, BarrasDivergentes, Lineas, type Serie } from "./graficos";
 
 interface Props {
   datos: Datos;
@@ -169,6 +169,8 @@ export default function Ficha({ datos, estado, r, cut, nombre, tema, enComparado
 
       {estado.capa !== "enusc" && percepcion}
 
+      <BloqueCarabineros datos={datos} cut={cut} cutReg={esComuna ? cutReg : cut} esComuna={esComuna} regionNombre={regionNombre ?? ""} tema={tema} />
+
       <BloqueIne datos={datos} cutReg={cutReg} esComuna={esComuna} regionNombre={regionNombre ?? ""} tema={tema} />
 
       <p className="ficha-pob">Población estimada: {fmt.entero(v.poblacion)} (INE, base {datos.meta.poblacion.base}).</p>
@@ -323,6 +325,76 @@ function BloqueIne({ datos, cutReg, esComuna, regionNombre, tema }: { datos: Dat
       {faltanAnios && (
         <p className="ficha-nota">Algunos años no tienen dato: antes de 2019 la PDI informaba Ñuble dentro de Biobío.</p>
       )}
+    </section>
+  );
+}
+
+function BloqueCarabineros({ datos, cut, cutReg, esComuna, regionNombre, tema }: { datos: Datos; cut: number; cutReg: number; esComuna: boolean; regionNombre: string; tema: Tema }) {
+  const C = datos.carabineros;
+  const enMuestra = Boolean(C.valores[String(cut)]);
+  const vals = C.valores[String(enMuestra ? cut : cutReg)];
+  if (!vals) return null;
+  const nombreCat = (i: number, escala: string[]) => [...escala, ...C.sin_respuesta][i];
+  const texto = (e: Estimacion | null, cat: string) =>
+    !e || e[0] === null
+      ? `${cat}: sin dato`
+      : `${cat}: ${fmt.porcentaje(e[0])}${e[1] !== null ? ` (intervalo de 95 %: ${fmt.intervalo(e[1], e[2])})` : ""}${e[3] === "p" || e[3] === "n" ? `, estimación ${NOMBRE_CALIDAD[e[3]]}` : ""}`;
+  const n = C.escala.length;
+  const filas = C.aspectos.map((a) => {
+    const es = vals[a.id] ?? [];
+    const buenos = (es[n - 2]?.[0] ?? 0) + (es[n - 1]?.[0] ?? 0);
+    return {
+      clave: a.id, nombre: a.nombre,
+      partes: es.slice(0, n).map((e) => e?.[0] ?? null),
+      atenuadas: es.slice(0, n).map((e) => e?.[3] === "p" || e?.[3] === "n"),
+      detalle: (i: number) => texto(es[i] ?? null, nombreCat(i, C.escala)),
+      resumen: `${fmt.entero(buenos)} % bueno o muy bueno`,
+    };
+  });
+  const pres = vals["PRESENCIA_CARABINEROS"];
+  const v = (i: number) => pres?.[i]?.[0];
+  const hayAtenuadas = filas.some((f) => f.atenuadas.some(Boolean));
+
+  return (
+    <section className="ficha-bloque">
+      <h3>Evaluación de Carabineros</h3>
+      <p className="ficha-nota">
+        Encuesta ENUSC {C.anio}: cómo evalúan las personas el trabajo de Carabineros en su comuna.{" "}
+        {!enMuestra && esComuna && `Esta comuna no está en la muestra comunal; se muestran los valores de la ${regionNombre}.`}
+      </p>
+      <BarrasDivergentes filas={filas} escala={C.escala} colores={ESCALA_RESPUESTA[tema]}
+        titulo={`Evaluación del trabajo de Carabineros por aspecto, ENUSC ${C.anio}`} />
+      <p className="ficha-nota">
+        Lo que falta para 100 % es "no sabe" o "no responde". El total "bueno o muy bueno" suma dos estimaciones y no tiene
+        intervalo propio.{hayAtenuadas ? " Los tramos atenuados son estimaciones poco fiables." : ""}
+      </p>
+      {pres && v(0) != null && v(1) != null && v(2) != null && (
+        <p className="enusc-frase">
+          En el último año, el {fmt.porcentaje(v(2)!)} cree que la presencia de Carabineros en su barrio aumentó, el{" "}
+          {fmt.porcentaje(v(1)!)} que se mantuvo y el {fmt.porcentaje(v(0)!)} que disminuyó.
+        </p>
+      )}
+      <details className="ficha-tabla">
+        <summary>Ver la tabla con intervalos</summary>
+        <table>
+          <thead>
+            <tr><th scope="col">Aspecto</th>{[...C.escala, ...C.sin_respuesta].map((c) => <th key={c} scope="col">{c}</th>)}</tr>
+          </thead>
+          <tbody>
+            {C.aspectos.map((a) => (
+              <tr key={a.id}>
+                <th scope="row">{a.nombre}</th>
+                {(vals[a.id] ?? []).map((e, i) => (
+                  <td key={i} title={texto(e, nombreCat(i, C.escala))}>
+                    {e?.[0] == null ? "—" : fmt.porcentaje(e[0])}
+                    {e && e[1] !== null && <small>{fmt.intervalo(e[1], e[2])}</small>}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </details>
     </section>
   );
 }

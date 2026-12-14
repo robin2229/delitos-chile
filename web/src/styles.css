@@ -527,3 +527,22 @@ button, input, select { font: inherit; color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
+
+/* Barras divergentes (evaluación de Carabineros) */
+.divergentes-leyenda { list-style: none; margin: 6px 0 8px; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 0.78rem; color: var(--tinta-2); }
+.divergentes-leyenda li { display: flex; align-items: center; gap: 5px; }
+.divergentes-leyenda i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.divergentes-filas { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.divergentes-filas li { display: grid; grid-template-columns: 1fr auto; gap: 3px 8px; font-size: 0.85rem; }
+.divergentes-resumen { color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.divergentes-pista { grid-column: 1 / -1; position: relative; height: 14px; }
+.divergentes-pista i { position: absolute; top: 0; bottom: 0; box-shadow: 1px 0 0 var(--superficie, #fff); }
+.divergentes-pista i.activo { outline: 2px solid var(--tinta); outline-offset: -1px; }
+.divergentes-centro { position: absolute; top: -3px; bottom: -3px; width: 1px; background: var(--tinta-2); z-index: 1; }
+.divergentes-tip { grid-column: 1 / -1; font-size: 0.8rem; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.ficha-tabla { margin-top: 8px; font-size: 0.8rem; }
+.ficha-tabla summary { cursor: pointer; color: var(--tinta-2); }
+.ficha-tabla table { margin-top: 6px; border-collapse: collapse; width: 100%; display: block; overflow-x: auto; }
+.ficha-tabla th, .ficha-tabla td { padding: 4px 6px; border-bottom: 1px solid var(--linea); text-align: right; vertical-align: top; font-variant-numeric: tabular-nums; }
+.ficha-tabla th[scope="row"], .ficha-tabla thead th:first-child { text-align: left; }
+.ficha-tabla small { display: block; color: var(--tinta-2); white-space: nowrap; }

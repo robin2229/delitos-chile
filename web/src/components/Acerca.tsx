@@ -72,6 +72,11 @@ export default function Acerca({ datos }: { datos: Datos }) {
           así que en casos al límite su conclusión puede diferir).
         </li>
         <li>
+          La evaluación de Carabineros ({datos.carabineros.anio}) se muestra con el reparto completo de respuestas, cada una con su
+          intervalo. El total "bueno o muy bueno" suma dos estimaciones y no tiene intervalo propio. La encuesta comunal de 2023
+          no publicó estos resultados por comuna, así que no hay comparación entre años.
+        </li>
+        <li>
           La victimización de hogares por delitos violentos de {datos.percepcion.sae.anio} es una estimación experimental del INE
           (estimación para áreas pequeñas) y se rotula como tal.
         </li>

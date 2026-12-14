@@ -52,6 +52,9 @@ Todo se regenera con `python etl/run_all.py` desde `data/raw/`. La llave territo
   (`indicadores[]` con `comparable` entre 2023 y 2025); `valores[año][indicador][cut] = [valor, ic_inf, ic_sup, calidad]`
   con calidad `f` fiable, `p` poco fiable, `n` no fiable, `c` cero muestral; `sae` es la estimación experimental
   para comunas fuera de la muestra (no se pinta en el mapa).
+- `carabineros.json`: evaluación de Carabineros (ENUSC 2025, 6 aspectos) y presencia en el barrio; por territorio
+  e indicador, el reparto completo de respuestas `[valor, ic_inf, ic_sup, calidad]` en el orden de `escala` +
+  `sin_respuesta`. No se suman categorías (la suma no tiene IC publicado); 2023 comunal no trae estos tabulados.
 - `ine.json`: estadísticas policiales anuales del INE por región (`regiones[cut][medida]` = valores por año, cut 0 = país);
   medidas `den`/`det`/`pd`/`vic` + `_c` (Carabineros) o `_p` (PDI). Sin dato = `null` (la PDI no separa Ñuble antes de 2019).
 - `territorios.json`, `delitos_catalogo.json`, `meta.json` y `chile.topojson`, copiados de `data/processed`.

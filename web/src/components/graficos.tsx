@@ -206,6 +206,61 @@ export function Barras({ items, titulo }: { items: Barra[]; titulo: string }) {
   );
 }
 
+// ---------------------------------------------------------------- barras divergentes
+
+export interface FilaEscala {
+  clave: string;
+  nombre: string;
+  partes: (number | null)[]; // por categoría de la escala, en %
+  atenuadas: boolean[]; // estimación poco o no fiable
+  detalle: (i: number) => string; // texto de la categoría i para el tooltip
+  resumen: string;
+}
+
+/** Barras apiladas centradas en la categoría neutra (escala tipo Likert). Los porcentajes no se normalizan:
+ * lo que falta para 100 % es "no sabe o no responde". */
+export function BarrasDivergentes({ filas, escala, colores, titulo }: { filas: FilaEscala[]; escala: string[]; colores: string[]; titulo: string }) {
+  const [activo, setActivo] = useState<{ fila: string; i: number } | null>(null);
+  const centro = (escala.length - 1) / 2;
+  const izq = (p: (number | null)[]) => p.reduce<number>((s, v, i) => s + (i < centro ? v ?? 0 : i === centro ? (v ?? 0) / 2 : 0), 0);
+  const der = (p: (number | null)[]) => p.reduce<number>((s, v, i) => s + (i > centro ? v ?? 0 : i === centro ? (v ?? 0) / 2 : 0), 0);
+  const maxIzq = Math.max(...filas.map((f) => izq(f.partes)), 1);
+  const total = maxIzq + Math.max(...filas.map((f) => der(f.partes)), 1);
+  return (
+    <div className="divergentes">
+      <ul className="divergentes-leyenda" aria-hidden="true">
+        {escala.map((e, i) => <li key={e}><i style={{ background: colores[i] }} />{e}</li>)}
+      </ul>
+      <ul className="divergentes-filas" aria-label={titulo}>
+        {filas.map((f) => {
+          let x = ((maxIzq - izq(f.partes)) / total) * 100;
+          const act = activo?.fila === f.clave ? activo.i : null;
+          return (
+            <li key={f.clave}>
+              <span className="divergentes-nombre">{f.nombre}</span>
+              <span className="divergentes-resumen">{f.resumen}</span>
+              <span className="divergentes-pista" onPointerLeave={() => setActivo(null)}>
+                <span className="divergentes-centro" style={{ left: `${(maxIzq / total) * 100}%` }} />
+                {f.partes.map((v, i) => {
+                  const w = ((v ?? 0) / total) * 100;
+                  const el = (
+                    <i key={i} style={{ left: `${x}%`, width: `${w}%`, background: colores[i], opacity: f.atenuadas[i] ? 0.4 : 1 }}
+                      className={act === i ? "activo" : undefined}
+                      onPointerEnter={() => setActivo({ fila: f.clave, i })} />
+                  );
+                  x += w;
+                  return el;
+                })}
+              </span>
+              {act !== null && <span className="divergentes-tip" role="status">{f.detalle(act)}</span>}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
 // ---------------------------------------------------------------- dispersión
 
 export interface Punto {
