@@ -1,0 +1,71 @@
+#!/bin/bash
+# Actualización semanal del dashboard: descarga → ETL → tests → build → publica en Cloudflare Pages.
+#
+# Corre en un Mac con IP chilena porque el CEAD bloquea los servidores de GitHub (HTTP 403).
+# La lanza launchd (ver scripts/instalar_actualizador.sh) sobre una copia del repo fuera del
+# Escritorio, que macOS no deja leer a las tareas programadas.
+#
+# Uso: scripts/actualizar.sh [--forzar]   # --forzar publica aunque no haya datos nuevos
+#
+# Si algo falla (fuente caída, test que no pasa) no se publica: el sitio queda como estaba
+# y aparece una notificación de macOS.
+set -euo pipefail
+
+RAIZ="$(cd "$(dirname "$0")/.." && pwd)"
+PROYECTO_CF="${PROYECTO_CF:-delitos-chile}"
+export PATH="/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+export WRANGLER_HIDE_BANNER=true CI=1
+
+cd "$RAIZ"
+mkdir -p logs
+LOG="logs/actualizar-$(date +%Y-%m-%d).log"
+exec > >(tee -a "$LOG") 2>&1
+echo "=== $(date '+%Y-%m-%d %H:%M:%S') inicio"
+
+avisar() { osascript -e "display notification \"$1\" with title \"Delitos Chile\"" >/dev/null 2>&1 || true; }
+
+# Evita dos corridas a la vez (p. ej. una manual mientras corre la programada).
+CANDADO="$RAIZ/logs/.corriendo"
+if ! mkdir "$CANDADO" 2>/dev/null; then
+  echo "Ya hay una actualización en curso; se omite."; exit 0
+fi
+trap 'rc=$?; rmdir "$CANDADO"; if [ $rc -ne 0 ]; then echo "=== FALLÓ (código $rc)"; avisar "La actualización falló. Revisa $RAIZ/$LOG"; fi' EXIT
+
+FORZAR=0
+[ "${1:-}" = "--forzar" ] && FORZAR=1
+
+# 1. Código al día con GitHub (esta copia no se edita a mano).
+git pull --ff-only --quiet
+
+# 2. Dependencias (solo hacen algo si cambió requirements.txt o package-lock.json).
+.venv/bin/pip install -q -r requirements.txt
+[ web/node_modules/.package-lock.json -nt web/package-lock.json ] || npm ci --prefix web --silent
+
+# 3. Descarga. data/raw/ persiste entre corridas: solo baja lo que cambió.
+.venv/bin/python etl/download/run_all.py
+NUEVOS=$(.venv/bin/python -c "import json;print(len(json.load(open('data/raw/ultimo_resumen.json'))['cambios']))")
+echo "Fuentes con datos nuevos: $NUEVOS"
+if [ "$NUEVOS" = "0" ] && [ $FORZAR -eq 0 ]; then
+  echo "=== $(date '+%H:%M:%S') sin datos nuevos; no se publica"; exit 0
+fi
+
+# 4. ETL + tests + build.
+.venv/bin/python etl/run_all.py
+.venv/bin/python -m pytest tests -q
+npm test --prefix web --silent
+npm run build --prefix web --silent
+
+# 5. Publicar.
+npx --yes wrangler@4 pages deploy web/dist --project-name="$PROYECTO_CF" --branch=main --commit-dirty=true
+
+# 6. Registrar en git qué versión de cada fuente quedó publicada.
+if [ "$NUEVOS" != "0" ]; then
+  git add data/raw/*/manifest.json
+  if ! git diff --cached --quiet; then
+    git commit -q -m "Datos: actualizar manifest de fuentes" -- data/raw/*/manifest.json
+    git push -q || echo "Aviso: no se pudo subir el manifest a GitHub (el sitio sí quedó publicado)."
+  fi
+fi
+
+echo "=== $(date '+%H:%M:%S') publicado"
+avisar "Sitio actualizado y publicado."

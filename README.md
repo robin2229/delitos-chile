@@ -18,5 +18,21 @@ por región y comuna.
 
 `etl/run_all.py --descargar` hace los dos primeros pasos juntos.
 
+## Sitio y actualización automática
+
+El sitio (`web/`, Vite + React + MapLibre) se publica en Cloudflare Pages, proyecto `delitos-chile`.
+Para verlo en local: `cd web && npm install && npm run dev` (después de correr el ETL).
+
+La actualización semanal no corre en GitHub Actions porque el CEAD bloquea sus IPs (HTTP 403).
+Corre en un Mac con IP chilena:
+
+- `scripts/instalar_actualizador.sh` clona el repo en `~/delitos-chile-auto` y programa una tarea
+  de launchd los lunes a las 9:00 (requiere sesión de `npx wrangler login`).
+- `scripts/actualizar.sh` descarga, y solo si hay datos nuevos corre ETL, tests, build y
+  `wrangler pages deploy`; luego sube a GitHub los manifest de las fuentes. Con `--forzar` publica
+  siempre. Deja un log por día en `logs/` y avisa con una notificación si algo falla.
+
+En GitHub Actions solo queda la verificación del código (`.github/workflows/verificar.yml`).
+
 - Fuentes, cobertura y limitaciones: [data/FUENTES.md](data/FUENTES.md)
 - Tablas y reglas del modelo de datos: [data/MODELO.md](data/MODELO.md)

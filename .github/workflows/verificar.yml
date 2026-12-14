@@ -1,0 +1,41 @@
+# Verificación del código en cada push. No descarga ni publica: el CEAD bloquea las IPs de
+# GitHub (HTTP 403), así que la actualización semanal corre en un Mac con IP chilena
+# (scripts/actualizar.sh, programado con scripts/instalar_actualizador.sh) y publica en
+# Cloudflare Pages.
+name: Verificar código
+
+on:
+  push:
+    branches: [main]
+    paths: ["etl/**", "web/**", "tests/**", "scripts/**", "requirements.txt", ".github/workflows/**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+          cache: pip
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Instalar dependencias
+        run: |
+          pip install -r requirements.txt
+          npm ci --prefix web
+      # Los tests del ETL y de la lógica del front necesitan los datos descargados; aquí solo
+      # corren los que no (descargador) y se comprueba que el sitio compila.
+      - name: Tests sin datos
+        run: python -m pytest tests/test_descarga.py -q
+      - name: Compilar sitio
+        run: npm run build --prefix web

@@ -11,3 +11,4 @@ data/raw/ultimo_resumen.json
 
 # Salidas del ETL: se regeneran con `python etl/run_all.py` (son ~15 MB y cambian en cada corrida).
 data/processed/
+logs/
