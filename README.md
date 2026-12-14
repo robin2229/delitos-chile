@@ -11,7 +11,7 @@ por región y comuna.
 ## Actualizar los datos
 
 ```sh
-.venv/bin/python etl/download/run_all.py   # baja lo nuevo de cada fuente a data/raw/ (CEAD: ~10 min)
+.venv/bin/python etl/download/run_all.py   # baja lo nuevo de cada fuente a data/raw/ (CEAD: ~30 min)
 .venv/bin/python etl/run_all.py            # regenera data/processed/
 .venv/bin/python -m pytest tests           # valida el resultado
 ```

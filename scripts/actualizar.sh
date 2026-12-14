@@ -15,6 +15,7 @@ RAIZ="$(cd "$(dirname "$0")/.." && pwd)"
 PROYECTO_CF="${PROYECTO_CF:-delitos-chile}"
 export PATH="/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 export WRANGLER_HIDE_BANNER=true CI=1
+export PYTHONUNBUFFERED=1 # que el progreso de la descarga se vea en el log mientras corre
 
 cd "$RAIZ"
 mkdir -p logs
@@ -34,8 +35,9 @@ trap 'rc=$?; rmdir "$CANDADO"; if [ $rc -ne 0 ]; then echo "=== FALLÓ (código 
 FORZAR=0
 [ "${1:-}" = "--forzar" ] && FORZAR=1
 
-# 1. Código al día con GitHub (esta copia no se edita a mano).
-git pull --ff-only --quiet
+# 1. Código al día con GitHub (esta copia no se edita a mano). --rebase por si quedó un
+#    commit de manifest sin subir de una corrida anterior.
+git pull --rebase --autostash --quiet
 
 # 2. Dependencias (solo hacen algo si cambió requirements.txt o package-lock.json).
 .venv/bin/pip install -q -r requirements.txt
@@ -63,7 +65,13 @@ if [ "$NUEVOS" != "0" ]; then
   git add data/raw/*/manifest.json
   if ! git diff --cached --quiet; then
     git commit -q -m "Datos: actualizar manifest de fuentes" -- data/raw/*/manifest.json
-    git push -q || echo "Aviso: no se pudo subir el manifest a GitHub (el sitio sí quedó publicado)."
+    # Si entró código a main mientras corría, rebasa el commit de datos encima antes de subir.
+    if git pull --rebase --autostash -q; then
+      git push -q || echo "Aviso: no se pudo subir el manifest a GitHub (el sitio sí quedó publicado)."
+    else
+      git rebase --abort 2>/dev/null || true
+      echo "Aviso: conflicto al traer cambios de GitHub; el manifest queda en un commit local."
+    fi
   fi
 fi
 
