@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import type { Escala } from "../calc";
 
 export interface Extra {
@@ -26,14 +27,42 @@ export function coloresPorClase(escala: Escala, rampa: string[]): string[] {
 
 export const OPACIDAD_ATENUADA = 0.4;
 
+const CONSULTA_MOVIL = "(max-width: 860px)";
+
+/** true en pantallas angostas (mismo corte que el CSS móvil); sigue los cambios de tamaño. */
+function useMovil(): boolean {
+  const [movil, setMovil] = useState(() => typeof matchMedia !== "undefined" && matchMedia(CONSULTA_MOVIL).matches);
+  useEffect(() => {
+    const mq = matchMedia(CONSULTA_MOVIL);
+    const f = () => setMovil(mq.matches);
+    mq.addEventListener("change", f);
+    return () => mq.removeEventListener("change", f);
+  }, []);
+  return movil;
+}
+
 /** Leyenda de clases: cada muestra con su rango, más las entradas especiales (sin datos, poco fiable). */
 export default function Leyenda({ escala, coloresClase, formato, titulo, subtitulo, extras, nota }: Props) {
   const c = escala.cortes;
   const n = c.length + 1;
+  const movil = useMovil();
+  const [abierta, setAbierta] = useState(false);
+  const plegada = movil && !abierta; // en el celular parte cerrada para no tapar el mapa
   const rango = (k: number) => (k === 0 ? `menos de ${formato(c[0])}` : k === n - 1 ? `${formato(c[k - 1])} o más` : `${formato(c[k - 1])} a ${formato(c[k])}`);
 
   return (
-    <figure className="leyenda" aria-label="Leyenda del mapa">
+    <figure className={plegada ? "leyenda plegada" : "leyenda"} aria-label="Leyenda del mapa">
+      {movil && (
+        <button type="button" className="leyenda-boton" aria-expanded={!plegada} aria-controls="leyenda-contenido"
+          onClick={() => setAbierta((a) => !a)}>
+          <span className="leyenda-tira" aria-hidden="true">
+            {coloresClase.slice(0, n).map((c, k) => <i key={k} style={{ background: c }} />)}
+          </span>
+          {plegada ? "Leyenda" : "Ocultar leyenda"}
+        </button>
+      )}
+      {!plegada && (
+      <div id="leyenda-contenido">
       <figcaption>
         <strong>{titulo}</strong>
         <span>{subtitulo}</span>
@@ -53,6 +82,8 @@ export default function Leyenda({ escala, coloresClase, formato, titulo, subtitu
         ))}
       </ol>
       {nota && <p className="leyenda-nota">{nota}</p>}
+      </div>
+      )}
     </figure>
   );
 }

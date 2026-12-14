@@ -547,3 +547,13 @@ button, input, select { font: inherit; color: inherit; }
 .ficha-tabla th[scope="row"], .ficha-tabla thead th:first-child { text-align: left; }
 .ficha-tabla small { display: block; color: var(--tinta-2); white-space: nowrap; }
 .leyenda i.rayado { background-image: repeating-linear-gradient(135deg, rgba(20, 22, 26, 0.8) 0 1.5px, rgba(255, 255, 255, 0.75) 1.5px 3px, transparent 3px 6px); }
+
+/* Leyenda plegable (solo móvil: el botón no existe en escritorio) */
+.leyenda-boton { display: flex; align-items: center; gap: 8px; width: 100%; margin: 0; padding: 2px 0; border: 0; background: none; color: var(--tinta); font: inherit; font-weight: 600; cursor: pointer; text-align: left; }
+.leyenda:not(.plegada) .leyenda-boton { margin-bottom: 8px; color: var(--tinta-2); font-weight: 400; }
+.leyenda-tira { display: flex; flex: none; }
+.leyenda .leyenda-tira i { width: 8px; height: 10px; border-radius: 0; }
+.leyenda .leyenda-tira i:first-child { border-radius: 2px 0 0 2px; }
+.leyenda .leyenda-tira i:last-child { border-radius: 0 2px 2px 0; }
+.leyenda.plegada { padding: 6px 10px; }
+.leyenda-boton:focus-visible { outline: 2px solid var(--tinta); outline-offset: 2px; border-radius: 3px; }
