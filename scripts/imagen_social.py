@@ -1,4 +1,4 @@
-"""Imagen para compartir el enlace (web/public/social.png, 1200 × 630) y el ícono del sitio.
+"""Imagen para compartir el enlace (web/public/social.png, 1200 × 630).
 
 Mapa de comunas del Gran Santiago (ventana urbana) y de Chile continental coloreadas por tasa de robos de los últimos
 12 meses (misma definición y paleta que el sitio). No lleva cifras ni fechas para que siga siendo válida
@@ -139,16 +139,6 @@ p.bajada {{ margin-top: 26px; font-size: 25px; line-height: 1.35; color: #3b4148
 </body></html>"""
 
 
-ICONO = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-<rect width="32" height="32" rx="7" fill="#0e3d7e"/>
-<rect x="6" y="6" width="9" height="9" rx="1.5" fill="#cce3fd"/>
-<rect x="17" y="6" width="9" height="9" rx="1.5" fill="#6aabf1"/>
-<rect x="6" y="17" width="9" height="9" rx="1.5" fill="#338ced"/>
-<rect x="17" y="17" width="9" height="9" rx="1.5" fill="#9dc8f7"/>
-</svg>
-"""
-
-
 def main() -> None:
     topo = json.loads((ROOT / "data" / "processed" / "geo" / "chile.topojson").read_text())
     destino = ROOT / "web" / "public"
@@ -159,8 +149,7 @@ def main() -> None:
         subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1",
                         f"--screenshot={png}", "--window-size=1200,630", "--virtual-time-budget=2000", f.as_uri()],
                        check=True, capture_output=True)
-    (destino / "icono.svg").write_text(ICONO)
-    print(f"{png.relative_to(ROOT)} ({png.stat().st_size / 1e3:.0f} KB) y web/public/icono.svg")
+    print(f"{png.relative_to(ROOT)} ({png.stat().st_size / 1e3:.0f} KB)")
 
 
 if __name__ == "__main__":

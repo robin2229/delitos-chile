@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { autoria, LICENCIA } from "./credito";
+import { autoria, LICENCIA, MARCA, MARCA_URL } from "./credito";
 import { cargarDatos, type Datos, type EntradaBusqueda } from "./data";
 import { calcular, escala as crearEscala, nombreDelito, POBLACION_PEQUENA, valorMetrica, type Mes } from "./calc";
 import { DIVERGENTE, MAPA, SECUENCIAL, SECUENCIAL_PERCEPCION, type Tema } from "./colores";
@@ -304,6 +304,9 @@ function Tablero({ datos }: { datos: Datos }) {
   return (
     <div className="app">
       <header className="cabecera">
+        <a className="marca" href={MARCA_URL} target="_blank" rel="noopener" aria-label={`${MARCA} (abre su sitio)`}>
+          <img src={`${import.meta.env.BASE_URL}proton-96.png`} alt="" width={32} height={32} />
+        </a>
         <h1>Delitos en Chile</h1>
         <Buscador entradas={datos.busqueda} onElegir={elegirBusqueda} />
         <nav className="pestanas" aria-label="Vistas">
