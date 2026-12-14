@@ -2,6 +2,7 @@ import type { Datos } from "../data";
 import { useState } from "react";
 import { autoria, cita, LICENCIA, WHATSAPP } from "../credito";
 import * as fmt from "../formato";
+import { NOTAS_SERIE } from "../notas";
 
 const fecha = (iso?: string) => {
   if (!iso) return "sin fecha";
@@ -36,7 +37,7 @@ export default function Acerca({ datos }: { datos: Datos }) {
         </li>
         <li>
           "Todos los robos" reúne los robos violentos (con violencia o intimidación, por sorpresa) y los robos con fuerza (en
-          vivienda, en lugar no habitado, de vehículos y de objetos de vehículos). No incluye hurtos ni robos frustrados.
+          vivienda, en lugar no habitado, de vehículos, de objetos de vehículos y otros robos con fuerza). No incluye hurtos ni robos frustrados.
         </li>
         <li>
           La tasa es el número de casos del período por cada 100.000 habitantes, con la población proyectada por el INE (base {m.poblacion.base}).
@@ -50,6 +51,15 @@ export default function Acerca({ datos }: { datos: Datos }) {
           personas detenidas y víctimas registradas. El INE no las publica por comuna. Sus denuncias y detenciones se acercan a los
           casos del CEAD, pero no calzan exacto: son fuentes con definiciones y fechas de registro distintas.
         </li>
+      </ul>
+
+      <h4>Cambios en las series</h4>
+      <p>
+        Algunas cifras cambian por razones que no son la delincuencia: leyes que crean delitos, categorías que el CEAD dejó de usar
+        y la pandemia, que en 2020 bajó mucho los casos de incivilidades y robos en la calle. Antes de comparar años lejanos, revise:
+      </p>
+      <ul>
+        {NOTAS_SERIE.map((n) => <li key={n.delito}>{n.texto}</li>)}
       </ul>
 
       <h3>Percepción y victimización (ENUSC)</h3>

@@ -269,3 +269,14 @@ describe("evaluación de Carabineros", () => {
       }
   });
 });
+
+describe("Notas de series", () => {
+  it("muestra la nota del delito elegido y solo las generales en selecciones grandes", async () => {
+    const { notasDe } = await import("./notas");
+    const cat = JSON.parse(readFileSync(new URL("../public/data/delitos_catalogo.json", import.meta.url), "utf8"));
+    expect(notasDe("d20102", cat).map((n) => n.delito)).toEqual([20102]);
+    expect(notasDe("g101", cat).map((n) => n.delito)).toEqual([10101, 10102]);
+    expect(notasDe("todos", cat).map((n) => n.delito)).toEqual([99903]);
+    expect(notasDe("robos", cat)).toEqual([]);
+  });
+});

@@ -8,6 +8,7 @@ import { anioDe, diferencia, estimacion, indicador, NOMBRE_CALIDAD, valorUsable 
 import { COMPARABLE_CEAD, INDICADORES_INE, serieIne } from "../ine";
 import { Barras, BarrasDivergentes, Lineas, type Serie } from "./graficos";
 import Descargable, { FUENTE_CEAD, fuenteEnusc } from "./Descargable";
+import { notasDe } from "../notas";
 
 interface Props {
   datos: Datos;
@@ -134,6 +135,7 @@ export default function Ficha({ datos, estado, r, cut, nombre, tema, enComparado
       <section className="ficha-bloque">
         <h3>Casos por mes</h3>
         <p className="ficha-nota">El período elegido va sombreado.</p>
+        {notasDe(estado.delito, catalogo).map((n) => <p key={n.delito} className="ficha-nota ficha-nota-serie">{n.texto}</p>)}
         <Descargable titulo={`Casos por mes de ${delito.toLowerCase()} en ${nombre}`} subtitulo={`Sombreado: ${fmt.periodo(estado.desde, estado.hasta)}`} fuente={FUENTE_CEAD} tema={tema}>
         <Lineas
           series={[{ id: "c", nombre: "Casos", valores: series.mensual, color: SERIES[tema][0] }]}
