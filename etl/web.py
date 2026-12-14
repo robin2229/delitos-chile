@@ -1,7 +1,10 @@
 """Datos para el front (web/public/data/), generados desde data/processed/.
 
-- casos.bin   cubo denso Uint16 little-endian [comuna][delito][mes] con los casos CEAD.
-              ~8,7 MB sin comprimir, ~1,8 MB con gzip (el hosting lo comprime). Con él, el
+- casos.gz.bin  cubo denso Uint16 [comuna][delito][mes] con los casos CEAD, guardado como gzip de dos
+              planos de bytes (primero todos los bytes bajos, luego todos los altos: los altos son casi
+              todos cero y comprimen mucho mejor). ~8,7 MB sin comprimir, ~1,5 MB en el archivo. Se
+              comprime aquí porque Cloudflare Pages no comprime application/octet-stream; el navegador lo
+              descomprime (DecompressionStream) y rearma el Uint16Array (web/src/cubo.ts). Con él, el
               navegador calcula cualquier combinación de período × delito × territorio.
 - cubo.json   índices del cubo: orden de comunas y delitos, primer y último mes, población
               por comuna y año, regiones.
@@ -12,10 +15,12 @@
 - serie_enusc.json  serie regional larga ENUSC 2008-2025 (base interanual del INE, 102 comunas históricas).
 - homicidios.json  víctimas de homicidio consumado (informe oficial): por región y año, y por comuna del último año.
 - ine.json    estadísticas policiales anuales del INE por región (denuncias, detenciones, víctimas).
-- territorios.json, delitos_catalogo.json, meta.json, chile.topojson (copias).
+- territorios.json, delitos_catalogo.json, meta.json (copias) y chile.topo.json (copia de chile.topojson con
+              extensión .json para que Cloudflare la sirva comprimida).
 """
 from __future__ import annotations
 
+import gzip
 import json
 import shutil
 
@@ -249,7 +254,10 @@ def main() -> None:
     cubo = np.zeros((len(comunas), len(delitos), n_meses), dtype="<u2")
     t = (d.anio.to_numpy() - a0) * 12 + d.mes.to_numpy() - 1
     cubo[d.cut_comuna.map(ic).to_numpy(), d.delito.map(idl).to_numpy(), t] = d.casos.to_numpy()
-    (DEST / "casos.bin").write_bytes(cubo.tobytes())
+    plano = cubo.ravel()
+    (DEST / "casos.gz.bin").write_bytes(gzip.compress(
+        (plano & 0xFF).astype(np.uint8).tobytes() + (plano >> 8).astype(np.uint8).tobytes(), compresslevel=9, mtime=0))
+    (DEST / "casos.bin").unlink(missing_ok=True)
 
     pob = read("poblacion_comuna_anio")
     anios = list(range(a0, ua + 1))
@@ -274,7 +282,8 @@ def main() -> None:
 
     for f in ("territorios.json", "delitos_catalogo.json", "meta.json"):
         shutil.copy(OUT / "json" / f, DEST / f)
-    shutil.copy(OUT / "geo" / "chile.topojson", DEST / "chile.topojson")
+    shutil.copy(OUT / "geo" / "chile.topojson", DEST / "chile.topo.json")
+    (DEST / "chile.topojson").unlink(missing_ok=True)
     print(f"web: cubo {cubo.shape} ({cubo.nbytes / 1e6:.1f} MB) → {DEST.relative_to(ROOT)}")
 
 

@@ -1,0 +1,4 @@
+# Cloudflare Pages: los archivos de /assets llevan hash en el nombre, así que no cambian nunca.
+# Los datos (/data) se revalidan en cada visita porque se actualizan cada semana.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

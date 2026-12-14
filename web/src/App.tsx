@@ -151,6 +151,21 @@ function Tablero({ datos }: { datos: Datos }) {
     setEstado((e) => ({ ...e, territorio: cut }));
     if (enfocar && cut !== null) setEnfoque((f) => ({ cut, n: (f?.n ?? 0) + 1 }));
   };
+  // Con teclado, el foco vuelve al buscador (el botón que lo tenía desaparece con la ficha).
+  const cerrarFicha = (conTeclado: boolean) => {
+    seleccionar(null);
+    if (conTeclado) document.querySelector<HTMLInputElement>(".buscador input")?.focus();
+  };
+  // Escape también cierra la ficha cuando el foco está en el mapa o en ninguna parte.
+  useEffect(() => {
+    if (estado.territorio === null) return;
+    const alTeclado = (ev: KeyboardEvent) => {
+      const a = document.activeElement;
+      if (ev.key === "Escape" && (!a || a === document.body || a.closest(".zona-mapa"))) setEstado((e) => ({ ...e, territorio: null }));
+    };
+    document.addEventListener("keydown", alTeclado);
+    return () => document.removeEventListener("keydown", alTeclado);
+  }, [estado.territorio]);
   const verEnMapa = (cut: number) => {
     setEstado((e) => ({ ...e, vista: "mapa", territorio: cut, nivel: cut < 100 ? "region" : e.nivel === "region" ? "comuna" : e.nivel }));
     setEnfoque((f) => ({ cut, n: (f?.n ?? 0) + 1 }));
@@ -283,7 +298,7 @@ function Tablero({ datos }: { datos: Datos }) {
   const ficha = estado.vista === "mapa" && sel !== null && valores.has(sel) ? (
     <Ficha datos={datos} estado={estado} r={r} cut={sel} nombre={nombres.get(sel)?.nombre ?? String(sel)} tema={tema}
       enComparador={estado.comparar.includes(sel)} comparadorLleno={estado.comparar.length >= MAX_COMPARAR}
-      onComparar={() => alternarComparar(sel)} onCerrar={() => seleccionar(null)} />
+      onComparar={() => alternarComparar(sel)} onCerrar={cerrarFicha} />
   ) : null;
 
   return (
@@ -291,6 +306,14 @@ function Tablero({ datos }: { datos: Datos }) {
       <header className="cabecera">
         <h1>Delitos en Chile</h1>
         <Buscador entradas={datos.busqueda} onElegir={elegirBusqueda} />
+        <nav className="pestanas" aria-label="Vistas">
+          {PESTANAS.map(([v, n]) => (
+            <button key={v} type="button" aria-current={estado.vista === v ? "page" : undefined}
+              onClick={() => { exportar.current = null; cambiar({ vista: v }); }}>
+              {n}{v === "comparar" && estado.comparar.length > 0 ? ` (${estado.comparar.length})` : ""}
+            </button>
+          ))}
+        </nav>
         {estado.vista !== "acerca" && !(estado.vista === "comparar" && estado.comparar.length === 0) && (
           <button type="button" className="tema descargar" onClick={descargar} title="Descarga como CSV los datos de la vista actual">
             Descargar CSV
@@ -300,14 +323,6 @@ function Tablero({ datos }: { datos: Datos }) {
           aria-label={tema === "oscuro" ? "Usar modo claro" : "Usar modo oscuro"}>
           {tema === "oscuro" ? "Modo claro" : "Modo oscuro"}
         </button>
-        <nav className="pestanas" aria-label="Vistas">
-          {PESTANAS.map(([v, n]) => (
-            <button key={v} type="button" aria-current={estado.vista === v ? "page" : undefined}
-              onClick={() => { exportar.current = null; cambiar({ vista: v }); }}>
-              {n}{v === "comparar" && estado.comparar.length > 0 ? ` (${estado.comparar.length})` : ""}
-            </button>
-          ))}
-        </nav>
       </header>
 
       {estado.vista !== "acerca" ? (
@@ -349,6 +364,7 @@ function Tablero({ datos }: { datos: Datos }) {
           </button>
         </div>
         {ficha && <aside className="panel">{ficha}</aside>}
+        <p className="visualmente-oculto" role="status">{ficha ? `Ficha de ${nombres.get(sel!)?.nombre ?? sel} abierta` : ""}</p>
       </main>
 
       {estado.vista === "ranking" && (

@@ -1,19 +1,20 @@
 // Tests de la lógica del front contra los datos reales de public/data (generar con etl/web.py).
 // Las cifras de referencia se calcularon en Python sobre data/processed/delitos_comuna_mes.parquet.
 import { readFileSync } from "node:fs";
+import { gunzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 import { calcular, casosAnuales, comunasDe, poblacionAnio, delitosDe, desglose, escala, idxMes, mesDeIdx, ranking, serieMensual, tasaMovil } from "./calc";
 import type { Carabineros, Cubo, EntradaBusqueda, Familia, Ine, Percepcion } from "./data";
 import { COMPARABLE_CEAD, serieIne } from "./ine";
 import { aCsv } from "./csv";
+import { rearmarCasos } from "./cubo";
 import { anioDe, diferencia, estimacion, indicador, valorUsable } from "./percepcion";
 import { buscar, norm } from "./search";
 import { escribirUrl, leerUrl, type Estado } from "./url";
 
 const dir = new URL("../public/data/", import.meta.url);
 const leer = (f: string) => JSON.parse(readFileSync(new URL(f, dir), "utf8"));
-const buf = readFileSync(new URL("casos.bin", dir));
-const cubo: Cubo = { ...leer("cubo.json"), casos: new Uint16Array(buf.buffer, buf.byteOffset, buf.byteLength / 2) };
+const cubo: Cubo = { ...leer("cubo.json"), casos: rearmarCasos(gunzipSync(readFileSync(new URL("casos.gz.bin", dir)))) };
 const catalogo: Familia[] = leer("delitos_catalogo.json");
 const busqueda: EntradaBusqueda[] = leer("territorios.json");
 const percepcion: Percepcion = leer("percepcion.json");

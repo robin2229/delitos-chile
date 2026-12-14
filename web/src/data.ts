@@ -1,5 +1,6 @@
 // Carga de los datos estáticos generados por etl/web.py (web/public/data/).
 import { feature } from "topojson-client";
+import { decodificarCasos } from "./cubo";
 import type { Topology, GeometryCollection } from "topojson-specification";
 import type { FeatureCollection, Geometry } from "geojson";
 
@@ -134,9 +135,9 @@ async function json<T>(f: string): Promise<T> {
 export async function cargarDatos(): Promise<Datos> {
   const [indice, bin, catalogo, busqueda, meta, percepcion, ine, carabineros, serieEnusc, homicidios, topo] = await Promise.all([
     json<Omit<Cubo, "casos">>("cubo.json"),
-    fetch(url("casos.bin")).then((r) => {
-      if (!r.ok) throw new Error(`No se pudo cargar casos.bin (${r.status})`);
-      return r.arrayBuffer();
+    fetch(url("casos.gz.bin")).then((r) => {
+      if (!r.ok) throw new Error(`No se pudo cargar casos.gz.bin (${r.status})`);
+      return r.arrayBuffer().then(decodificarCasos);
     }),
     json<Familia[]>("delitos_catalogo.json"),
     json<EntradaBusqueda[]>("territorios.json"),
@@ -146,11 +147,11 @@ export async function cargarDatos(): Promise<Datos> {
     json<Carabineros>("carabineros.json"),
     json<SerieEnusc>("serie_enusc.json"),
     json<Homicidios>("homicidios.json"),
-    json<Topology>("chile.topojson"),
+    json<Topology>("chile.topo.json"),
   ]);
-  const casos = new Uint16Array(bin);
+  const casos = bin;
   const esperado = indice.comunas.length * indice.delitos.length * indice.meses;
-  if (casos.length !== esperado) throw new Error(`casos.bin tiene ${casos.length} valores; se esperaban ${esperado}`);
+  if (casos.length !== esperado) throw new Error(`el cubo de casos tiene ${casos.length} valores; se esperaban ${esperado}`);
   const capa = (n: string) =>
     feature(topo, topo.objects[n] as GeometryCollection<Props>) as FeatureCollection<Geometry, Props>;
   return {

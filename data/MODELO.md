@@ -50,7 +50,7 @@ Todo se regenera con `python etl/run_all.py` desde `data/raw/`. La llave territo
 
 ## Datos que publica el sitio (`web/public/data/`, generados por `etl/web.py`)
 
-- `casos.bin` + `cubo.json`: cubo denso Uint16 [comuna][delito][mes] de casos CEAD y sus índices
+- `casos.gz.bin` + `cubo.json`: cubo denso Uint16 [comuna][delito][mes] de casos CEAD, como gzip de dos planos de bytes (bajos y luego altos; el navegador lo rearma en `web/src/cubo.ts`), y sus índices
   (orden de comunas y delitos, primer y último mes, población por año).
 - `percepcion.json`: solo los indicadores ENUSC que son proporciones con intervalo de confianza
   (`indicadores[]` con `comparable` entre 2023 y 2025 y `propio: true` si sale de `enusc_microdatos`); `valores[año][indicador][cut] = [valor, ic_inf, ic_sup, calidad]`
@@ -72,7 +72,7 @@ Todo se regenera con `python etl/run_all.py` desde `data/raw/`. La llave territo
   Error estándar por linealización (UPM en estratos, estratos de una UPM sin varianza), IC logit con t de gl grados de
   libertad y calidad con las reglas del paquete `calidad` del INE (n ≥ 60, gl ≥ 9, se ≤ p^(2/3)/9). Reproduce exacto los
   tabulados regionales 2025 (test). `null`: 2014 regional y Ñuble antes de 2018. `quiebre` = 2023 (nuevo marco muestral).
-- `territorios.json`, `delitos_catalogo.json`, `meta.json` y `chile.topojson`, copiados de `data/processed`.
+- `territorios.json`, `delitos_catalogo.json`, `meta.json` y `chile.topo.json` (con extensión .json para que Cloudflare la comprima), copiados de `data/processed`.
 
 El front calcula todo lo demás (tasas, variaciones, tasa móvil de 12 meses, rankings, desglose por delito)
 desde el cubo, en `web/src/calc.ts`. Vistas: mapa con ficha, ranking, comparador (hasta 4 territorios),

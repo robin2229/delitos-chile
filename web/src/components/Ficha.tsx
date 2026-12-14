@@ -20,7 +20,7 @@ interface Props {
   enComparador: boolean;
   comparadorLleno: boolean;
   onComparar: () => void;
-  onCerrar: () => void;
+  onCerrar: (conTeclado: boolean) => void;
 }
 
 /** Indicadores ENUSC que la ficha muestra siempre (más el elegido en el mapa, si es otro). */
@@ -81,13 +81,14 @@ export default function Ficha({ datos, estado, r, cut, nombre, tema, enComparado
   const percepcion = <BloquePercepcion datos={datos} estado={estado} cut={cut} cutReg={esComuna ? cutReg : 0} esComuna={esComuna} />;
 
   return (
-    <section className="ficha" aria-labelledby="ficha-titulo">
+    <section className="ficha" aria-labelledby="ficha-titulo"
+      onKeyDown={(ev) => { if (ev.key === "Escape" && !(ev.target instanceof HTMLSelectElement)) { ev.stopPropagation(); onCerrar(true); } }}>
       <header>
         <div>
           <h2 id="ficha-titulo">{nombre}</h2>
           {esComuna && regionNombre && <p className="ficha-region">{regionNombre}</p>}
         </div>
-        <button type="button" className="cerrar" onClick={onCerrar} aria-label="Cerrar ficha">×</button>
+        <button type="button" className="cerrar" onClick={(ev) => onCerrar(ev.detail === 0)} aria-label="Cerrar ficha (Escape)">×</button>
       </header>
       <p className="ficha-contexto">{delito}, {fmt.periodo(estado.desde, estado.hasta)}</p>
       <button type="button" className="boton-secundario" onClick={onComparar} disabled={!enComparador && comparadorLleno}
