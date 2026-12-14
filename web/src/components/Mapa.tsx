@@ -20,6 +20,7 @@ interface PropsMapa {
   colores: string[];
   clase: (cut: number) => number | null;
   atenuado: (cut: number) => boolean; // estimación poco fiable: se pinta con opacidad baja
+  rayado: (cut: number) => boolean; // poca población: rayado encima del color, que se sigue viendo
   tip: (cut: number) => ReactNode; // contenido del tooltip (null: sin tooltip)
   seleccion: number | null;
   enfoque: Enfoque | null;
@@ -85,6 +86,12 @@ export default function Mapa(p: PropsMapa) {
         } });
         m.addLayer({ id: `${s}-borde`, type: "line", source: s, paint: { "line-color": t.borde, "line-width": s === "comunas" ? 0.5 : 1 } });
       }
+      // Rayado diagonal de dos tonos (oscuro + claro): se lee sobre rellenos claros y oscuros, en ambos temas.
+      m.addImage("rayado", rayado(), { pixelRatio: 2 });
+      m.addLayer({ id: "comunas-rayado", type: "fill", source: "comunas", paint: {
+        "fill-pattern": "rayado",
+        "fill-opacity": ["case", ["boolean", ["feature-state", "r"], false], 1, 0],
+      } });
       // Límite regional siempre visible como referencia.
       m.addLayer({ id: "limite-regional", type: "line", source: "regiones",
         paint: { "line-color": t.region, "line-opacity": 0.45, "line-width": ["interpolate", ["linear"], ["zoom"], 3, 0.6, 8, 1.4] } });
@@ -140,6 +147,7 @@ export default function Mapa(p: PropsMapa) {
     for (const s of ["comunas", "regiones"]) {
       const v = s === (p.nivel === "comuna" ? "comunas" : "regiones") ? "visible" : "none";
       for (const l of ["relleno", "borde", "hover", "sel-casco", "sel"]) m.setLayoutProperty(`${s}-${l}`, "visibility", v);
+      if (s === "comunas") m.setLayoutProperty("comunas-rayado", "visibility", v);
     }
     setTip(null);
   }, [p.nivel, listo]);
@@ -154,10 +162,10 @@ export default function Mapa(p: PropsMapa) {
       : ["regiones", p.datos.regionesGeo, "cut_region"] as const;
     for (const f of geo.features) {
       const cut = (f.properties as Props)[campo]!;
-      m.setFeatureState({ source: fuente, id: cut }, { c: p.clase(cut) ?? -1, a: p.atenuado(cut) });
+      m.setFeatureState({ source: fuente, id: cut }, { c: p.clase(cut) ?? -1, a: p.atenuado(cut), r: p.rayado(cut) });
     }
     m.setPaintProperty(`${fuente}-relleno`, "fill-color", pintura(p.colores, t.sinDato));
-  }, [p.clase, p.atenuado, p.colores, p.nivel, p.tema, p.datos, listo]);
+  }, [p.clase, p.atenuado, p.rayado, p.colores, p.nivel, p.tema, p.datos, listo]);
 
   // Colores de cromo al cambiar de tema.
   useEffect(() => {
@@ -217,4 +225,18 @@ export default function Mapa(p: PropsMapa) {
       )}
     </div>
   );
+}
+
+/** Patrón de 12×12 px (6 px lógicos) con una diagonal oscura y otra clara al lado. */
+function rayado(): { width: number; height: number; data: Uint8Array } {
+  const n = 12;
+  const data = new Uint8Array(n * n * 4);
+  for (let y = 0; y < n; y++)
+    for (let x = 0; x < n; x++) {
+      const d = (x + y) % n;
+      const i = (y * n + x) * 4;
+      if (d === 0 || d === 1) data.set([20, 22, 26, 200], i);
+      else if (d === 2 || d === 3) data.set([255, 255, 255, 190], i);
+    }
+  return { width: n, height: n, data };
 }

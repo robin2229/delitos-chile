@@ -38,7 +38,7 @@ export default function Acerca({ datos }: { datos: Datos }) {
         </li>
         <li>
           La tasa es el número de casos del período por cada 100.000 habitantes, con la población proyectada por el INE (base {m.poblacion.base}).
-          En comunas con menos de 5.000 habitantes, pocos casos mueven mucho la tasa: el ranking permite excluirlas.
+          En comunas con menos de 5.000 habitantes, pocos casos mueven mucho la tasa: el mapa las marca con un rayado y el ranking permite excluirlas.
         </li>
         <li>
           La variación compara con el mismo período un año antes. Queda "sin base" si ese período tuvo cero casos.

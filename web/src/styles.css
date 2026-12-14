@@ -546,3 +546,4 @@ button, input, select { font: inherit; color: inherit; }
 .ficha-tabla th, .ficha-tabla td { padding: 4px 6px; border-bottom: 1px solid var(--linea); text-align: right; vertical-align: top; font-variant-numeric: tabular-nums; }
 .ficha-tabla th[scope="row"], .ficha-tabla thead th:first-child { text-align: left; }
 .ficha-tabla small { display: block; color: var(--tinta-2); white-space: nowrap; }
+.leyenda i.rayado { background-image: repeating-linear-gradient(135deg, rgba(20, 22, 26, 0.8) 0 1.5px, rgba(255, 255, 255, 0.75) 1.5px 3px, transparent 3px 6px); }

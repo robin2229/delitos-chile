@@ -129,6 +129,14 @@ function Tablero({ datos }: { datos: Datos }) {
     return !!e && (e[3] === "p" || e[3] === "n");
   }, [enusc, est]);
 
+  // Poca población: la tasa y la variación se mueven mucho con pocos casos. Se marca con rayado (solo casos policiales).
+  const marcaPequenas = !enusc && estado.nivel === "comuna" && estado.metrica !== "casos";
+  const rayado = useCallback((cut: number) => {
+    if (!marcaPequenas) return false;
+    const v = valores.get(cut);
+    return !!v && v.poblacion < POBLACION_PEQUENA;
+  }, [marcaPequenas, valores]);
+
   const cambiar = (c: Partial<Estado>) => setEstado((e) => {
     const n = { ...e, ...c };
     // Si cambia el nivel, una selección del otro nivel deja de tener sentido en el mapa.
@@ -182,7 +190,10 @@ function Tablero({ datos }: { datos: Datos }) {
       <Leyenda escala={esc} coloresClase={coloresClase}
         formato={(v) => (estado.metrica === "variacion" ? fmt.pctEntero(v) : fmt.valor(estado.metrica, v))}
         titulo={`${delitoNombre}, ${periodoTxt}`} subtitulo={fmt.NOMBRE_METRICA[estado.metrica]}
-        extras={haySinDato ? [{ color: t.sinDato, texto: estado.metrica === "variacion" ? "sin casos el año anterior" : "sin datos" }] : []} />
+        extras={[
+          ...(marcaPequenas ? [{ color: coloresClase[Math.floor(coloresClase.length / 2)], texto: `menos de ${fmt.entero(POBLACION_PEQUENA)} habitantes`, rayado: true }] : []),
+          ...(haySinDato ? [{ color: t.sinDato, texto: estado.metrica === "variacion" ? "sin casos el año anterior" : "sin datos" }] : []),
+        ]} />
     );
     valorFranja = (cut) => { const v = valores.get(cut); return v ? valorMetrica(v, estado.metrica) : null; };
     formatoFranja = (v) => fmt.valor(estado.metrica, v);
@@ -217,8 +228,10 @@ function Tablero({ datos }: { datos: Datos }) {
           <dt>Tasa</dt><dd>{fmt.tasa(v.tasa)}</dd>
           <dt>Variación</dt><dd>{fmt.pct(v.variacion)}</dd>
         </dl>
-        {v.poblacion < POBLACION_PEQUENA && estado.metrica === "tasa" && (
-          <span className="tip-nota">Menos de {fmt.entero(POBLACION_PEQUENA)} habitantes: la tasa varía mucho con pocos casos.</span>
+        {v.poblacion < POBLACION_PEQUENA && estado.metrica !== "casos" && (
+          <span className="tip-nota">
+            Menos de {fmt.entero(POBLACION_PEQUENA)} habitantes: la {estado.metrica === "tasa" ? "tasa" : "variación"} cambia mucho con pocos casos.
+          </span>
         )}
       </>
     );
@@ -299,6 +312,7 @@ function Tablero({ datos }: { datos: Datos }) {
             colores={coloresClase}
             clase={claseDe}
             atenuado={atenuado}
+            rayado={rayado}
             tip={tip}
             seleccion={sel}
             enfoque={enfoque}

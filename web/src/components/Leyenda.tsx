@@ -4,6 +4,7 @@ export interface Extra {
   color: string;
   texto: string;
   atenuado?: boolean; // muestra el color con la misma opacidad baja que usa el mapa
+  rayado?: boolean; // muestra el rayado de poca población sobre el color
 }
 
 interface Props {
@@ -46,7 +47,7 @@ export default function Leyenda({ escala, coloresClase, formato, titulo, subtitu
         ))}
         {extras.map((x) => (
           <li key={x.texto}>
-            <i style={{ background: x.color, opacity: x.atenuado ? OPACIDAD_ATENUADA : 1 }} />
+            <i className={x.rayado ? "rayado" : undefined} style={{ backgroundColor: x.color, opacity: x.atenuado ? OPACIDAD_ATENUADA : 1 }} />
             {x.texto}
           </li>
         ))}
