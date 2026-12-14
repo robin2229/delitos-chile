@@ -24,18 +24,22 @@ DEST = ROOT / "web" / "public" / "data"
 # Indicadores ENUSC que muestra el sitio. Solo los que el INE publica como una proporción con
 # intervalo de confianza en comuna, región y país: sumar categorías (p. ej. "bueno" + "muy bueno")
 # daría un valor sin error estándar conocido. `categoria` elige la fila cuando el tabulado de ese
-# año viene desagregado por respuesta. `comparable`: el INE mantiene la pregunta entre 2023 y 2025
-# (ver enusc_meta.json → mismo_titulo_2023_2025) y la medida es la misma.
+# año viene desagregado por respuesta. `comparable`: el INE compara 2023 con 2025 en sus síntesis comunales
+# 2025 (prueba de diferencias con diseño complejo) y la pregunta es la misma en los diccionarios de variables
+# de ambos años. Ojo: el título del tabulado puede cambiar sin que cambie la pregunta (PCOS dice "por la calle"
+# en 2023 y "por su barrio" en 2025, pero en los dos años se preguntó P_INSEG_OSCURO_1, "por su barrio").
+# La Nota Técnica N°2 (2025) ajustó cuatro indicadores de denuncia (violentos, robos no violentos, económicos
+# y ciberdelitos); ninguno se usa aquí. DEN_VHDC (delitos consultados) no cambió.
 INDICADORES = [
-    ("PCOS", "Se siente inseguro caminando de noche", "persona", {}, False),
+    ("PCOS", "Se siente inseguro caminando de noche", "persona", {}, True),
     ("PADC", "Cree que la delincuencia aumentó en su comuna", "persona", {}, True),
     ("PADB", "Cree que la delincuencia aumentó en su barrio", "persona", {}, True),
     ("PAD", "Cree que la delincuencia aumentó en el país", "persona", {}, True),
     ("PED", "Cree que será víctima de un delito en los próximos 12 meses", "persona", {}, False),
     ("VH_DC", "Hogares víctimas de algún delito en el último año", "hogar", {}, True),
     ("DEN_VHDC", "Hogares víctimas que denunciaron", "hogar", {}, True),
-    ("P_INCIVILIDADES_7", "Dice que en su barrio siempre hay balaceras o disparos", "persona", {2025: "Siempre"}, False),
-    ("P_DESORDENES_4", "Dice que en su barrio siempre hay consumo de alcohol o drogas en la calle", "persona", {2025: "Siempre"}, False),
+    ("P_INCIVILIDADES_7", "Dice que en su barrio siempre hay balaceras o disparos", "persona", {2025: "Siempre"}, True),
+    ("P_DESORDENES_4", "Dice que en su barrio siempre hay consumo de alcohol o drogas en la calle", "persona", {2025: "Siempre"}, True),
 ]
 CALIDAD = {"fiable": "f", "poco_fiable": "p", "no_fiable": "n", "cero_muestral": "c"}
 

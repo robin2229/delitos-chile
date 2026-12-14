@@ -34,7 +34,9 @@ Todo se regenera con `python etl/run_all.py` desde `data/raw/`. La llave territo
 - Solo comunas de la muestra de cada año (136); las demás **no tienen fila** (no se imputa nada).
 - `calidad` viene de la nota oficial del INE: `fiable`, `poco_fiable`, `no_fiable`, `cero_muestral`.
 - `se_aprox` y `cv_aprox` se derivan del IC; `n_muestral` no se publica por comuna (vacío).
-- Antes de comparar 2023 con 2025, revisar `enusc_meta.json` → `titulo_distinto_2023_2025`.
+- Comparar 2023 con 2025: el INE lo hace en sus síntesis comunales 2025 para todos los indicadores del sitio
+  (ver el comentario de `INDICADORES` en `etl/web.py`). `titulo_distinto_2023_2025` en `enusc_meta.json` es solo
+  una alerta: el título del tabulado cambia a veces sin que cambie la pregunta (PCOS).
 
 ## JSON para el front (`data/processed/json/`)
 

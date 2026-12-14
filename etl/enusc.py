@@ -145,8 +145,8 @@ def main() -> None:
         "tabulados": {int(a): {"comunas": int(g[g.nivel == "comuna"].cut.nunique()), "indicadores": int(g.indicador.nunique())}
                       for a, g in t.groupby("anio")},
         "sae": {"anio": 2024, "comunas": int(len(s))},
-        # Mismo código en 2023 y 2025 no basta: si la pregunta cambió, la serie no es comparable.
-        # Esta lista es una condición necesaria; la comparabilidad oficial la declara el INE.
+        # Solo informativo: el título del tabulado puede cambiar sin que cambie la pregunta (p. ej. PCOS).
+        # La comparabilidad que usa el sitio se revisó contra los diccionarios y las síntesis del INE (etl/web.py).
         "mismo_titulo_2023_2025": sorted(_mismo_titulo(t)),
         "titulo_distinto_2023_2025": sorted(_titulo_distinto(t)),
         **fecha_descarga("ine_enusc", r"tabulados comunales"),

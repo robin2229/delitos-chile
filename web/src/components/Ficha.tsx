@@ -4,7 +4,7 @@ import { casosAnuales, comunasDe, desglose, poblacionAnio, idxMes, mesDeIdx, nom
 import type { Estado } from "../url";
 import { SERIES, type Tema } from "../colores";
 import * as fmt from "../formato";
-import { anioDe, estimacion, indicador, NOMBRE_CALIDAD, valorUsable } from "../percepcion";
+import { anioDe, diferencia, estimacion, indicador, NOMBRE_CALIDAD, valorUsable } from "../percepcion";
 import { COMPARABLE_CEAD, INDICADORES_INE, serieIne } from "../ine";
 import { Barras, Lineas, type Serie } from "./graficos";
 
@@ -205,7 +205,9 @@ function BloquePercepcion({ datos, estado, cut, cutReg, esComuna }: { datos: Dat
           const reg = fuente !== cutReg && cutReg ? valorUsable(estimacion(P, id, a, cutReg)) : null;
           const pais = valorUsable(estimacion(P, id, a, 0));
           const previo = ind.anios.filter((x) => x < a).at(-1);
-          const vPrev = previo ? valorUsable(estimacion(P, id, previo, fuente)) : null;
+          const ePrev = previo ? estimacion(P, id, previo, fuente) : undefined;
+          const vPrev = valorUsable(ePrev);
+          const dif = ind.comparable ? diferencia(e, ePrev) : null;
           return (
             <li key={id}>
               <span className="enusc-nombre">{ind.nombre}</span>
@@ -220,9 +222,13 @@ function BloquePercepcion({ datos, estado, cut, cutReg, esComuna }: { datos: Dat
               </span>
               {previo && vPrev !== null && (
                 <span className="enusc-detalle">
-                  {ind.comparable
-                    ? `En ${previo}: ${fmt.porcentaje(vPrev)}.`
-                    : `En ${previo}: ${fmt.porcentaje(vPrev)}, con otra pregunta; no es comparable.`}
+                  {!ind.comparable
+                    ? `En ${previo}: ${fmt.porcentaje(vPrev)}, con otra pregunta; no es comparable.`
+                    : !dif
+                      ? `En ${previo}: ${fmt.porcentaje(vPrev)}.`
+                      : dif.significativa
+                        ? `En ${previo}: ${fmt.porcentaje(vPrev)}. ${dif.puntos > 0 ? "Subió" : "Bajó"} ${fmt.puntos(Math.abs(dif.puntos))}, un cambio estadísticamente significativo.`
+                        : `En ${previo}: ${fmt.porcentaje(vPrev)}. La diferencia no es estadísticamente significativa.`}
                 </span>
               )}
             </li>

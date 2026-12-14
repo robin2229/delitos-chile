@@ -277,12 +277,10 @@ def test_percepcion_web_solo_proporciones_con_intervalo():
                 assert q in "fpnc"
                 if v is not None and lo is not None and hi is not None:
                     assert lo - 0.05 <= v <= hi + 0.05, (ind["id"], a, v, lo, hi)
-    # Solo se declaran comparables los que el INE mantuvo con el mismo título.
-    import json
-    meta = json.loads((web.OUT / "enusc_meta.json").read_text())
-    for ind in d["indicadores"]:
-        if ind["comparable"]:
-            assert ind["id"] in meta["mismo_titulo_2023_2025"]
+    # Comparable solo tiene sentido con dos años; los que el INE compara en sus síntesis 2025 lo están.
+    comp = {ind["id"]: ind["comparable"] for ind in d["indicadores"] if len(ind["anios"]) > 1}
+    assert all(comp.values()), comp
+    assert {"PCOS", "PADC", "VH_DC", "DEN_VHDC"} <= comp.keys()
 
 
 def test_ine_web_regiones_suman_pais_y_vacios_en_null():

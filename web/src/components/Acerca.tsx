@@ -66,8 +66,10 @@ export default function Acerca({ datos }: { datos: Datos }) {
           comunas vecinas.
         </li>
         <li>
-          Algunas preguntas cambiaron entre 2023 y 2025 (por ejemplo, la inseguridad al caminar de noche pasó de "por la calle" a
-          "por su barrio"). En esos casos el sitio muestra los dos años pero avisa que no son comparables.
+          Los indicadores de la encuesta que muestra el sitio se pueden comparar entre 2023 y 2025: la pregunta es la misma y el
+          INE hace esa comparación en sus síntesis comunales. La ficha dice si el cambio es estadísticamente significativo al
+          95 %, con una prueba aproximada a partir de los intervalos que publica el INE (el INE usa el diseño muestral completo,
+          así que en casos al límite su conclusión puede diferir).
         </li>
         <li>
           La victimización de hogares por delitos violentos de {datos.percepcion.sae.anio} es una estimación experimental del INE

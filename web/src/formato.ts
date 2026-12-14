@@ -32,6 +32,7 @@ export const NOMBRE_METRICA: Record<Metrica, string> = {
 };
 
 /** Porcentaje ya expresado en 0–100 (ENUSC), con un decimal. */
+export const puntos = (v: number) => `${nf1.format(v)} ${v === 1 ? "punto" : "puntos"}`;
 export const porcentaje = (v: number) => `${nf1.format(v)} %`;
 export const intervalo = (a: number | null, b: number | null) => (a === null || b === null ? "sin intervalo" : `${nf1.format(a)} a ${nf1.format(b)} %`);
 /** Para ejes: 1,8 M, 600 mil (sin depender del ICU de cada navegador). */

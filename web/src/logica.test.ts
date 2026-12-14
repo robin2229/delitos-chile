@@ -6,7 +6,7 @@ import { calcular, casosAnuales, comunasDe, poblacionAnio, delitosDe, desglose, 
 import type { Cubo, EntradaBusqueda, Familia, Ine, Percepcion } from "./data";
 import { COMPARABLE_CEAD, serieIne } from "./ine";
 import { aCsv } from "./csv";
-import { anioDe, estimacion, indicador, valorUsable } from "./percepcion";
+import { anioDe, diferencia, estimacion, indicador, valorUsable } from "./percepcion";
 import { buscar, norm } from "./search";
 import { escribirUrl, leerUrl, type Estado } from "./url";
 
@@ -234,5 +234,20 @@ describe("contexto INE", () => {
   it("población de una región en un año", () => {
     const rm = comunasDe(cubo, 13);
     expect(poblacionAnio(cubo, rm, 2025)).toBeGreaterThan(8_000_000);
+  });
+});
+
+describe("cambio 2023 → 2025 en la encuesta", () => {
+  // Síntesis comunal ENUSC 2025 de Ñuñoa (INE): la percepción de aumento de la delincuencia cambia de forma
+  // significativa en país, comuna y barrio; la inseguridad al caminar de noche (61,5 % → 61,4 %) no.
+  const dif = (id: string) => diferencia(estimacion(percepcion, id, 2025, 13120), estimacion(percepcion, id, 2023, 13120));
+  it("coincide con el INE en Ñuñoa", () => {
+    for (const id of ["PAD", "PADC", "PADB"]) expect(dif(id)?.significativa, id).toBe(true);
+    expect(dif("PCOS")?.significativa).toBe(false);
+    expect(dif("PAD")!.puntos).toBeCloseTo(64.2 - 77.2, 0);
+  });
+  it("los indicadores con dos años son comparables (PCOS incluido) y sin intervalo no hay prueba", () => {
+    for (const ind of percepcion.indicadores) if (ind.anios.length > 1) expect(ind.comparable, ind.id).toBe(true);
+    expect(diferencia([50, null, null, "f"], [40, 35, 45, "f"])).toBeNull();
   });
 });
