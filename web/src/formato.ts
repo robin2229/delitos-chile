@@ -34,3 +34,6 @@ export const NOMBRE_METRICA: Record<Metrica, string> = {
 /** Porcentaje ya expresado en 0–100 (ENUSC), con un decimal. */
 export const porcentaje = (v: number) => `${nf1.format(v)} %`;
 export const intervalo = (a: number | null, b: number | null) => (a === null || b === null ? "sin intervalo" : `${nf1.format(a)} a ${nf1.format(b)} %`);
+/** Para ejes: 1,8 M, 600 mil (sin depender del ICU de cada navegador). */
+export const corto = (n: number) =>
+  Math.abs(n) >= 1e6 ? `${nf1.format(n / 1e6).replace(/,0$/, "")} M` : Math.abs(n) >= 1e4 ? `${nf0.format(n / 1e3)} mil` : nf0.format(n);

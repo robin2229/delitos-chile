@@ -245,3 +245,21 @@ export function desglose(c: Cubo, catalogo: Familia[], sel: string, comunasIdx: 
     })
     .sort((a, b) => b.casos - a.casos);
 }
+
+/** Casos de cada año calendario completo (null si el cubo no cubre los 12 meses de ese año). */
+export function casosAnuales(c: Cubo, mensual: number[], anios: number[]): (number | null)[] {
+  return anios.map((a) => {
+    const i0 = idxMes(c, [a, 1]);
+    if (i0 < 0 || i0 + 11 >= c.meses) return null;
+    let s = 0;
+    for (let t = i0; t <= i0 + 11; t++) s += mensual[t];
+    return s;
+  });
+}
+
+/** Población de un conjunto de comunas en un año (el último disponible si el año no está). */
+export function poblacionAnio(c: Cubo, comunasIdx: number[], anio: number): number {
+  const k = c.anios_poblacion.indexOf(anio);
+  const j = k >= 0 ? k : c.anios_poblacion.length - 1;
+  return comunasIdx.reduce((s, ci) => s + c.poblacion[ci][j], 0);
+}

@@ -61,9 +61,11 @@ interface PropsLineas {
   banda?: [number, number]; // período elegido, sombreado
   alto?: number;
   leyenda?: boolean;
+  porAnio?: number; // puntos por año: 12 en series mensuales, 1 en anuales
+  formatoEje?: (v: number) => string;
 }
 
-export function Lineas({ series, desde, etiqueta, anio, esEnero, formato, titulo, banda, alto = 170, leyenda }: PropsLineas) {
+export function Lineas({ series, desde, etiqueta, anio, esEnero, formato, titulo, banda, alto = 170, leyenda, porAnio = 12, formatoEje = formato }: PropsLineas) {
   const [ref, ancho] = useAncho<HTMLDivElement>();
   const [cursor, setCursor] = useState<number | null>(null);
   const n = series[0]?.valores.length ?? 0;
@@ -96,7 +98,7 @@ export function Lineas({ series, desde, etiqueta, anio, esEnero, formato, titulo
 
   // Años en el eje X: tantos como quepan con ~44 px entre ellos.
   const pxMes = anchoPlot / Math.max(1, n - 1 - desde);
-  const pasoAnios = Math.max(1, Math.ceil(44 / (12 * pxMes)));
+  const pasoAnios = Math.max(1, Math.ceil(44 / (porAnio * pxMes)));
   const anios: number[] = [];
   for (let i = desde; i < n; i++) if (esEnero(i) && anio(i) % pasoAnios === 0) anios.push(i);
 
@@ -135,7 +137,7 @@ export function Lineas({ series, desde, etiqueta, anio, esEnero, formato, titulo
           {ticks.map((t) => (
             <g key={t}>
               <line className={t === 0 ? "grafico-base" : "grafico-grilla"} x1={m.izq} x2={m.izq + anchoPlot} y1={Y(t)} y2={Y(t)} />
-              <text className="grafico-eje" x={m.izq - 6} y={Y(t)} dy="0.32em" textAnchor="end">{formato(t)}</text>
+              <text className="grafico-eje" x={m.izq - 6} y={Y(t)} dy="0.32em" textAnchor="end">{formatoEje(t)}</text>
             </g>
           ))}
           {anios.map((i) => (

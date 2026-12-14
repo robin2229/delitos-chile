@@ -7,6 +7,7 @@
               por comuna y año, regiones.
 - percepcion.json  indicadores ENUSC (proporciones con IC) por año, indicador y territorio,
               más la estimación SAE experimental para comunas fuera de la muestra.
+- ine.json    estadísticas policiales anuales del INE por región (denuncias, detenciones, víctimas).
 - territorios.json, delitos_catalogo.json, meta.json, chile.topojson (copias).
 """
 from __future__ import annotations
@@ -80,6 +81,38 @@ def percepcion() -> dict:
     }
 
 
+# Medidas de ine_regional_anual que usa el sitio: clave corta → (institución, medida).
+MEDIDAS_INE = {
+    "den_c": ("carabineros", "denuncias"),
+    "det_c": ("carabineros", "detenciones"),
+    "pd_c": ("carabineros", "personas_detenidas"),
+    "vic_c": ("carabineros", "victimas"),
+    "den_p": ("pdi", "denuncias"),
+    "pd_p": ("pdi", "personas_detenidas"),
+    "vic_p": ("pdi", "victimas"),
+}
+
+
+def ine() -> dict:
+    """ine.json: regiones[cut][medida] = valores por año (null si el INE no lo publica; cut 0 = país).
+
+    La PDI no separa Ñuble de Biobío antes de 2019: esos años quedan en null, nunca en cero.
+    """
+    d = read("ine_regional_anual")
+    anios = list(range(int(d.anio.min()), int(d.anio.max()) + 1))
+    out: dict[str, dict[str, list]] = {}
+    for clave, (inst, med) in MEDIDAS_INE.items():
+        s = d[(d.institucion == inst) & (d.medida == med)]
+        if s.empty:
+            raise ValueError(f"ine: falta {inst}/{med} en ine_regional_anual")
+        if s.duplicated(["anio", "cut_region"]).any():
+            raise ValueError(f"ine: {inst}/{med} tiene filas duplicadas")
+        t = s.pivot(index="cut_region", columns="anio", values="valor").reindex(columns=anios)
+        for cut, fila in t.iterrows():
+            out.setdefault(str(int(cut)), {})[clave] = [None if v != v else int(v) for v in fila]
+    return {"anios": anios, "publicacion": int(d.publicacion.max()), "regiones": out}
+
+
 def main() -> None:
     DEST.mkdir(parents=True, exist_ok=True)
     d = read("delitos_comuna_mes")
@@ -116,6 +149,8 @@ def main() -> None:
     (DEST / "cubo.json").write_text(json.dumps(indice, ensure_ascii=False, separators=(",", ":")))
 
     (DEST / "percepcion.json").write_text(json.dumps(percepcion(), ensure_ascii=False, separators=(",", ":")))
+
+    (DEST / "ine.json").write_text(json.dumps(ine(), ensure_ascii=False, separators=(",", ":")))
 
     for f in ("territorios.json", "delitos_catalogo.json", "meta.json"):
         shutil.copy(OUT / "json" / f, DEST / f)

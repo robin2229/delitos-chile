@@ -2,8 +2,9 @@
 // Las cifras de referencia se calcularon en Python sobre data/processed/delitos_comuna_mes.parquet.
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { calcular, comunasDe, delitosDe, desglose, escala, idxMes, mesDeIdx, ranking, serieMensual, tasaMovil } from "./calc";
-import type { Cubo, EntradaBusqueda, Familia, Percepcion } from "./data";
+import { calcular, casosAnuales, comunasDe, poblacionAnio, delitosDe, desglose, escala, idxMes, mesDeIdx, ranking, serieMensual, tasaMovil } from "./calc";
+import type { Cubo, EntradaBusqueda, Familia, Ine, Percepcion } from "./data";
+import { COMPARABLE_CEAD, serieIne } from "./ine";
 import { aCsv } from "./csv";
 import { anioDe, estimacion, indicador, valorUsable } from "./percepcion";
 import { buscar, norm } from "./search";
@@ -16,6 +17,7 @@ const cubo: Cubo = { ...leer("cubo.json"), casos: new Uint16Array(buf.buffer, bu
 const catalogo: Familia[] = leer("delitos_catalogo.json");
 const busqueda: EntradaBusqueda[] = leer("territorios.json");
 const percepcion: Percepcion = leer("percepcion.json");
+const ine: Ine = leer("ine.json");
 const iStgo = cubo.comunas.indexOf(13101);
 
 describe("cubo y cálculo", () => {
@@ -203,5 +205,34 @@ describe("URL", () => {
   it("ignora valores inválidos y limita el comparador a 4", () => {
     expect(leerUrl("#m=foo&d=<x>&p=2025-13_2026-01&v=nada&capa=x&i=<b>", base)).toEqual(base);
     expect(leerUrl("#c=1,2,2,3,4,5", base).comparar).toEqual([1, 2, 3, 4]);
+  });
+});
+
+describe("contexto INE", () => {
+  it("casos anuales del CEAD y denuncias + detenciones del INE cuadran con validacion_cead_vs_ine.csv", () => {
+    const todas = comunasDe(cubo, 0);
+    const cead = casosAnuales(cubo, serieMensual(cubo, catalogo, "todos", todas), ine.anios);
+    const ineTotal = serieIne(ine, 0, COMPARABLE_CEAD);
+    expect(cead[0]).toBe(1817168); // 2013
+    expect(ineTotal[0]).toBe(1827119);
+    expect(cead[ine.anios.indexOf(2019)]).toBe(1899099);
+  });
+
+  it("un año incompleto del cubo queda en null", () => {
+    expect(casosAnuales(cubo, new Array(cubo.meses).fill(1), [cubo.fin[0]])).toEqual([cubo.fin[1] === 12 ? 12 : null]);
+  });
+
+  it("las regiones suman el país y Ñuble sin PDI antes de 2019 queda en null, no en cero", () => {
+    const k = ine.anios.indexOf(2024);
+    const suma = cubo.regiones.reduce((s, r) => s + serieIne(ine, r.cut, ["den_c", "den_p"])[k]!, 0);
+    expect(suma).toBe(serieIne(ine, 0, ["den_c", "den_p"])[k]);
+    const nuble = serieIne(ine, 16, ["den_c", "den_p"]);
+    expect(nuble[ine.anios.indexOf(2018)]).toBeNull();
+    expect(nuble[ine.anios.indexOf(2019)]).toBeGreaterThan(0);
+  });
+
+  it("población de una región en un año", () => {
+    const rm = comunasDe(cubo, 13);
+    expect(poblacionAnio(cubo, rm, 2025)).toBeGreaterThan(8_000_000);
   });
 });

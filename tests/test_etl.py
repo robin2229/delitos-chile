@@ -283,3 +283,18 @@ def test_percepcion_web_solo_proporciones_con_intervalo():
     for ind in d["indicadores"]:
         if ind["comparable"]:
             assert ind["id"] in meta["mismo_titulo_2023_2025"]
+
+
+def test_ine_web_regiones_suman_pais_y_vacios_en_null():
+    """ine.json: 16 regiones + país; las regiones suman el país donde todas tienen dato; nunca ceros inventados."""
+    import web
+
+    d = web.ine()
+    assert sorted(int(c) for c in d["regiones"]) == list(range(17))
+    for clave in web.MEDIDAS_INE:
+        for k, _ in enumerate(d["anios"]):
+            regs = [d["regiones"][str(c)][clave][k] for c in range(1, 17)]
+            pais = d["regiones"]["0"][clave][k]
+            if None not in regs:
+                assert sum(regs) == pais, (clave, d["anios"][k])
+    assert d["regiones"]["16"]["den_p"][d["anios"].index(2018)] is None

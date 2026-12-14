@@ -46,6 +46,7 @@ export interface Meta {
   cead: { ultimo_mes: string; primer_mes: string; descargado: string; verificado: string };
   poblacion: { base: string; verificado?: string };
   geo: { sin_poligono: number[]; verificado?: string };
+  ine_policiales?: { anios: [number, number]; verificado?: string };
   enusc?: { tabulados?: Record<string, { comunas: number }>; verificado?: string };
   [k: string]: unknown;
 }
@@ -71,12 +72,22 @@ export interface Percepcion {
   sae: { anio: number; nombre: string; valores: Record<string, [number, number, number]> };
 }
 
+/** Clave corta de cada medida de ine.json: denuncias, detenciones, personas detenidas, víctimas; c = Carabineros, p = PDI. */
+export type MedidaIne = "den_c" | "det_c" | "pd_c" | "vic_c" | "den_p" | "pd_p" | "vic_p";
+
+export interface Ine {
+  anios: number[];
+  publicacion: number;
+  regiones: Record<string, Record<MedidaIne, (number | null)[]>>; // cut región (0 = país) → medida → por año
+}
+
 export interface Datos {
   cubo: Cubo;
   catalogo: Familia[];
   busqueda: EntradaBusqueda[];
   meta: Meta;
   percepcion: Percepcion;
+  ine: Ine;
   comunasGeo: FeatureCollection<Geometry, Props>;
   regionesGeo: FeatureCollection<Geometry, Props>;
   sinDemarcarGeo: FeatureCollection<Geometry, Props>;
@@ -91,7 +102,7 @@ async function json<T>(f: string): Promise<T> {
 }
 
 export async function cargarDatos(): Promise<Datos> {
-  const [indice, bin, catalogo, busqueda, meta, percepcion, topo] = await Promise.all([
+  const [indice, bin, catalogo, busqueda, meta, percepcion, ine, topo] = await Promise.all([
     json<Omit<Cubo, "casos">>("cubo.json"),
     fetch(url("casos.bin")).then((r) => {
       if (!r.ok) throw new Error(`No se pudo cargar casos.bin (${r.status})`);
@@ -101,6 +112,7 @@ export async function cargarDatos(): Promise<Datos> {
     json<EntradaBusqueda[]>("territorios.json"),
     json<Meta>("meta.json"),
     json<Percepcion>("percepcion.json"),
+    json<Ine>("ine.json"),
     json<Topology>("chile.topojson"),
   ]);
   const casos = new Uint16Array(bin);
@@ -114,6 +126,7 @@ export async function cargarDatos(): Promise<Datos> {
     busqueda,
     meta,
     percepcion,
+    ine,
     comunasGeo: capa("comunas"),
     regionesGeo: capa("regiones"),
     sinDemarcarGeo: capa("sin_demarcar"),

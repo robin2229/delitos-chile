@@ -44,8 +44,9 @@ export default function Acerca({ datos }: { datos: Datos }) {
           La variación compara con el mismo período un año antes. Queda "sin base" si ese período tuvo cero casos.
         </li>
         <li>
-          Al cruzar los totales anuales con las denuncias que publica el INE (Carabineros y PDI), el CEAD resulta algo mayor
-          porque suma las detenciones en flagrancia y usa otra fecha de registro. Son fuentes con definiciones distintas.
+          La ficha suma, como contexto, las estadísticas policiales anuales del INE por región: denuncias, detenciones en flagrancia,
+          personas detenidas y víctimas registradas. El INE no las publica por comuna. Sus denuncias y detenciones se acercan a los
+          casos del CEAD, pero no calzan exacto: son fuentes con definiciones y fechas de registro distintas.
         </li>
       </ul>
 
@@ -80,6 +81,8 @@ export default function Acerca({ datos }: { datos: Datos }) {
         <dd>Hasta {fmt.MESES[um - 1]} de {ua}. Revisado el {fecha(m.cead.verificado)}.</dd>
         <dt>Encuesta ENUSC (INE)</dt>
         <dd>Versiones {anios}. Revisado el {fecha(m.enusc?.verificado)}.</dd>
+        <dt>Estadísticas policiales (INE)</dt>
+        <dd>Años {m.ine_policiales?.anios.join(" a ")}. Revisado el {fecha(m.ine_policiales?.verificado)}.</dd>
         <dt>Población (INE)</dt>
         <dd>Proyecciones base {m.poblacion.base}. Revisado el {fecha(m.poblacion.verificado)}.</dd>
         <dt>Límites comunales (BCN)</dt>

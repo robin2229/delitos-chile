@@ -1,10 +1,11 @@
 import { useMemo } from "react";
 import type { Datos } from "../data";
-import { comunasDe, desglose, idxMes, mesDeIdx, nombreDelito, POBLACION_PEQUENA, ranking, serieMensual, tasaMovil, type calcular, type Valor } from "../calc";
+import { casosAnuales, comunasDe, desglose, poblacionAnio, idxMes, mesDeIdx, nombreDelito, POBLACION_PEQUENA, ranking, serieMensual, tasaMovil, type calcular, type Valor } from "../calc";
 import type { Estado } from "../url";
 import { SERIES, type Tema } from "../colores";
 import * as fmt from "../formato";
 import { anioDe, estimacion, indicador, NOMBRE_CALIDAD, valorUsable } from "../percepcion";
+import { COMPARABLE_CEAD, INDICADORES_INE, serieIne } from "../ine";
 import { Barras, Lineas, type Serie } from "./graficos";
 
 interface Props {
@@ -168,6 +169,8 @@ export default function Ficha({ datos, estado, r, cut, nombre, tema, enComparado
 
       {estado.capa !== "enusc" && percepcion}
 
+      <BloqueIne datos={datos} cutReg={cutReg} esComuna={esComuna} regionNombre={regionNombre ?? ""} tema={tema} />
+
       <p className="ficha-pob">Población estimada: {fmt.entero(v.poblacion)} (INE, base {datos.meta.poblacion.base}).</p>
     </section>
   );
@@ -237,6 +240,82 @@ function BloquePercepcion({ datos, estado, cut, cutReg, esComuna }: { datos: Dat
           {P.sae.nombre}, {P.sae.anio}: {fmt.porcentaje(sae[0])} (intervalo {fmt.intervalo(sae[1], sae[2])}).
           Es un dato experimental del INE.
         </p>
+      )}
+    </section>
+  );
+}
+
+function BloqueIne({ datos, cutReg, esComuna, regionNombre, tema }: { datos: Datos; cutReg: number; esComuna: boolean; regionNombre: string; tema: Tema }) {
+  const { cubo, catalogo, ine } = datos;
+  const anios = ine.anios;
+  const series = useMemo(() => {
+    const reg = comunasDe(cubo, cutReg);
+    const todas = comunasDe(cubo, 0);
+    return {
+      cead: casosAnuales(cubo, serieMensual(cubo, catalogo, "todos", reg), anios),
+      ine: serieIne(ine, cutReg, COMPARABLE_CEAD),
+      pob: anios.map((a) => poblacionAnio(cubo, reg, a)),
+      pobPais: anios.map((a) => poblacionAnio(cubo, todas, a)),
+    };
+  }, [cubo, catalogo, ine, cutReg, anios]);
+
+  // Último año con denuncias publicadas para esta región.
+  const den = serieIne(ine, cutReg, INDICADORES_INE[0].claves);
+  let k = anios.length - 1;
+  while (k > 0 && den[k] === null) k--;
+  const anio = anios[k];
+  const c = series.cead[k], i = series.ine[k];
+  const neutro = tema === "oscuro" ? "#a3aab2" : "#59616a";
+  const faltanAnios = INDICADORES_INE.some((x) => serieIne(ine, cutReg, x.claves).some((v) => v === null));
+
+  return (
+    <section className="ficha-bloque">
+      <h3>Denuncias y detenciones según el INE</h3>
+      <p className="ficha-nota">
+        Estadísticas policiales anuales del INE, publicación {ine.publicacion}.{" "}
+        {esComuna && `El INE no las publica por comuna: son las de la ${regionNombre}.`}
+      </p>
+      <dl className="ficha-kpi">
+        {INDICADORES_INE.map((x) => {
+          const s = serieIne(ine, cutReg, x.claves);
+          const pais = serieIne(ine, 0, x.claves);
+          const v = s[k], ant = k > 0 ? s[k - 1] : null;
+          const tasa = v !== null ? (v / series.pob[k]) * 1e5 : null;
+          const tasaPais = pais[k] !== null ? (pais[k]! / series.pobPais[k]) * 1e5 : null;
+          return (
+            <div key={x.id}>
+              <dt>{x.nombre} en {anio}</dt>
+              <dd>{v === null ? "sin dato" : fmt.entero(v)}</dd>
+              <p className="ficha-comp">{x.detalle}</p>
+              {tasa !== null && (
+                <p className="ficha-comp">
+                  {fmt.tasa(tasa)} por 100.000 hab.{tasaPais !== null ? `; país ${fmt.tasa(tasaPais)}` : ""}
+                </p>
+              )}
+              {v !== null && ant !== null && ant > 0 && <p className="ficha-comp">{fmt.pct(v / ant - 1)} respecto de {anio - 1}</p>}
+            </div>
+          );
+        })}
+      </dl>
+      <p className="ficha-nota">Casos policiales del CEAD (todos los delitos) y denuncias más detenciones del INE, por año.</p>
+      <Lineas
+        series={[
+          { id: "cead", nombre: "CEAD", valores: series.cead, color: SERIES[tema][0] },
+          { id: "ine", nombre: "INE", valores: series.ine, color: neutro, trazo: "guiones" },
+        ]}
+        desde={0} porAnio={1} leyenda etiqueta={(j) => String(anios[j])} anio={(j) => anios[j]} esEnero={() => true}
+        formato={fmt.entero} formatoEje={fmt.corto}
+        titulo={`Casos policiales del CEAD y denuncias más detenciones del INE por año, ${regionNombre}`}
+      />
+      {c !== null && i !== null && (
+        <p className="enusc-frase">
+          En {anio}, el CEAD registra {fmt.entero(c)} casos y el INE {fmt.entero(i)} denuncias y detenciones
+          ({c >= i ? `el CEAD cuenta ${fmt.porcentaje((c / i - 1) * 100)} más` : `el INE cuenta ${fmt.porcentaje((i / c - 1) * 100)} más`}). No calzan exacto porque son fuentes con
+          definiciones y fechas de registro distintas.
+        </p>
+      )}
+      {faltanAnios && (
+        <p className="ficha-nota">Algunos años no tienen dato: antes de 2019 la PDI informaba Ñuble dentro de Biobío.</p>
       )}
     </section>
   );
