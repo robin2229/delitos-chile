@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+node_modules/
+
+# Los archivos crudos se regeneran con etl/download/run_all.py; en git solo quedan
+# los manifest (trazabilidad: URL, fecha, sha256) y los LEEME.
+data/raw/*/20*/
+data/raw/ultimo_resumen.json
+
+# Salidas del ETL: se regeneran con `python etl/run_all.py` (son ~15 MB y cambian en cada corrida).
+data/processed/

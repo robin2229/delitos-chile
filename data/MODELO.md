@@ -1,0 +1,57 @@
+# Modelo de datos (`data/processed/`)
+
+Todo se regenera con `python etl/run_all.py` desde `data/raw/`. La llave territorial es siempre el **CUT**
+(código único territorial): comuna de 4 o 5 dígitos, región de 1 o 2 (`cut_region = cut_comuna // 1000`).
+`0` significa "total país".
+
+## Tablas (Parquet)
+
+| Tabla | Grano | Columnas principales |
+|---|---|---|
+| `territorios` | comuna (346) | `cut_comuna`, `nombre_comuna` (INE), `nombre_cead`, `cut_provincia`, `nombre_provincia`, `cut_region`, `nombre_region`, `region_corto`, `nombre_normalizado` |
+| `regiones` | región (16) | `cut_region`, `nombre_region`, `region_corto`, `nombre_normalizado`, `orden` (norte → sur) |
+| `delitos_catalogo` | subgrupo (48) | `familia`, `nombre_familia` (8), `grupo`, `nombre_grupo` (23), `delito`, `nombre_delito` |
+| `delitos_comuna_mes` | comuna × mes × subgrupo | `cut_comuna`, `anio`, `mes`, `familia`, `grupo`, `delito`, `casos`, `fuente`, `poblacion`, `tasa_100k`, `variacion_interanual` |
+| `cead_region_mes` | región × mes × subgrupo | total regional oficial del CEAD (solo para validar) |
+| `poblacion_comuna_anio` | comuna × año | `cut_comuna`, `anio` (2002–2035), `poblacion`, `base` ("2017") |
+| `percepcion_territorio` | territorio × año × indicador × categoría | `nivel` (pais/region/comuna), `cut`, `anio`, `indicador`, `titulo`, `unidad` (persona/hogar), `categoria`, `valor_pct`, `ic_inf`, `ic_sup`, `se_aprox`, `cv_aprox`, `n_muestral`, `calidad`, `confiable`, `subpoblacion`, `fuente` |
+| `enusc_comunal_experimental` | comuna (136) | SAE 2024: `valor_pct`, `ic_inf`, `ic_sup`, `cv_log`, `tipo_estimacion`, `experimental` |
+| `ine_regional_anual` | institución × medida × año × región | `institucion` (carabineros/pdi), `medida` (denuncias, detenciones, personas_detenidas, victimas), `anio`, `cut_region` (0 = total), `valor`, `publicacion` |
+
+### Reglas de `delitos_comuna_mes`
+
+- Solo el nivel **subgrupo** (`delito`). Grupos y familias se obtienen sumando: el ETL verifica que
+  coincidan con las filas de grupo y familia que publica el CEAD.
+- Las filas con `casos = 0` son ceros reales, no datos faltantes. La serie se corta en el último mes publicado
+  (`cead_meta.json`), porque el CEAD rellena con 0 los meses futuros.
+- `tasa_100k` = casos / población del año × 100.000 (población comunal base 2017).
+- `variacion_interanual` = casos / casos del mismo mes del año anterior − 1. Queda vacía si el año anterior
+  tuvo 0 casos o no hay año anterior (2005).
+- Para tasas de períodos o agregados, sumar casos y dividir por la población, no promediar tasas.
+
+### Reglas de `percepcion_territorio`
+
+- Solo comunas de la muestra de cada año (136); las demás **no tienen fila** (no se imputa nada).
+- `calidad` viene de la nota oficial del INE: `fiable`, `poco_fiable`, `no_fiable`, `cero_muestral`.
+- `se_aprox` y `cv_aprox` se derivan del IC; `n_muestral` no se publica por comuna (vacío).
+- Antes de comparar 2023 con 2025, revisar `enusc_meta.json` → `titulo_distinto_2023_2025`.
+
+## JSON para el front (`data/processed/json/`)
+
+- `territorios.json`: índice de búsqueda (16 regiones y 346 comunas, con nombre normalizado).
+- `delitos_catalogo.json`: árbol familia → grupo → delito.
+- `meta.json`: cobertura y fechas de descarga de cada fuente (sección "Acerca de los datos").
+
+## Geometrías (`data/processed/geo/chile.topojson`)
+
+Capas `comunas` (345, propiedad `cut_comuna`), `regiones` (16, `cut_region`) y `sin_demarcar` (Campo de Hielo Sur).
+Antártica (12202) no tiene polígono en la BCN y se muestra aparte.
+
+## Validaciones (`tests/test_etl.py`)
+
+- Las 346 comunas cruzan contra la geometría; la única sin polígono es Antártica.
+- La suma de comunas cuadra exacto con el total oficial del CEAD de cada región, en cada mes y subgrupo.
+- No hay meses duplicados ni faltantes. Ñuble viene completa antes de 2018.
+- Las equivalencias de nombres (Aysén/Aisén, Marchigüe/Marchihue, Llay-Llay/Llaillay, La Calera/Calera, …)
+  están en `etl/ref/` y tienen tests.
+- INE: las regiones suman el total publicado. CEAD vs INE: la diferencia queda en `validacion_cead_vs_ine.csv`.

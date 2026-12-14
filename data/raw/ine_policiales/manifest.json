@@ -1,0 +1,356 @@
+{
+ "fuente": "ine_policiales",
+ "archivos": {
+  "inventario": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://www.ine.gob.cl/estadisticas-por-tema/sociedad-y-condiciones-de-vida/estadisticas-policiales-y-judiciales",
+    "bytes": 56220,
+    "sha256": "1e8b8a94f522d3464e24a7bbdbf57a9ebe421dac7112e02edcddd267df8477ae",
+    "ruta": "data/raw/ine_policiales/2026-12-14/inventario.json"
+   }
+  ],
+  "CUADROS ESTADÍSTICOS > Estadísticas Policiales > 2025 > Estadísticas Policiales_penal_2025.xlsx": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://www.ine.gob.cl/docs/default-source/estadisticas-policiales-y-judiciales/cuadro-estadístico/estadisticas-policiales/2025/estadísticas-policiales_penal_2025.xlsx?sfvrsn=9579c5aa_4",
+    "bytes": 1547325,
+    "sha256": "764d6028aed2e3e0dacb030213f6d68fde29f48978a34c665e7b14691fd2a028",
+    "ruta": "data/raw/ine_policiales/2026-12-14/cuadros_estadísticos_estadísticas_policiales_2025__estadísticas_policiales_penal_2025.xlsx",
+    "motivo": "Denuncias/detenciones anuales INE (contexto y validación)"
+   }
+  ],
+  "CUADROS ESTADÍSTICOS > Estadísticas Policiales > 2025 > Estadísticas Policiales_siniestros_2025.xlsx": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://www.ine.gob.cl/docs/default-source/estadisticas-policiales-y-judiciales/cuadro-estadístico/estadisticas-policiales/2025/estadísticas-policiales_siniestros_2025.xlsx?sfvrsn=4b01c1ba_4",
+    "bytes": 180739,
+    "sha256": "94c1fe140162075540af9308aca34d366aec6a778aa70bf962dc4e4e1a95c3dc",
+    "ruta": "data/raw/ine_policiales/2026-12-14/cuadros_estadísticos_estadísticas_policiales_2025__estadísticas_policiales_siniestros_2025.xlsx",
+    "motivo": "Denuncias/detenciones anuales INE (contexto y validación)"
+   }
+  ],
+  "CUADROS ESTADÍSTICOS > Estadísticas Policiales > 2025 > Cuadros Estadísticas Policiales_2025-1S.xlsx": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://www.ine.gob.cl/docs/default-source/estadisticas-policiales-y-judiciales/cuadro-estadístico/estadisticas-policiales/2025/cuadros-estadísticas-policiales_2025-1s.xlsx?sfvrsn=7fbc171a_2",
+    "bytes": 1647466,
+    "sha256": "59514c42a778610b87e565ffc9b14dc03f1eafe0b36c669c54bfa93bc840c4de",
+    "ruta": "data/raw/ine_policiales/2026-12-14/cuadros_estadísticos_estadísticas_policiales_2025__cuadros_estadísticas_policiales_2025-1s.xlsx",
+    "motivo": "Denuncias/detenciones anuales INE (contexto y validación)"
+   }
+  ],
+  "CUADROS ESTADÍSTICOS > Estadísticas Policiales > 2024 > Cuadros Estadisticas Policiales_CCH_2024.xlsx": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://www.ine.gob.cl/docs/default-source/estadisticas-policiales-y-judiciales/cuadro-estadístico/estadisticas-policiales/2024/cuadros-estadisticas-policiales_cch_2024.xlsx?sfvrsn=dec6ca9f_2",
+    "bytes": 906754,
+    "sha256": "60c81123c4ace104b0d8b93f20241ebd6eeb4cabba50075e23ca4420753bb7c1",
+    "ruta": "data/raw/ine_policiales/2026-12-14/cuadros_estadísticos_estadísticas_policiales_2024__cuadros_estadisticas_policiales_cch_2024.xlsx",
+    "motivo": "Denuncias/detenciones anuales INE (contexto y validación)"
+   }
+  ],
+  "CUADROS ESTADÍSTICOS > Estadísticas Policiales > 2024 > Cuadros Estadísticas Policiales_PDI_2024.xlsx": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://www.ine.gob.cl/docs/default-source/estadisticas-policiales-y-judiciales/cuadro-estadístico/estadisticas-policiales/2024/cuadros-estadísticas-policiales_pdi_2024.xlsx?sfvrsn=ebecfcc2_2",
+    "bytes": 4584390,
+    "sha256": "183603cb0aa8065706e188888eb82e9dbe831fc9dd2a36c70ed8780e34b224e9",
+    "ruta": "data/raw/ine_policiales/2026-12-14/cuadros_estadísticos_estadísticas_policiales_2024__cuadros_estadísticas_policiales_pdi_2024.xlsx",
+    "motivo": "Denuncias/detenciones anuales INE (contexto y validación)"
+   }
+  ],
+  "CUADROS ESTADÍSTICOS > Estadísticas Policiales > 2024 > Cuadros Estadísticas Policiales_CCH_2024-1S.xlsx": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://www.ine.gob.cl/docs/default-source/estadisticas-policiales-y-judiciales/cuadro-estadístico/estadisticas-policiales/2024/cuadros-estadísticas-policiales_cch_2024-1s.xlsx?sfvrsn=45ffe230_2",
+    "bytes": 707166,
+    "sha256": "60756d581e8e7a812d7e1002a6ceac70402d2f4a7fbfb20cb9065b2cb713f44d",
+    "ruta": "data/raw/ine_policiales/2026-12-14/cuadros_estadísticos_estadísticas_policiales_2024__cuadros_estadísticas_policiales_cch_2024-1s.xlsx",
+    "motivo": "Denuncias/detenciones anuales INE (contexto y validación)"
+   }
+  ],
+  "CUADROS ESTADÍSTICOS > Estadísticas Policiales > 2024 > Cuadros Estadísticas Policiales_PDI_2024-1S.xlsx": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://www.ine.gob.cl/docs/default-source/estadisticas-policiales-y-judiciales/cuadro-estadístico/estadisticas-policiales/2024/cuadros-estadísticas-policiales_pdi_2024-1s.xlsx?sfvrsn=9b0fe7cf_2",
+    "bytes": 4379816,
+    "sha256": "b4b08f017c458f2c8a64762a7b5efcb721762d9960a00886144522b5a7c64122",
+    "ruta": "data/raw/ine_policiales/2026-12-14/cuadros_estadísticos_estadísticas_policiales_2024__cuadros_estadísticas_policiales_pdi_2024-1s.xlsx",
+    "motivo": "Denuncias/detenciones anuales INE (contexto y validación)"
+   }
+  ],
+  "CUADROS ESTADÍSTICOS > Estadísticas Policiales > 2023 > Cuadros Estadísticas Policiales_CCH_2023.xlsx": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://www.ine.gob.cl/docs/default-source/estadisticas-policiales-y-judiciales/cuadro-estadístico/estadisticas-policiales/2023/cuadros-estadísticas-policiales_cch_2023.xlsx?sfvrsn=606d5863_2",
+    "bytes": 933960,
+    "sha256": "d5467f4c88fcbf3054cb0aa0a2efe21fa80ec9c1fc332f47e01cd26927e68904",
+    "ruta": "data/raw/ine_policiales/2026-12-14/cuadros_estadísticos_estadísticas_policiales_2023__cuadros_estadísticas_policiales_cch_2023.xlsx",
+    "motivo": "Denuncias/detenciones anuales INE (contexto y validación)"
+   }
+  ],
+  "CUADROS ESTADÍSTICOS > Estadísticas Policiales > 2023 > Cuadros Estadísticas Policiales_PDI_2023.xlsx": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://www.ine.gob.cl/docs/default-source/estadisticas-policiales-y-judiciales/cuadro-estadístico/estadisticas-policiales/2023/cuadros-estadísticas-policiales_pdi_2023.xlsx?sfvrsn=90480611_2",
+    "bytes": 606467,
+    "sha256": "edfbcc45c0ece5043e73e787bb524463dae3c0d873c1c25af8b974d42e904eec",
+    "ruta": "data/raw/ine_policiales/2026-12-14/cuadros_estadísticos_estadísticas_policiales_2023__cuadros_estadísticas_policiales_pdi_2023.xlsx",
+    "motivo": "Denuncias/detenciones anuales INE (contexto y validación)"
+   }
+  ],
+  "CUADROS ESTADÍSTICOS > Estadísticas Policiales > 2023 > Cuadros Estadísticas Policiales_CCH_2023-1S.xlsx": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://www.ine.gob.cl/docs/default-source/estadisticas-policiales-y-judiciales/cuadro-estadístico/estadisticas-policiales/2023/cuadros-estadísticas-policiales_cch_2023-1s.xlsx?sfvrsn=58ac202f_2",
+    "bytes": 729556,
+    "sha256": "e30e6b5b08541016e22662fdbe86300f22411dc1c266ac4ae10a379a5940498e",
+    "ruta": "data/raw/ine_policiales/2026-12-14/cuadros_estadísticos_estadísticas_policiales_2023__cuadros_estadísticas_policiales_cch_2023-1s.xlsx",
+    "motivo": "Denuncias/detenciones anuales INE (contexto y validación)"
+   }
+  ],
+  "CUADROS ESTADÍSTICOS > Estadísticas Policiales > 2023 > Cuadros Estadísticas Policiales_PDI_2023-1S.xlsx": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://www.ine.gob.cl/docs/default-source/estadisticas-policiales-y-judiciales/cuadro-estadístico/estadisticas-policiales/2023/cuadros-estadísticas-policiales_pdi_2023-1s.xlsx?sfvrsn=78ea068d_2",
+    "bytes": 538533,
+    "sha256": "8b045169562400efd32f196bddec174c5bd8ba53be3b424690690979642b725f",
+    "ruta": "data/raw/ine_policiales/2026-12-14/cuadros_estadísticos_estadísticas_policiales_2023__cuadros_estadísticas_policiales_pdi_2023-1s.xlsx",
+    "motivo": "Denuncias/detenciones anuales INE (contexto y validación)"
+   }
+  ],
+  "CUADROS ESTADÍSTICOS > Estadísticas Policiales > 2013-2022 > Cuadros Estadísticas Policiales CCH_2022.xlsx": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://www.ine.gob.cl/docs/default-source/estadisticas-policiales-y-judiciales/cuadro-estadístico/estadisticas-policiales/2022/cuadros-estadísticas-policiales-cch_2022.xlsx?sfvrsn=6c7280b_2",
+    "bytes": 814027,
+    "sha256": "28d49cff6d3a9ac1208da12dc5f5e6e1bc5abebd3516584bd43b833d7f72f4ab",
+    "ruta": "data/raw/ine_policiales/2026-12-14/cuadros_estadísticos_estadísticas_policiales_2013-2022__cuadros_estadísticas_policiales_cch_2022.xlsx",
+    "motivo": "Denuncias/detenciones anuales INE (contexto y validación)"
+   }
+  ],
+  "CUADROS ESTADÍSTICOS > Estadísticas Policiales > 2013-2022 > Cuadros Estadísticas Policiales PDI_2022.xlsx": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://www.ine.gob.cl/docs/default-source/estadisticas-policiales-y-judiciales/cuadro-estadístico/estadisticas-policiales/2022/cuadros-estadísticas-policiales-pdi_2022.xlsx?sfvrsn=8540fd8d_2",
+    "bytes": 759288,
+    "sha256": "789c39d327abd5a1dce308a77ee07264902a15aff8a86527229500ddbbd80337",
+    "ruta": "data/raw/ine_policiales/2026-12-14/cuadros_estadísticos_estadísticas_policiales_2013-2022__cuadros_estadísticas_policiales_pdi_2022.xlsx",
+    "motivo": "Denuncias/detenciones anuales INE (contexto y validación)"
+   }
+  ],
+  "CUADROS ESTADÍSTICOS > Estadísticas Policiales > 2013-2022 > Cuadros Estadísticas Policiales CCH_2021.xlsx": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://www.ine.gob.cl/docs/default-source/estadisticas-policiales-y-judiciales/cuadro-estadístico/estadisticas-policiales/2022/cuadros-estadísticas-policiales-cch_2021.xlsx?sfvrsn=87a015f9_2",
+    "bytes": 725489,
+    "sha256": "0c29598070ec2fe8d48014b90b5ed9803cc7c0873046eecf5ce4d84e78016f5e",
+    "ruta": "data/raw/ine_policiales/2026-12-14/cuadros_estadísticos_estadísticas_policiales_2013-2022__cuadros_estadísticas_policiales_cch_2021.xlsx",
+    "motivo": "Denuncias/detenciones anuales INE (contexto y validación)"
+   }
+  ],
+  "CUADROS ESTADÍSTICOS > Estadísticas Policiales > 2013-2022 > Cuadros Estadísticas Policiales PDI_2021.xlsx": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://www.ine.gob.cl/docs/default-source/estadisticas-policiales-y-judiciales/cuadro-estadístico/estadisticas-policiales/2022/cuadros-estadísticas-policiales-pdi_2021.xlsx?sfvrsn=cefba70e_2",
+    "bytes": 801326,
+    "sha256": "f7a2a3adc39291a4bed6057baff2b124c3f87626278cf1357be002753d672a1e",
+    "ruta": "data/raw/ine_policiales/2026-12-14/cuadros_estadísticos_estadísticas_policiales_2013-2022__cuadros_estadísticas_policiales_pdi_2021.xlsx",
+    "motivo": "Denuncias/detenciones anuales INE (contexto y validación)"
+   }
+  ],
+  "CUADROS ESTADÍSTICOS > Estadísticas Policiales > 2013-2022 > Cuadros Estadísticas Policiales CCH_2020.xlsx": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://www.ine.gob.cl/docs/default-source/estadisticas-policiales-y-judiciales/cuadro-estadístico/estadisticas-policiales/2022/cuadros-estadísticas-policiales-cch_2020.xlsx?sfvrsn=b0117e6c_2",
+    "bytes": 837162,
+    "sha256": "987a7da8cdbeb35eafbb818d4e1abab268480876d9b10747ccfd67c7135ebc24",
+    "ruta": "data/raw/ine_policiales/2026-12-14/cuadros_estadísticos_estadísticas_policiales_2013-2022__cuadros_estadísticas_policiales_cch_2020.xlsx",
+    "motivo": "Denuncias/detenciones anuales INE (contexto y validación)"
+   }
+  ],
+  "CUADROS ESTADÍSTICOS > Estadísticas Policiales > 2013-2022 > Cuadros Estadísticas Policiales PDI_2020.xlsx": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://www.ine.gob.cl/docs/default-source/estadisticas-policiales-y-judiciales/cuadro-estadístico/estadisticas-policiales/2022/cuadros-estadísticas-policiales-pdi_2020.xlsx?sfvrsn=6a2c4c25_2",
+    "bytes": 626946,
+    "sha256": "ac6603b3b73c6b386e07d172e55b11629982dc2fdb39be2e6ec03f0c8b1b71c0",
+    "ruta": "data/raw/ine_policiales/2026-12-14/cuadros_estadísticos_estadísticas_policiales_2013-2022__cuadros_estadísticas_policiales_pdi_2020.xlsx",
+    "motivo": "Denuncias/detenciones anuales INE (contexto y validación)"
+   }
+  ],
+  "CUADROS ESTADÍSTICOS > Estadísticas Policiales > 2013-2022 > Cuadros Estadísticas Policiales CCH_2019.xlsx": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://www.ine.gob.cl/docs/default-source/estadisticas-policiales-y-judiciales/cuadro-estadístico/estadisticas-policiales/2022/cuadros-estadísticas-policiales-cch_2019.xlsx?sfvrsn=a506b34b_2",
+    "bytes": 813413,
+    "sha256": "659443b54d980d7f5439a66e36f515deb97125d957210c093103ad1dcb75a458",
+    "ruta": "data/raw/ine_policiales/2026-12-14/cuadros_estadísticos_estadísticas_policiales_2013-2022__cuadros_estadísticas_policiales_cch_2019.xlsx",
+    "motivo": "Denuncias/detenciones anuales INE (contexto y validación)"
+   }
+  ],
+  "CUADROS ESTADÍSTICOS > Estadísticas Policiales > 2013-2022 > Cuadros Estadísticas Policiales PDI_2019.xlsx": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://www.ine.gob.cl/docs/default-source/estadisticas-policiales-y-judiciales/cuadro-estadístico/estadisticas-policiales/2022/cuadros-estadísticas-policiales-pdi_2019.xlsx?sfvrsn=96653aae_2",
+    "bytes": 686548,
+    "sha256": "69aa47ca0952cadbf9e74e8e9778506cb0394be99d344530e73bcb3a4caa3902",
+    "ruta": "data/raw/ine_policiales/2026-12-14/cuadros_estadísticos_estadísticas_policiales_2013-2022__cuadros_estadísticas_policiales_pdi_2019.xlsx",
+    "motivo": "Denuncias/detenciones anuales INE (contexto y validación)"
+   }
+  ],
+  "CUADROS ESTADÍSTICOS > Estadísticas Policiales > 2013-2022 > Cuadros Estadísticas Policiales CCH_2018.xlsx": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://www.ine.gob.cl/docs/default-source/estadisticas-policiales-y-judiciales/cuadro-estadístico/estadisticas-policiales/2022/cuadros-estadísticas-policiales-cch_2018.xlsx?sfvrsn=f2fe6834_2",
+    "bytes": 1076964,
+    "sha256": "d0faccee9e1a676663ac46f88ac5338c5c5f21db7a3191c6f288c0a56d001c47",
+    "ruta": "data/raw/ine_policiales/2026-12-14/cuadros_estadísticos_estadísticas_policiales_2013-2022__cuadros_estadísticas_policiales_cch_2018.xlsx",
+    "motivo": "Denuncias/detenciones anuales INE (contexto y validación)"
+   }
+  ],
+  "CUADROS ESTADÍSTICOS > Estadísticas Policiales > 2013-2022 > Cuadros Estadísticas Policiales PDI_2018.xlsx": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://www.ine.gob.cl/docs/default-source/estadisticas-policiales-y-judiciales/cuadro-estadístico/estadisticas-policiales/2022/cuadros-estadísticas-policiales-pdi_2018.xlsx?sfvrsn=4bb07bc6_2",
+    "bytes": 835238,
+    "sha256": "105d4596350e56e1353bd8da6a059a5b875d8c8cc349d2c031e9d73598653f96",
+    "ruta": "data/raw/ine_policiales/2026-12-14/cuadros_estadísticos_estadísticas_policiales_2013-2022__cuadros_estadísticas_policiales_pdi_2018.xlsx",
+    "motivo": "Denuncias/detenciones anuales INE (contexto y validación)"
+   }
+  ],
+  "CUADROS ESTADÍSTICOS > Estadísticas Policiales > 2013-2022 > Cuadros Estadísticas Policiales CCH_2017.xlsx": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://www.ine.gob.cl/docs/default-source/estadisticas-policiales-y-judiciales/cuadro-estadístico/estadisticas-policiales/2022/cuadros-estadísticas-policiales-cch_2017.xlsx?sfvrsn=2e35d54c_2",
+    "bytes": 1517961,
+    "sha256": "30a6bfbd09d7c8486afdeb2d83b8e86e6e9d7e6e3470105140a6ab7d3fb73868",
+    "ruta": "data/raw/ine_policiales/2026-12-14/cuadros_estadísticos_estadísticas_policiales_2013-2022__cuadros_estadísticas_policiales_cch_2017.xlsx",
+    "motivo": "Denuncias/detenciones anuales INE (contexto y validación)"
+   }
+  ],
+  "CUADROS ESTADÍSTICOS > Estadísticas Policiales > 2013-2022 > Cuadros Estadísticas Policiales PDI_2017.xlsx": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://www.ine.gob.cl/docs/default-source/estadisticas-policiales-y-judiciales/cuadro-estadístico/estadisticas-policiales/2022/cuadros-estadísticas-policiales-pdi_2017.xlsx?sfvrsn=3a6ff0f2_2",
+    "bytes": 792364,
+    "sha256": "17985b34ea2ad9000e281d7b44ce9dc91dce65302fc170523113b843c465f1f6",
+    "ruta": "data/raw/ine_policiales/2026-12-14/cuadros_estadísticos_estadísticas_policiales_2013-2022__cuadros_estadísticas_policiales_pdi_2017.xlsx",
+    "motivo": "Denuncias/detenciones anuales INE (contexto y validación)"
+   }
+  ],
+  "CUADROS ESTADÍSTICOS > Estadísticas Policiales > 2013-2022 > Cuadros Estadísticas Policiales CCH_2016.xlsx": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://www.ine.gob.cl/docs/default-source/estadisticas-policiales-y-judiciales/cuadro-estadístico/estadisticas-policiales/2022/cuadros-estadísticas-policiales-cch_2016.xlsx?sfvrsn=8a02ac0_2",
+    "bytes": 1370847,
+    "sha256": "636e73012d807316415f855cf79b58ed4370c907b5e03c772b1ed8843dc22f6d",
+    "ruta": "data/raw/ine_policiales/2026-12-14/cuadros_estadísticos_estadísticas_policiales_2013-2022__cuadros_estadísticas_policiales_cch_2016.xlsx",
+    "motivo": "Denuncias/detenciones anuales INE (contexto y validación)"
+   }
+  ],
+  "CUADROS ESTADÍSTICOS > Estadísticas Policiales > 2013-2022 > Cuadros Estadísticas Policiales PDI_2016.xlsx": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://www.ine.gob.cl/docs/default-source/estadisticas-policiales-y-judiciales/cuadro-estadístico/estadisticas-policiales/2022/cuadros-estadísticas-policiales-pdi_2016.xlsx?sfvrsn=a1db86a3_2",
+    "bytes": 1024693,
+    "sha256": "4b3fdf7796625868a8b0f9a28cb6b9b4a338deefd51206b6c933c7d3b5ea24d6",
+    "ruta": "data/raw/ine_policiales/2026-12-14/cuadros_estadísticos_estadísticas_policiales_2013-2022__cuadros_estadísticas_policiales_pdi_2016.xlsx",
+    "motivo": "Denuncias/detenciones anuales INE (contexto y validación)"
+   }
+  ],
+  "CUADROS ESTADÍSTICOS > Estadísticas Policiales > 2013-2022 > Cuadros Estadísticas Policiales CCH_2015.xls": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://www.ine.gob.cl/docs/default-source/estadisticas-policiales-y-judiciales/cuadro-estadístico/estadisticas-policiales/2022/cuadros-estadísticas-policiales-cch_2015.xls?sfvrsn=71632d7a_2",
+    "bytes": 3816960,
+    "sha256": "bc1838e12b6856d1997642b3b6902ee393f3a564469f95ef51c1009efd4600df",
+    "ruta": "data/raw/ine_policiales/2026-12-14/cuadros_estadísticos_estadísticas_policiales_2013-2022__cuadros_estadísticas_policiales_cch_2015.xls",
+    "motivo": "Denuncias/detenciones anuales INE (contexto y validación)"
+   }
+  ],
+  "CUADROS ESTADÍSTICOS > Estadísticas Policiales > 2013-2022 > Cuadros Estadísticas Policiales PDI_2015.xls": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://www.ine.gob.cl/docs/default-source/estadisticas-policiales-y-judiciales/cuadro-estadístico/estadisticas-policiales/2022/cuadros-estadísticas-policiales-pdi_2015.xls?sfvrsn=1f7f3e3_2",
+    "bytes": 2447872,
+    "sha256": "7b97668a1138af87041e5222b1d4332121a60c1f531ddf63bc67089ef37b9fdb",
+    "ruta": "data/raw/ine_policiales/2026-12-14/cuadros_estadísticos_estadísticas_policiales_2013-2022__cuadros_estadísticas_policiales_pdi_2015.xls",
+    "motivo": "Denuncias/detenciones anuales INE (contexto y validación)"
+   }
+  ],
+  "CUADROS ESTADÍSTICOS > Estadísticas Policiales > 2013-2022 > Cuadros Estadísticas Policiales CCH_2014.xls": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://www.ine.gob.cl/docs/default-source/estadisticas-policiales-y-judiciales/cuadro-estadístico/estadisticas-policiales/2022/cuadros-estadísticas-policiales-cch_2014.xls?sfvrsn=d2bce0b9_2",
+    "bytes": 3224576,
+    "sha256": "4592c57f7621eb000c5dc9da662c8f1bbd3448d6ad2c0a7d372c48fbc1a7983d",
+    "ruta": "data/raw/ine_policiales/2026-12-14/cuadros_estadísticos_estadísticas_policiales_2013-2022__cuadros_estadísticas_policiales_cch_2014.xls",
+    "motivo": "Denuncias/detenciones anuales INE (contexto y validación)"
+   }
+  ],
+  "CUADROS ESTADÍSTICOS > Estadísticas Policiales > 2013-2022 > Cuadros Estadísticas Policiales PDI_2014.xlsx": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://www.ine.gob.cl/docs/default-source/estadisticas-policiales-y-judiciales/cuadro-estadístico/estadisticas-policiales/2022/cuadros-estadísticas-policiales-pdi_2014.xlsx?sfvrsn=67ab1076_2",
+    "bytes": 1286766,
+    "sha256": "91254d8eb5efe1007e0bb9e46aec162faa738c1b67fdcc82262a0188e8ce990b",
+    "ruta": "data/raw/ine_policiales/2026-12-14/cuadros_estadísticos_estadísticas_policiales_2013-2022__cuadros_estadísticas_policiales_pdi_2014.xlsx",
+    "motivo": "Denuncias/detenciones anuales INE (contexto y validación)"
+   }
+  ],
+  "CUADROS ESTADÍSTICOS > Estadísticas Policiales > 2013-2022 > Cuadros Estadísticas Policiales CCH_2013.xls": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://www.ine.gob.cl/docs/default-source/estadisticas-policiales-y-judiciales/cuadro-estadístico/estadisticas-policiales/2022/cuadros-estadísticas-policiales-cch_2013.xls?sfvrsn=cef3d3fb_2",
+    "bytes": 1614848,
+    "sha256": "1a022068bee5a341e5a12c8761735323bfd92404f857544525a6d0de4e7ddbf1",
+    "ruta": "data/raw/ine_policiales/2026-12-14/cuadros_estadísticos_estadísticas_policiales_2013-2022__cuadros_estadísticas_policiales_cch_2013.xls",
+    "motivo": "Denuncias/detenciones anuales INE (contexto y validación)"
+   }
+  ],
+  "CUADROS ESTADÍSTICOS > Estadísticas Policiales > 2013-2022 > Cuadros Estadísticas Policiales PDI_2013.xls": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://www.ine.gob.cl/docs/default-source/estadisticas-policiales-y-judiciales/cuadro-estadístico/estadisticas-policiales/2022/cuadros-estadísticas-policiales-pdi_2013.xls?sfvrsn=3d9172b5_2",
+    "bytes": 1440768,
+    "sha256": "b76cb4d062f8f1a000abaeda3a1d0b0572005fb32a77fea62c86c0bbcbb86092",
+    "ruta": "data/raw/ine_policiales/2026-12-14/cuadros_estadísticos_estadísticas_policiales_2013-2022__cuadros_estadísticas_policiales_pdi_2013.xls",
+    "motivo": "Denuncias/detenciones anuales INE (contexto y validación)"
+   }
+  ]
+ }
+}

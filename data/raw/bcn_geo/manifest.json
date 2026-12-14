@@ -1,0 +1,35 @@
+{
+ "fuente": "bcn_geo",
+ "archivos": {
+  "comunas": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://www.bcn.cl/obtienearchivo?id=repositorio/10221/10396/5/comunas_final.zip",
+    "bytes": 42225382,
+    "sha256": "cca97e9c0d8ec28dbceb17242489a80a9ffc817f7bb926f9f5cde5b61eb130a6",
+    "ruta": "data/raw/bcn_geo/2026-12-14/comunas.zip"
+   }
+  ],
+  "provincias": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://www.bcn.cl/obtienearchivo?id=repositorio/10221/10397/4/Provincias_Final.zip",
+    "bytes": 37175852,
+    "sha256": "801c9ea878a2595a4452d58d9b3c4d1450d3f55e7ecdf865482eb0413b4eb9b3",
+    "ruta": "data/raw/bcn_geo/2026-12-14/provincias.zip"
+   }
+  ],
+  "regiones": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://www.bcn.cl/obtienearchivo?id=repositorio/10221/10398/2/Regiones.zip",
+    "bytes": 31571181,
+    "sha256": "93b3efc938155ef73d7514fd97dff891794a1e87590455689d06b755e054db97",
+    "ruta": "data/raw/bcn_geo/2026-12-14/regiones.zip"
+   }
+  ]
+ }
+}

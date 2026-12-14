@@ -1,0 +1,5 @@
+node_modules/
+dist/
+# Generado por etl/web.py
+public/data/
+*.tsbuildinfo

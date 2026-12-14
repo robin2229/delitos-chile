@@ -1,0 +1,5490 @@
+{
+ "fuente": "cead",
+ "archivos": {
+  "catalogo": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/estadisticas-delictuales/",
+    "bytes": 33118,
+    "sha256": "dbf69edebe3300275247ca14d7edd669596941cd87af2e11102ca1b484e92f1b",
+    "ruta": "data/raw/cead/2026-12-14/catalogo.json"
+   }
+  ],
+  "casos/13101": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1705104,
+    "sha256": "e35436701dc80d11a05fbbd56553302cfbce3ad7261534c50e0b1366213b8bf2",
+    "ruta": "data/raw/cead/2026-12-14/casos/13101.xls.gz",
+    "comuna": "Santiago",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/5602": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1688151,
+    "sha256": "c425e0acd2f81409c0f77a14c03eb3b88c6d288b4781fcf65a29304b8f395647",
+    "ruta": "data/raw/cead/2026-12-14/casos/5602.xls.gz",
+    "comuna": "Algarrobo",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/13502": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685672,
+    "sha256": "72c3cc3d4fc9f73b95932c69adc98c2cee2e6fd158803afc9ca7fbbeb09d4561",
+    "ruta": "data/raw/cead/2026-12-14/casos/13502.xls.gz",
+    "comuna": "Alhué",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/8314": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685507,
+    "sha256": "36f7ef1346469b633d4210495fccd058518619a98282dc1f868b19b089dae998",
+    "ruta": "data/raw/cead/2026-12-14/casos/8314.xls.gz",
+    "comuna": "Alto Biobío",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/3302": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685332,
+    "sha256": "b135c1b5f1f77b96d71ccdab175d67572e34854338e02b4bcc78e6299e6fc164",
+    "ruta": "data/raw/cead/2026-12-14/casos/3302.xls.gz",
+    "comuna": "Alto del Carmen",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/1107": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1694078,
+    "sha256": "5e6557c5828974c54ae6e829661daa9b9f74cd2d457b2173c7237d757b1d546f",
+    "ruta": "data/raw/cead/2026-12-14/casos/1107.xls.gz",
+    "comuna": "Alto Hospicio",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/10202": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1689730,
+    "sha256": "f36aaf93e1dfa4937c970ebba64a3cf853955624f0934f3c031fd25a9e9b2916",
+    "ruta": "data/raw/cead/2026-12-14/casos/10202.xls.gz",
+    "comuna": "Ancud",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/4103": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686741,
+    "sha256": "d2b0dae891ad8853dc478fa5ce453f1f5baf716497ad7c36117283c4cffcf8ec",
+    "ruta": "data/raw/cead/2026-12-14/casos/4103.xls.gz",
+    "comuna": "Andacollo",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/9201": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1690161,
+    "sha256": "d9ef93af5e63d54e2bc6b61d5aa7dd73d57eb4ebff7fe3de16d1be8613de71f1",
+    "ruta": "data/raw/cead/2026-12-14/casos/9201.xls.gz",
+    "comuna": "Angol",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/12202": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1684892,
+    "sha256": "6842c6f718c00651d387b6e62ef802a1015e577267561a43ef817049686c7752",
+    "ruta": "data/raw/cead/2026-12-14/casos/12202.xls.gz",
+    "comuna": "Antártica",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/2101": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1701691,
+    "sha256": "de03f09268374285393313c9eba061e54c496c8ed54588b5c4269ee522953743",
+    "ruta": "data/raw/cead/2026-12-14/casos/2101.xls.gz",
+    "comuna": "Antofagasta",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/8302": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685290,
+    "sha256": "21f7aea94fdc4ff34a2e3bac7620ba422172554ddefc0a1effe4b795d4bb45aa",
+    "ruta": "data/raw/cead/2026-12-14/casos/8302.xls.gz",
+    "comuna": "Antuco",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/8202": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1689037,
+    "sha256": "7ff57c3490cf2e78cc70fc718fb5e1f5739a27faadd95cb0c530afb16fb1f506",
+    "ruta": "data/raw/cead/2026-12-14/casos/8202.xls.gz",
+    "comuna": "Arauco",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/15101": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1698634,
+    "sha256": "d76bf76e50575f94e00283e78828155c152fc8b2305155843c34f45524c29945",
+    "ruta": "data/raw/cead/2026-12-14/casos/15101.xls.gz",
+    "comuna": "Arica",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/11201": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1688570,
+    "sha256": "283d40cc1e973ae00c490a088746b275b44da4fc3fcb2cf34b1feaec74888d18",
+    "ruta": "data/raw/cead/2026-12-14/casos/11201.xls.gz",
+    "comuna": "Aysén",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/13402": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1692591,
+    "sha256": "f723e959632f9e496b1081e3c5c0db70efe1c0ef4f8c976b1079b1dce66ac82b",
+    "ruta": "data/raw/cead/2026-12-14/casos/13402.xls.gz",
+    "comuna": "Buin",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/16102": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1687705,
+    "sha256": "08f5066511695ef355bb25da0de72465fbdf57e2fc740986045fcc4f3b321041",
+    "ruta": "data/raw/cead/2026-12-14/casos/16102.xls.gz",
+    "comuna": "Bulnes",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/5402": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1687371,
+    "sha256": "e28826d04244843dda3528ad151e7cdfaacfe3d1411669319423d035aed5626d",
+    "ruta": "data/raw/cead/2026-12-14/casos/5402.xls.gz",
+    "comuna": "Cabildo",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/12201": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685027,
+    "sha256": "10b469288dc9ba1c5f76ddc0a77b5a1dafeb79a8e86caa321234fdde9615bf43",
+    "ruta": "data/raw/cead/2026-12-14/casos/12201.xls.gz",
+    "comuna": "Cabo de Hornos",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/8303": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1688627,
+    "sha256": "faf03e14126572747a8b0709195a5ce72d23d125d6aa56404384ca1245958ed7",
+    "ruta": "data/raw/cead/2026-12-14/casos/8303.xls.gz",
+    "comuna": "Cabrero",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/2201": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1696852,
+    "sha256": "ff08862772282fb7fea050754d37b7ec6b3c73c3370b6ec8a69a3df423146740",
+    "ruta": "data/raw/cead/2026-12-14/casos/2201.xls.gz",
+    "comuna": "Calama",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/10102": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1688975,
+    "sha256": "de1623c6dc69dd4e6c450ddf6946f52556c4f22372b7a8e2ed96cfe6953bd56a",
+    "ruta": "data/raw/cead/2026-12-14/casos/10102.xls.gz",
+    "comuna": "Calbuco",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/3102": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1688583,
+    "sha256": "9fd3fa9bf1e242cbaedb0322b545cfac1d8086101ca306d1339010f713719700",
+    "ruta": "data/raw/cead/2026-12-14/casos/3102.xls.gz",
+    "comuna": "Caldera",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/13403": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1688570,
+    "sha256": "6266151ebb6afa7d473202af28f943929b06bb0b73a4b91c8ef4742373cba2fa",
+    "ruta": "data/raw/cead/2026-12-14/casos/13403.xls.gz",
+    "comuna": "Calera de Tango",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/5302": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686331,
+    "sha256": "c770ad5f32c3337c96a84a605c26e4d7351e3a9414821a2922abfb733c5c983d",
+    "ruta": "data/raw/cead/2026-12-14/casos/5302.xls.gz",
+    "comuna": "Calle Larga",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/15102": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685075,
+    "sha256": "f90c21cdeea0216b2ef15c35cae6d42ed0528719d19762e6e19be9f98e825e6e",
+    "ruta": "data/raw/cead/2026-12-14/casos/15102.xls.gz",
+    "comuna": "Camarones",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/1402": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1684926,
+    "sha256": "ab4a45c0ea86116f4a71a4f71ac7a860e93ba8c54b1035e707e7089c07beefb2",
+    "ruta": "data/raw/cead/2026-12-14/casos/1402.xls.gz",
+    "comuna": "Camiña",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/4202": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685506,
+    "sha256": "a17644362a6e0eb7346469467f6c78bbd971120557eb6650a3489f2df1e27fe6",
+    "ruta": "data/raw/cead/2026-12-14/casos/4202.xls.gz",
+    "comuna": "Canela",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/8203": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1688939,
+    "sha256": "dd910ee851cc68b8e47cd18ed46b4419ae66dfc3d8891421d8ccae19e4a8af56",
+    "ruta": "data/raw/cead/2026-12-14/casos/8203.xls.gz",
+    "comuna": "Cañete",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/9102": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1687719,
+    "sha256": "5a569582ddc1cd875ce86841afb40ccf398498516689168e7127d86ab2301fc9",
+    "ruta": "data/raw/cead/2026-12-14/casos/9102.xls.gz",
+    "comuna": "Carahue",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/5603": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1689629,
+    "sha256": "6795c317b7f930ea2e0cd92ed1fbe35be8b7d8b86e1dc22c3a40c3cfb4381771",
+    "ruta": "data/raw/cead/2026-12-14/casos/5603.xls.gz",
+    "comuna": "Cartagena",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/5102": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1688863,
+    "sha256": "3a54005c6c2004b976d752fb7947bec7fdf8e9d87a785e167f4a016f1524f7f1",
+    "ruta": "data/raw/cead/2026-12-14/casos/5102.xls.gz",
+    "comuna": "Casablanca",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/10201": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1690502,
+    "sha256": "d3507822d9092ab9705d0bd330cd71f0705186bd790d9e7e4e7ccba87d3ae4bd",
+    "ruta": "data/raw/cead/2026-12-14/casos/10201.xls.gz",
+    "comuna": "Castro",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/5702": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686605,
+    "sha256": "ed50e117430dd806253cde6b01b102b6786ec8978092a67e4d8b82931629290b",
+    "ruta": "data/raw/cead/2026-12-14/casos/5702.xls.gz",
+    "comuna": "Catemu",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/7201": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1688984,
+    "sha256": "40fc9ac8d28451d6098a57fb09ed8f5d28bbcfdd9203118b3a72238fbe74b143",
+    "ruta": "data/raw/cead/2026-12-14/casos/7201.xls.gz",
+    "comuna": "Cauquenes",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/13102": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1692966,
+    "sha256": "2b39082dcbb3dbc7b774fb05681d9c8a3eb5f44d19f41921f3ff1a0a7b96bed7",
+    "ruta": "data/raw/cead/2026-12-14/casos/13102.xls.gz",
+    "comuna": "Cerrillos",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/13103": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1693008,
+    "sha256": "ae34fa60b1e397c2b720b95ad7f86c99da354d5c9c238af46931841b9f9aeffa",
+    "ruta": "data/raw/cead/2026-12-14/casos/13103.xls.gz",
+    "comuna": "Cerro Navia",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/10401": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685471,
+    "sha256": "337b3c7cd51503b89900701f194e78a7ec009ca61379e1a3278c111453c6a1e9",
+    "ruta": "data/raw/cead/2026-12-14/casos/10401.xls.gz",
+    "comuna": "Chaitén",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/7202": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685975,
+    "sha256": "ae1c164e7d14b6ac4914da25d292284534e67ca9a9155d9db42cd3024697d03e",
+    "ruta": "data/raw/cead/2026-12-14/casos/7202.xls.gz",
+    "comuna": "Chanco",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/3201": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1687378,
+    "sha256": "6554665db5070badc6bc7699fdebe21e919bd9f68a73357a021a9047b2d6add0",
+    "ruta": "data/raw/cead/2026-12-14/casos/3201.xls.gz",
+    "comuna": "Chañaral",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/6302": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686510,
+    "sha256": "89bd9f57f6e014e4169a139e4c46aeebb39ccd5b1b9ef0cf6f2adb5a111153ea",
+    "ruta": "data/raw/cead/2026-12-14/casos/6302.xls.gz",
+    "comuna": "Chépica",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/8103": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1690693,
+    "sha256": "354f9a20b9edbe2a656635551f4ea95b6ca99ce7f955ebe4eb7dfa8398320faf",
+    "ruta": "data/raw/cead/2026-12-14/casos/8103.xls.gz",
+    "comuna": "Chiguayante",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/11401": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685959,
+    "sha256": "70a4a92518d8c6ad6cc507f784b9e4c57a9a13cc90c72ee6efabf9985d9c6eae",
+    "ruta": "data/raw/cead/2026-12-14/casos/11401.xls.gz",
+    "comuna": "Chile Chico",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/16101": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1695641,
+    "sha256": "e89eede8b0a7b714fa1669ddc68225f3f8d92fa376506f2f0a97561f7f270793",
+    "ruta": "data/raw/cead/2026-12-14/casos/16101.xls.gz",
+    "comuna": "Chillán",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/16103": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1688273,
+    "sha256": "5835a4c37c0411f6d721e1cb0e3a50e9e44e38d73e85b686876eed786a11f9f0",
+    "ruta": "data/raw/cead/2026-12-14/casos/16103.xls.gz",
+    "comuna": "Chillán Viejo",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/6303": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1688482,
+    "sha256": "a4c4da8bacdabea8cd22a0b9be40ab30b3ef7e6a523c0fc53d8c9c4a3815d88a",
+    "ruta": "data/raw/cead/2026-12-14/casos/6303.xls.gz",
+    "comuna": "Chimbarongo",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/9121": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686476,
+    "sha256": "2f8ce6568cf5faed4a024979850d409ff5b2a3c72bcc3610f6f305ab270790d5",
+    "ruta": "data/raw/cead/2026-12-14/casos/9121.xls.gz",
+    "comuna": "Cholchol",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/10203": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686738,
+    "sha256": "fd1fe5f5eef6014381d77c8499ad7761671f324bf9cd5571c977cf9b91eeac4a",
+    "ruta": "data/raw/cead/2026-12-14/casos/10203.xls.gz",
+    "comuna": "Chonchi",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/11202": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685986,
+    "sha256": "a0d4ccba1ef6b16010e427fb36eae25c8ea597723f9a73c2cde8ac23988f3e6c",
+    "ruta": "data/raw/cead/2026-12-14/casos/11202.xls.gz",
+    "comuna": "Cisnes",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/16202": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685446,
+    "sha256": "4fc344df4f2117971e83e2a65df6d1cad8ddf44baf12094fd33f060889a74abc",
+    "ruta": "data/raw/cead/2026-12-14/casos/16202.xls.gz",
+    "comuna": "Cobquecura",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/10103": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685112,
+    "sha256": "f15842f6dcd869fd150894e7d0303e92bae5a5f3ded94ec76e68c210e2e54df5",
+    "ruta": "data/raw/cead/2026-12-14/casos/10103.xls.gz",
+    "comuna": "Cochamó",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/11301": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685663,
+    "sha256": "00bb49cbae3819d3c18d55551d4c8fe4cfb31092b4e59592aae279f0b93f816e",
+    "ruta": "data/raw/cead/2026-12-14/casos/11301.xls.gz",
+    "comuna": "Cochrane",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/6102": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686727,
+    "sha256": "dc47fd6c6abc252809e4caf4e77aeb28045df41077a8fdb07320e078492c09f6",
+    "ruta": "data/raw/cead/2026-12-14/casos/6102.xls.gz",
+    "comuna": "Codegua",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/16203": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686718,
+    "sha256": "dc924a78ca0a166370ffc0a38cfeecc30dff8c2fa3ae3f980c23853d0ba116c9",
+    "ruta": "data/raw/cead/2026-12-14/casos/16203.xls.gz",
+    "comuna": "Coelemu",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/16302": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1687279,
+    "sha256": "43d804e8a0ff803468750639fe0b4e4fea39fcca917c42b15051fc0f14f07993",
+    "ruta": "data/raw/cead/2026-12-14/casos/16302.xls.gz",
+    "comuna": "Coihueco",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/6103": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685748,
+    "sha256": "f7e6fb8e8db30c63c700e84de2e3c2b7c5abc4a6dea10dc461b3ff1b0c2bf554",
+    "ruta": "data/raw/cead/2026-12-14/casos/6103.xls.gz",
+    "comuna": "Coinco",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/7402": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1687144,
+    "sha256": "e9da9a4f225a4f3ac3d26c82e25b1b6be3a2140e223f7b53f38307f1675b29a9",
+    "ruta": "data/raw/cead/2026-12-14/casos/7402.xls.gz",
+    "comuna": "Colbún",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/1403": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685278,
+    "sha256": "325d13568b17e92d91ef1c8390c508b65832e511cddd977e49441df9b3c580ba",
+    "ruta": "data/raw/cead/2026-12-14/casos/1403.xls.gz",
+    "comuna": "Colchane",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/13301": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1693065,
+    "sha256": "253035d5015ebb43705c2a6ae2ecf98896fa3a1271b4286317e9ac39104210c1",
+    "ruta": "data/raw/cead/2026-12-14/casos/13301.xls.gz",
+    "comuna": "Colina",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/9202": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1688365,
+    "sha256": "e637490bc68013023334db5c3a585350f6fb8c11cb8e8bdbcaf15fa363c9d99a",
+    "ruta": "data/raw/cead/2026-12-14/casos/9202.xls.gz",
+    "comuna": "Collipulli",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/6104": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686794,
+    "sha256": "2d7cd140d5b7690593b729c4bd7a227ad05037fd0c2d443d37901a2a4ad72f5c",
+    "ruta": "data/raw/cead/2026-12-14/casos/6104.xls.gz",
+    "comuna": "Coltauco",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/4302": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686218,
+    "sha256": "cdf404ce1839580a7c61d12cd1bcd46cd95c54e87887ca6e4e6e35764f8cc145",
+    "ruta": "data/raw/cead/2026-12-14/casos/4302.xls.gz",
+    "comuna": "Combarbalá",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/8101": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1698701,
+    "sha256": "4ad5537e0bf4d88788bd3541ff23289871f21c8d5802b3e64e46bccc643b882b",
+    "ruta": "data/raw/cead/2026-12-14/casos/8101.xls.gz",
+    "comuna": "Concepción",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/13104": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1693690,
+    "sha256": "b4118c1950befd68d42b9af570b22e73c18999d814f316b63f6c1e93446d7a24",
+    "ruta": "data/raw/cead/2026-12-14/casos/13104.xls.gz",
+    "comuna": "Conchalí",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/5103": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1690225,
+    "sha256": "059364ee94edb45616c59ac7d5bee9149775f2416176c134890e0a9d43e58b14",
+    "ruta": "data/raw/cead/2026-12-14/casos/5103.xls.gz",
+    "comuna": "Concón",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/7102": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1689830,
+    "sha256": "2dc33d80e42098c99ec0a6479baac1c5ac3907e68112202c40fcba6fa0b41210",
+    "ruta": "data/raw/cead/2026-12-14/casos/7102.xls.gz",
+    "comuna": "Constitución",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/8204": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685530,
+    "sha256": "75ddacc05d6c75d1d0e8aff8dda6b21b021d1495bf56ca569210daf690ac2587",
+    "ruta": "data/raw/cead/2026-12-14/casos/8204.xls.gz",
+    "comuna": "Contulmo",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/3101": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1695761,
+    "sha256": "374ac8ced8f33d6dc3ff1d44b4cfe5415630b91a3b2bdec3a8be74a804bb74fc",
+    "ruta": "data/raw/cead/2026-12-14/casos/3101.xls.gz",
+    "comuna": "Copiapó",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/4102": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1697807,
+    "sha256": "264415d88eea549bb435eb88831f70b4774a4e1f3afa7d0b9eaa0cabfc69e75c",
+    "ruta": "data/raw/cead/2026-12-14/casos/4102.xls.gz",
+    "comuna": "Coquimbo",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/8102": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1692636,
+    "sha256": "7e7e849814b09664cee02a00bd5b4873d78a540e34b4940427230b5ffabe595f",
+    "ruta": "data/raw/cead/2026-12-14/casos/8102.xls.gz",
+    "comuna": "Coronel",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/14102": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685579,
+    "sha256": "b54676ab8d0d359e97e6dc218b29352aeb2ceda8ac11f78eec5510ba5211a9c6",
+    "ruta": "data/raw/cead/2026-12-14/casos/14102.xls.gz",
+    "comuna": "Corral",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/11101": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1690873,
+    "sha256": "256a8a7800b58a53374693bc4a7c60daead79a0a26b0654317baeadc17e39362",
+    "ruta": "data/raw/cead/2026-12-14/casos/11101.xls.gz",
+    "comuna": "Coyhaique",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/9103": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686800,
+    "sha256": "a924cda593a72718104dcfd97565eed0fc25b79fe4a12b0147f8a7b15f6013d8",
+    "ruta": "data/raw/cead/2026-12-14/casos/9103.xls.gz",
+    "comuna": "Cunco",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/9203": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1687228,
+    "sha256": "fe1c9f8c6853e75be4c846faa4b991124238e91c4ad2641fb083dc65f249dbf3",
+    "ruta": "data/raw/cead/2026-12-14/casos/9203.xls.gz",
+    "comuna": "Curacautín",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/13503": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1688862,
+    "sha256": "1c7b3e37c3dd3eca2796b7043812fa3faf3971987e93ac8be9bdd7faf0f079b4",
+    "ruta": "data/raw/cead/2026-12-14/casos/13503.xls.gz",
+    "comuna": "Curacaví",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/10204": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685062,
+    "sha256": "0fbf2c36deb95442b06f59bc8b153be4b12ab5fcebdbd58114b5b184a067b661",
+    "ruta": "data/raw/cead/2026-12-14/casos/10204.xls.gz",
+    "comuna": "Curaco de Vélez",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/8205": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1688723,
+    "sha256": "9db971e561dcc9c308517c564693de5c2518088dba1354a93b2bf3cd5b3e6728",
+    "ruta": "data/raw/cead/2026-12-14/casos/8205.xls.gz",
+    "comuna": "Curanilahue",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/9104": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686094,
+    "sha256": "6710d342392b20451f22d040ccf1109ce94ce6c2c6a294a2bd7d35ce8e79a7e4",
+    "ruta": "data/raw/cead/2026-12-14/casos/9104.xls.gz",
+    "comuna": "Curarrehue",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/7103": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685813,
+    "sha256": "411299bf30db7310df90ba3eeced464879348e3b8ae883af96d045f5f31a78c7",
+    "ruta": "data/raw/cead/2026-12-14/casos/7103.xls.gz",
+    "comuna": "Curepto",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/7301": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1694768,
+    "sha256": "0c1be2288abd114aa2615b41375595f853b7e4bfb43f09e60f33e7b4cfab4316",
+    "ruta": "data/raw/cead/2026-12-14/casos/7301.xls.gz",
+    "comuna": "Curicó",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/10205": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686623,
+    "sha256": "b87a33d7ba03be46e4f05e271210dbdce699e3df17e40c5f9b775efa3f75ce43",
+    "ruta": "data/raw/cead/2026-12-14/casos/10205.xls.gz",
+    "comuna": "Dalcahue",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/3202": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1687397,
+    "sha256": "f0a15985c86b87473e6a36bfd2b03f52bdbc98a96f0668d4a6c66936ed430598",
+    "ruta": "data/raw/cead/2026-12-14/casos/3202.xls.gz",
+    "comuna": "Diego de Almagro",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/6105": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1687659,
+    "sha256": "be294fa9994948fdc6a4e4128930cbf459a6560601cbc337fc9d4332ff9e2509",
+    "ruta": "data/raw/cead/2026-12-14/casos/6105.xls.gz",
+    "comuna": "Doñihue",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/13105": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1694390,
+    "sha256": "8ba133713b91a38c4148934f22e64087498c51079fe931bf3aed8cb4b8095e15",
+    "ruta": "data/raw/cead/2026-12-14/casos/13105.xls.gz",
+    "comuna": "El Bosque",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/16104": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686138,
+    "sha256": "d4e9bca1915e0b9fe76bbd233b98692086a2f8015241650890c47d2f9df1c358",
+    "ruta": "data/raw/cead/2026-12-14/casos/16104.xls.gz",
+    "comuna": "El Carmen",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/13602": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1688737,
+    "sha256": "5ba41715827e2e143f1b60d7f9fe99d28609f1e0827cb38f020d86c1bd57750c",
+    "ruta": "data/raw/cead/2026-12-14/casos/13602.xls.gz",
+    "comuna": "El Monte",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/5604": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1688509,
+    "sha256": "6b302afae00dff2526d57a929795427608a1eb37c92fbfcee89c3cf60f202b3a",
+    "ruta": "data/raw/cead/2026-12-14/casos/5604.xls.gz",
+    "comuna": "El Quisco",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/5605": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1688139,
+    "sha256": "a94526561d9ca246ed4fd8ad260b21dee4052ce0a58dd1d0ce2b58dfc4469ba9",
+    "ruta": "data/raw/cead/2026-12-14/casos/5605.xls.gz",
+    "comuna": "El Tabo",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/7104": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685242,
+    "sha256": "af58f33ea04e57e5644a792566a56b1a32d14d90eaf3a28cc2f192eaa5f06e13",
+    "ruta": "data/raw/cead/2026-12-14/casos/7104.xls.gz",
+    "comuna": "Empedrado",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/9204": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686260,
+    "sha256": "a99b8e061cee1cfd9b214e369b023b3d123ae875d7d081be9c315675b5cf358e",
+    "ruta": "data/raw/cead/2026-12-14/casos/9204.xls.gz",
+    "comuna": "Ercilla",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/13106": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1696731,
+    "sha256": "83efc458acf0e8bf4f8ca68a90a8ab8f42b543e6c19f9dbcf0f2f88920974450",
+    "ruta": "data/raw/cead/2026-12-14/casos/13106.xls.gz",
+    "comuna": "Estación Central",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/8104": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686234,
+    "sha256": "ad56e5d687f9f357702c56e6cd0717a873a5c2c6a9cd60b8f292bda2a3349544",
+    "ruta": "data/raw/cead/2026-12-14/casos/8104.xls.gz",
+    "comuna": "Florida",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/9105": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1687828,
+    "sha256": "313448b8dcdf90c634a88923a4a247d591dbafcce84455d40a0d93001d8c00ba",
+    "ruta": "data/raw/cead/2026-12-14/casos/9105.xls.gz",
+    "comuna": "Freire",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/3303": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685727,
+    "sha256": "d7ee51370d25918ff6bd8e12a68de546d61b64f9b4d43a45a23d1ce2ef6ab5f5",
+    "ruta": "data/raw/cead/2026-12-14/casos/3303.xls.gz",
+    "comuna": "Freirina",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/10104": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686711,
+    "sha256": "10e5b9753a9d6017cdbd93403bc918c5653917c314b01f48c38e0c89f4a6d360",
+    "ruta": "data/raw/cead/2026-12-14/casos/10104.xls.gz",
+    "comuna": "Fresia",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/10105": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1687346,
+    "sha256": "e9085660a8eaa69f273df20ae67332e037e50d6e0891ffadd6a40d7093081690",
+    "ruta": "data/raw/cead/2026-12-14/casos/10105.xls.gz",
+    "comuna": "Frutillar",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/10402": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685146,
+    "sha256": "a4f8c375af89f4308bfe5ee6ee8ff037733a2863af05f46b238a258536ac596a",
+    "ruta": "data/raw/cead/2026-12-14/casos/10402.xls.gz",
+    "comuna": "Futaleufú",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/14202": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686931,
+    "sha256": "245fb2ed6df8ecd68f240d29038e333e0751c3671fff3bd42d256cab7ca4d684",
+    "ruta": "data/raw/cead/2026-12-14/casos/14202.xls.gz",
+    "comuna": "Futrono",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/9106": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686157,
+    "sha256": "4d90a561cb216f7320fef0027bd2fcf40995ade6d6e2f2dc9d3fb4b8d90af40d",
+    "ruta": "data/raw/cead/2026-12-14/casos/9106.xls.gz",
+    "comuna": "Galvarino",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/15202": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1684921,
+    "sha256": "c566ce43c3c6aa697fcae1faa93063429b04c536d07cfb94ab86147a9f819bdc",
+    "ruta": "data/raw/cead/2026-12-14/casos/15202.xls.gz",
+    "comuna": "General Lagos",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/9107": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686942,
+    "sha256": "2b0063fbadbb7e52f2275d26b7adfbc3f41de135e06c9afb0f7440ffc49ae6f0",
+    "ruta": "data/raw/cead/2026-12-14/casos/9107.xls.gz",
+    "comuna": "Gorbea",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/6106": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1689174,
+    "sha256": "9f7f5eacb74ed079b51aaf0414a0590290107135aab2c5cb6c74c2ac0ada7474",
+    "ruta": "data/raw/cead/2026-12-14/casos/6106.xls.gz",
+    "comuna": "Graneros",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/11203": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685136,
+    "sha256": "c6893231ae62dde5b3b128785904b8ee602bc9ac94726b33c3c86203cb986e2b",
+    "ruta": "data/raw/cead/2026-12-14/casos/11203.xls.gz",
+    "comuna": "Guaitecas",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/5503": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686572,
+    "sha256": "19949afe06393e282bbf5ad333029168393ac372ab5ce24542556f0f1dfac251",
+    "ruta": "data/raw/cead/2026-12-14/casos/5503.xls.gz",
+    "comuna": "Hijuelas",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/10403": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686094,
+    "sha256": "4b65aa48a004a9d85885859a68c889d1206e38ce696ca3ad81578f976b2b9f6d",
+    "ruta": "data/raw/cead/2026-12-14/casos/10403.xls.gz",
+    "comuna": "Hualaihué",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/7302": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685962,
+    "sha256": "b72ad2974596e2ca6f88841f940a2f79e8cab0fb51e149dcb9c84780c4a111d1",
+    "ruta": "data/raw/cead/2026-12-14/casos/7302.xls.gz",
+    "comuna": "Hualañé",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/8112": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1691680,
+    "sha256": "99e7630fe94b97f886a5efed66e89c2e51d03eccc4bd938110ff8cf4cbf7fe2f",
+    "ruta": "data/raw/cead/2026-12-14/casos/8112.xls.gz",
+    "comuna": "Hualpén",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/8105": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1687555,
+    "sha256": "8dcde496407c5c33748f2ad44194fb25a7199306c96d98c8cfe4ba18f26e98d1",
+    "ruta": "data/raw/cead/2026-12-14/casos/8105.xls.gz",
+    "comuna": "Hualqui",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/1404": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685677,
+    "sha256": "6952eade19e0da7515aa22eb0516ca905b0a05586fb6e04a9640c9b483f01124",
+    "ruta": "data/raw/cead/2026-12-14/casos/1404.xls.gz",
+    "comuna": "Huara",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/3304": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686541,
+    "sha256": "17aee38c112cd7c3c6943628859e13773f29ad8994a275252689aed843ef7c13",
+    "ruta": "data/raw/cead/2026-12-14/casos/3304.xls.gz",
+    "comuna": "Huasco",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/13107": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1692506,
+    "sha256": "a57d398654c2658a5ee0c0336276084153edf39fd65f98e25eb500994222af8e",
+    "ruta": "data/raw/cead/2026-12-14/casos/13107.xls.gz",
+    "comuna": "Huechuraba",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/4201": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1688421,
+    "sha256": "fc5e5e1cb3e5e04bd9553561dea9d6e6339f78139769fed75f968b27f984b166",
+    "ruta": "data/raw/cead/2026-12-14/casos/4201.xls.gz",
+    "comuna": "Illapel",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/13108": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1693479,
+    "sha256": "90c5c54d1674e39fc7c3a208d80ea9f8ef6890d2a0f924a5d15fecdae63c11a4",
+    "ruta": "data/raw/cead/2026-12-14/casos/13108.xls.gz",
+    "comuna": "Independencia",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/1101": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1698039,
+    "sha256": "9ab21ecb87adf5d83fd02433fc4dbcc6e8c1f353bc825ab19b06be0c71be27c9",
+    "ruta": "data/raw/cead/2026-12-14/casos/1101.xls.gz",
+    "comuna": "Iquique",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/13603": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1688906,
+    "sha256": "f8e635b6415674ec81d69999fadb54f3520a39456483015078f8db582485f5a9",
+    "ruta": "data/raw/cead/2026-12-14/casos/13603.xls.gz",
+    "comuna": "Isla de Maipo",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/5201": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686766,
+    "sha256": "c67c3cb249e0e81104236695e059aafe1bfd26128ac83d6759bebe6933a25172",
+    "ruta": "data/raw/cead/2026-12-14/casos/5201.xls.gz",
+    "comuna": "Isla de Pascua",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/5104": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1684925,
+    "sha256": "f53e109d1fc6f545b032f0ddb16f523d8026a4629473b0749c6a8a4893a3ffaa",
+    "ruta": "data/raw/cead/2026-12-14/casos/5104.xls.gz",
+    "comuna": "Juan Fernández",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/5502": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1690361,
+    "sha256": "6fe456699e1b049030c8b32c15f36a080761d12d4060c575704b182c2d6a23bc",
+    "ruta": "data/raw/cead/2026-12-14/casos/5502.xls.gz",
+    "comuna": "La Calera",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/13109": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1693359,
+    "sha256": "cf36de3147186a482976178c9559eb61b1efd1f56d7a397d38689f551a372f14",
+    "ruta": "data/raw/cead/2026-12-14/casos/13109.xls.gz",
+    "comuna": "La Cisterna",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/5504": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686397,
+    "sha256": "b20318becf29283c108bd416c5e173c3137df08402f1091c812d89a55f3d2729",
+    "ruta": "data/raw/cead/2026-12-14/casos/5504.xls.gz",
+    "comuna": "La Cruz",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/6202": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685132,
+    "sha256": "b68c585673d45a66d711f9f5009cdaf5424c7382e58c55c847a322f42371e607",
+    "ruta": "data/raw/cead/2026-12-14/casos/6202.xls.gz",
+    "comuna": "La Estrella",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/13110": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1699365,
+    "sha256": "39b54b1854e0f0153880532a479cda4529c5c0b6a15b916e542cc49c8ceef9d1",
+    "ruta": "data/raw/cead/2026-12-14/casos/13110.xls.gz",
+    "comuna": "La Florida",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/13111": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1693659,
+    "sha256": "6a39905b649a6d8d33629e1345fd655f960cf77be21fc6e3d19dfc7e24b6c94d",
+    "ruta": "data/raw/cead/2026-12-14/casos/13111.xls.gz",
+    "comuna": "La Granja",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/4104": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685354,
+    "sha256": "ae60069d51b16f01a8666db4ed57842c5ed2319dbaa608f9a1817e1a51de5b92",
+    "ruta": "data/raw/cead/2026-12-14/casos/4104.xls.gz",
+    "comuna": "La Higuera",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/5401": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1689499,
+    "sha256": "4e9411f8159222d1f8b162a6f6aba47bc01d4064e6e1a84c2f13fdc24d32bac3",
+    "ruta": "data/raw/cead/2026-12-14/casos/5401.xls.gz",
+    "comuna": "La Ligua",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/13112": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1695047,
+    "sha256": "7cac901ff2b85a636764580f342927617db988a67ce972916c1a8779ac0c986d",
+    "ruta": "data/raw/cead/2026-12-14/casos/13112.xls.gz",
+    "comuna": "La Pintana",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/13113": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1692507,
+    "sha256": "3573e58c1b2a848122274468645022745e727fef3b9029c86f514a487976dbec",
+    "ruta": "data/raw/cead/2026-12-14/casos/13113.xls.gz",
+    "comuna": "La Reina",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/4101": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1696988,
+    "sha256": "cb1c1d1ada9bdf383403bed5569275360fd47efe14f42f3c5ab9cfd69a60a8fa",
+    "ruta": "data/raw/cead/2026-12-14/casos/4101.xls.gz",
+    "comuna": "La Serena",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/14201": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1689086,
+    "sha256": "043d7d3f30f3f37320520ea70a86988e083a208c675b8bb55349bb6f7981e7ad",
+    "ruta": "data/raw/cead/2026-12-14/casos/14201.xls.gz",
+    "comuna": "La Unión",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/14203": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686420,
+    "sha256": "359ab39d4b8cacaecf4095731746ac297e29fff7975e4814796fb54c56b5596a",
+    "ruta": "data/raw/cead/2026-12-14/casos/14203.xls.gz",
+    "comuna": "Lago Ranco",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/11102": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1684896,
+    "sha256": "bc056864295bb96df94a86eb007615e341b9db945bf9054cb664fdfdbc5f3b5c",
+    "ruta": "data/raw/cead/2026-12-14/casos/11102.xls.gz",
+    "comuna": "Lago Verde",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/12102": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1684892,
+    "sha256": "5c059ab6e7a0558de6cae8b2c657d4a984caad119c94b50ff83a273e95ddd8aa",
+    "ruta": "data/raw/cead/2026-12-14/casos/12102.xls.gz",
+    "comuna": "Laguna Blanca",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/8304": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1687604,
+    "sha256": "5b1cb17d945ebe0e182e4b0bf82de77496a2247e37e2b943ecd8cba22b5bd475",
+    "ruta": "data/raw/cead/2026-12-14/casos/8304.xls.gz",
+    "comuna": "Laja",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/13302": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1691972,
+    "sha256": "a18a2b0d3e17a12963a5b79f04cfc19a99e84bd4c562f143d78d9567df116998",
+    "ruta": "data/raw/cead/2026-12-14/casos/13302.xls.gz",
+    "comuna": "Lampa",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/14103": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1687068,
+    "sha256": "1cf147288c3d97eb3a753b243c3cde2f0eb135fa784d88cb11e3e4a56d54a64b",
+    "ruta": "data/raw/cead/2026-12-14/casos/14103.xls.gz",
+    "comuna": "Lanco",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/6107": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1687955,
+    "sha256": "91bb49063e118fcf9a2a360b6d52490c054d25d58ae7fad37146cd9ca74548b6",
+    "ruta": "data/raw/cead/2026-12-14/casos/6107.xls.gz",
+    "comuna": "Las Cabras",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/13114": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1695449,
+    "sha256": "571476490571633e0efbf12b4c04ab96d734a1fea3be5b5591e8c7eebc81d1c1",
+    "ruta": "data/raw/cead/2026-12-14/casos/13114.xls.gz",
+    "comuna": "Las Condes",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/9108": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1688875,
+    "sha256": "9d04087a8a02bff5520d1cee0a24683d5953a8b780f8f9ff3cbb1e579b82a96b",
+    "ruta": "data/raw/cead/2026-12-14/casos/9108.xls.gz",
+    "comuna": "Lautaro",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/8201": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1688521,
+    "sha256": "32fd1a3a49b1210bb5c0a1a701ed8a47acb8b00868dd4b6b184165e4b7a73391",
+    "ruta": "data/raw/cead/2026-12-14/casos/8201.xls.gz",
+    "comuna": "Lebu",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/7303": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686222,
+    "sha256": "8cde08b60fc868926542b57b87d69b99e728d72e56b31eba572aa2553d3131f2",
+    "ruta": "data/raw/cead/2026-12-14/casos/7303.xls.gz",
+    "comuna": "Licantén",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/5802": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1689532,
+    "sha256": "677e6e66f2509c1ff9b1f5e18ef4276728223c5ef4ed13d0479b427798d5e5af",
+    "ruta": "data/raw/cead/2026-12-14/casos/5802.xls.gz",
+    "comuna": "Limache",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/7401": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1692602,
+    "sha256": "efc3256423b4d67b7a54916c3829c4261611313af859ad9eb9875bf09ca8f9db",
+    "ruta": "data/raw/cead/2026-12-14/casos/7401.xls.gz",
+    "comuna": "Linares",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/6203": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685792,
+    "sha256": "73d89c6404c9336df4cec895f3b0d53257a9cf54e55e5db7f1ae61b1b5d33a4e",
+    "ruta": "data/raw/cead/2026-12-14/casos/6203.xls.gz",
+    "comuna": "Litueche",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/5703": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1688279,
+    "sha256": "47539545002f477cbaf3fbbbbea228bffba96f4deddd584e99f184f4c1385386",
+    "ruta": "data/raw/cead/2026-12-14/casos/5703.xls.gz",
+    "comuna": "Llaillay",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/10107": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1687341,
+    "sha256": "05db4136b92eccb9b31a328268b3a790b7dada9fd1c0c2c89ab73a91e4cb1a4d",
+    "ruta": "data/raw/cead/2026-12-14/casos/10107.xls.gz",
+    "comuna": "Llanquihue",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/13115": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1691222,
+    "sha256": "9fc5503d12f2e1b08ae35f0f0558eae68f64736f020967a57928df6fa5ecbbf2",
+    "ruta": "data/raw/cead/2026-12-14/casos/13115.xls.gz",
+    "comuna": "Lo Barnechea",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/13116": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1692869,
+    "sha256": "e32505495837d89d3fea058ace0cc4d5d7c52d5cbf3a8e50264de743888f2454",
+    "ruta": "data/raw/cead/2026-12-14/casos/13116.xls.gz",
+    "comuna": "Lo Espejo",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/13117": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1692892,
+    "sha256": "ffe43c9dc955043beb2139527068e6727b317e00b9967e3c86ca160469f9ce47",
+    "ruta": "data/raw/cead/2026-12-14/casos/13117.xls.gz",
+    "comuna": "Lo Prado",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/6304": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685432,
+    "sha256": "c72e63e71120403af23038d903f28c2219f6e2ef39580143e53b8692ebfdcba5",
+    "ruta": "data/raw/cead/2026-12-14/casos/6304.xls.gz",
+    "comuna": "Lolol",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/9109": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1688087,
+    "sha256": "2ef0331634792042586734b4195d9c728d2e42fa382aa1e6ba19a8c5d5636058",
+    "ruta": "data/raw/cead/2026-12-14/casos/9109.xls.gz",
+    "comuna": "Loncoche",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/7403": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1687973,
+    "sha256": "d5f98d6c50f01fc22df1e10109b66f85dc71fb7d0c5b50df74edfc7fcb814d27",
+    "ruta": "data/raw/cead/2026-12-14/casos/7403.xls.gz",
+    "comuna": "Longaví",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/9205": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686152,
+    "sha256": "eb0a24a45843a1256502d1a8dd8740e4c9e43f80df030ec7e4077b8f9e52d383",
+    "ruta": "data/raw/cead/2026-12-14/casos/9205.xls.gz",
+    "comuna": "Lonquimay",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/8206": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1687787,
+    "sha256": "1748b65d22c0140585f1b61ad9c0a78cc630c70a39dc9e5d9f0aea7ef5f51132",
+    "ruta": "data/raw/cead/2026-12-14/casos/8206.xls.gz",
+    "comuna": "Los Álamos",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/5301": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1692028,
+    "sha256": "dd2d81915c48df1722a2300a6f167b9a19ee3f84d5b17b094cb860f1ff03f8fe",
+    "ruta": "data/raw/cead/2026-12-14/casos/5301.xls.gz",
+    "comuna": "Los Andes",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/8301": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1696571,
+    "sha256": "de5452f70a3da21448f32cbe508d286eeda45204d762c597f0e011d72c7e7210",
+    "ruta": "data/raw/cead/2026-12-14/casos/8301.xls.gz",
+    "comuna": "Los Ángeles",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/14104": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1687688,
+    "sha256": "becb7baaf70fc3506a187d27a8e7d0db99d8b9509bc067d3f1d19cc8227c1141",
+    "ruta": "data/raw/cead/2026-12-14/casos/14104.xls.gz",
+    "comuna": "Los Lagos",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/10106": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686821,
+    "sha256": "2338430829e8d86fb2512ec016f92fb415c34cab439b180715a73feba6f39528",
+    "ruta": "data/raw/cead/2026-12-14/casos/10106.xls.gz",
+    "comuna": "Los Muermos",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/9206": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685763,
+    "sha256": "d69c132757730f354abb564edd5f7505dd90cfcffba34c1a0d305152d3b062b7",
+    "ruta": "data/raw/cead/2026-12-14/casos/9206.xls.gz",
+    "comuna": "Los Sauces",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/4203": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1688539,
+    "sha256": "93088dfc1b6a53cd3c741f952c79c664af47d4f1b4c060eabd0bc621ebc0b618",
+    "ruta": "data/raw/cead/2026-12-14/casos/4203.xls.gz",
+    "comuna": "Los Vilos",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/8106": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1689936,
+    "sha256": "5ffe5d2161fbd95a0213a7627748ba3b42adfd2a284303a25177b771beb3bafb",
+    "ruta": "data/raw/cead/2026-12-14/casos/8106.xls.gz",
+    "comuna": "Lota",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/9207": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685935,
+    "sha256": "8286ffb1569c84eb9564d2ca355f21530f6b7025773530edbdc7e316df9ff03b",
+    "ruta": "data/raw/cead/2026-12-14/casos/9207.xls.gz",
+    "comuna": "Lumaco",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/6108": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1689456,
+    "sha256": "79dcc5d56837e5e9625fa179693e920a604b3c69d7b1b1ea0a53906bd3e401c9",
+    "ruta": "data/raw/cead/2026-12-14/casos/6108.xls.gz",
+    "comuna": "Machalí",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/13118": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1693141,
+    "sha256": "1b426dd804ed9b8026146e2686b51145ce50d9ef6fe8fbdc1869774f7a1ff2df",
+    "ruta": "data/raw/cead/2026-12-14/casos/13118.xls.gz",
+    "comuna": "Macul",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/14105": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685963,
+    "sha256": "2e3bb7d87fd98371d3d994573e832de4ada4a4b52c4711688fce772c38bfbb79",
+    "ruta": "data/raw/cead/2026-12-14/casos/14105.xls.gz",
+    "comuna": "Máfil",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/13119": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1700130,
+    "sha256": "618e74b02793a435548c5b6ed8ce9f25b3906e43b80df34bf2fa387789f3fb63",
+    "ruta": "data/raw/cead/2026-12-14/casos/13119.xls.gz",
+    "comuna": "Maipú",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/6109": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686649,
+    "sha256": "3075b9816957e3123b17d39fa87fb0637ef0b62d84e721041840cfda5551806c",
+    "ruta": "data/raw/cead/2026-12-14/casos/6109.xls.gz",
+    "comuna": "Malloa",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/6204": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685601,
+    "sha256": "8e3cfb88b9741529ac7cd147082ca15003fa5f3d2616b035364469d8ddd5b905",
+    "ruta": "data/raw/cead/2026-12-14/casos/6204.xls.gz",
+    "comuna": "Marchigüe",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/2302": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686231,
+    "sha256": "897fc21d1b1ef4f5e711fcfc2ca28bfb0e17fc355165254df80c812883f77186",
+    "ruta": "data/raw/cead/2026-12-14/casos/2302.xls.gz",
+    "comuna": "María Elena",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/13504": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686136,
+    "sha256": "e9071fb43a789863fd25238dc8ebe40ad72b6698c4704ce0a2dd90284b7ca46e",
+    "ruta": "data/raw/cead/2026-12-14/casos/13504.xls.gz",
+    "comuna": "María Pinto",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/14106": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1687896,
+    "sha256": "8c01dee07de6c2cbb8e79e6a7fe07aa549fe2adc81a836cf3b5af1b13ea7f1f6",
+    "ruta": "data/raw/cead/2026-12-14/casos/14106.xls.gz",
+    "comuna": "Mariquina",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/7105": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1688615,
+    "sha256": "f0af17f4e45a0fbffa047ed822ea21ec88a7ddcc2c630cb2d19a51988ff8e060",
+    "ruta": "data/raw/cead/2026-12-14/casos/7105.xls.gz",
+    "comuna": "Maule",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/10108": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1687026,
+    "sha256": "9c86916ffa80a84fcd106302c18ed3c463e8016f8f0f2030a45b795fae10ca43",
+    "ruta": "data/raw/cead/2026-12-14/casos/10108.xls.gz",
+    "comuna": "Maullín",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/2102": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1687820,
+    "sha256": "0dcff869a588cb91abdabea6605b40ef687c3ff016a487a92a6e1f17cb2d3167",
+    "ruta": "data/raw/cead/2026-12-14/casos/2102.xls.gz",
+    "comuna": "Mejillones",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/9110": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685304,
+    "sha256": "bb8b05f6ae93355471355c6de9fe5c81d24a7e467c655dde021cc4b1b9335b4d",
+    "ruta": "data/raw/cead/2026-12-14/casos/9110.xls.gz",
+    "comuna": "Melipeuco",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/13501": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1693499,
+    "sha256": "dcd3d34ab0672c48a7142217cc564e4d3ae1c91e015acb1030b02744781c9fc5",
+    "ruta": "data/raw/cead/2026-12-14/casos/13501.xls.gz",
+    "comuna": "Melipilla",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/7304": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1690000,
+    "sha256": "40df9a512ff3e0ed98ab258467d10c02d6996318e153b8b32a1910c6445542a0",
+    "ruta": "data/raw/cead/2026-12-14/casos/7304.xls.gz",
+    "comuna": "Molina",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/4303": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1687530,
+    "sha256": "924532a644796aab309b65505ba03d3b07cd89b7eb2e1a639ef86473165fd232",
+    "ruta": "data/raw/cead/2026-12-14/casos/4303.xls.gz",
+    "comuna": "Monte Patria",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/6110": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1688739,
+    "sha256": "2b8457ab06a8222c18ff4af477369b6993466ecf51e21e51cf63d67c6fe7c88e",
+    "ruta": "data/raw/cead/2026-12-14/casos/6110.xls.gz",
+    "comuna": "Mostazal",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/8305": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1688451,
+    "sha256": "4a7bbdb09789343bfa75318c5562307c5cbab5f566a01bb5df92832f0cf39cc8",
+    "ruta": "data/raw/cead/2026-12-14/casos/8305.xls.gz",
+    "comuna": "Mulchén",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/8306": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1687759,
+    "sha256": "40dea10d46e8142fe0e9e2db4c6fbad0c81fc965f917196745fa5d97bc69acef",
+    "ruta": "data/raw/cead/2026-12-14/casos/8306.xls.gz",
+    "comuna": "Nacimiento",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/6305": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1687110,
+    "sha256": "a61264e84278bfa4425ef367bd51e6c214364129d02bc63502c3b5532ff3a577",
+    "ruta": "data/raw/cead/2026-12-14/casos/6305.xls.gz",
+    "comuna": "Nancagua",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/12401": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1687979,
+    "sha256": "c8e9ff93d8df804ab1bb4e445c6444672a4f405e9ce9ef5e43a3992ac41e83ff",
+    "ruta": "data/raw/cead/2026-12-14/casos/12401.xls.gz",
+    "comuna": "Natales",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/6205": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685857,
+    "sha256": "e4d7409ff248a336ca8f9be1458ebe33e37129156dff380343175c52465cdfb5",
+    "ruta": "data/raw/cead/2026-12-14/casos/6205.xls.gz",
+    "comuna": "Navidad",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/8307": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685973,
+    "sha256": "8ded94d5a78113238f34e80f2cc18091e776c794feed24484e5a9d87858399f0",
+    "ruta": "data/raw/cead/2026-12-14/casos/8307.xls.gz",
+    "comuna": "Negrete",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/16204": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685164,
+    "sha256": "f3675257525ddb4bb2d4bd5f4880683f4f4e7ba65fc134c56a1b0f377d909c38",
+    "ruta": "data/raw/cead/2026-12-14/casos/16204.xls.gz",
+    "comuna": "Ninhue",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/5506": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1687237,
+    "sha256": "b9ba55a0b8f05518032418f069185a2739bbde01c4edf00c14fce13366210c10",
+    "ruta": "data/raw/cead/2026-12-14/casos/5506.xls.gz",
+    "comuna": "Nogales",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/9111": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1688833,
+    "sha256": "12ada0cd36a537c6e001594fc254e9327335cbd4ac98e45ce953f79265067e45",
+    "ruta": "data/raw/cead/2026-12-14/casos/9111.xls.gz",
+    "comuna": "Nueva Imperial",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/16303": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685826,
+    "sha256": "98437e041af04eda2b943a408b37bc7b45388e040629b0523d9465831d79ee00",
+    "ruta": "data/raw/cead/2026-12-14/casos/16303.xls.gz",
+    "comuna": "Ñiquén",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/13120": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1696131,
+    "sha256": "46a62c0928f361544a08827f5697a77040cf05e492502953bd2672af3f40ba09",
+    "ruta": "data/raw/cead/2026-12-14/casos/13120.xls.gz",
+    "comuna": "Ñuñoa",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/11302": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1684893,
+    "sha256": "32867558f3d19223d61f30fcb7ea5a0cebc2e6f1c2d61b896df6879a2a68648c",
+    "ruta": "data/raw/cead/2026-12-14/casos/11302.xls.gz",
+    "comuna": "OHiggins",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/6111": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686545,
+    "sha256": "5161847d4cef13929fcbe30d1345837cf0d22a76cb246f98a5754d786fa1c01a",
+    "ruta": "data/raw/cead/2026-12-14/casos/6111.xls.gz",
+    "comuna": "Olivar",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/2202": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1684902,
+    "sha256": "e904aed67777ea04b479ecb1586574af70bfe061ba10d2835a3a872ca47e86c5",
+    "ruta": "data/raw/cead/2026-12-14/casos/2202.xls.gz",
+    "comuna": "Ollagüe",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/5803": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686837,
+    "sha256": "4ac33f7096562662fc7094ca71bb8ab4313230c38f07f44a5bcb80438dd18ed1",
+    "ruta": "data/raw/cead/2026-12-14/casos/5803.xls.gz",
+    "comuna": "Olmué",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/10301": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1694987,
+    "sha256": "e27f3f7460ddf7ddc77d99cbcbefe4e3b535a58583991cd621843dcff725b82d",
+    "ruta": "data/raw/cead/2026-12-14/casos/10301.xls.gz",
+    "comuna": "Osorno",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/4301": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1693036,
+    "sha256": "433ab079f31fa0c666f6b31fd7db6157ea1361a77061568777e88d0ac220cd81",
+    "ruta": "data/raw/cead/2026-12-14/casos/4301.xls.gz",
+    "comuna": "Ovalle",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/13604": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1690211,
+    "sha256": "8844992d438b9d08d5220da61b79287fb7d099d044b22f2bb8b9f65123906ac6",
+    "ruta": "data/raw/cead/2026-12-14/casos/13604.xls.gz",
+    "comuna": "Padre Hurtado",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/9112": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1689938,
+    "sha256": "3fcb172cf5a2a2f444f2457ebf609441f865c1a38e594cca79f8e93610d7ce5e",
+    "ruta": "data/raw/cead/2026-12-14/casos/9112.xls.gz",
+    "comuna": "Padre Las Casas",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/4105": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685938,
+    "sha256": "424e15fba41d13fd1842d499bc339c899665aa1b0afe19a9e9f7b9781189e6d7",
+    "ruta": "data/raw/cead/2026-12-14/casos/4105.xls.gz",
+    "comuna": "Paiguano",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/14107": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1687809,
+    "sha256": "5d2fa76eafb54b6a545a23dc1ede2db058213d9b20c3a2a62e120c373420ee5c",
+    "ruta": "data/raw/cead/2026-12-14/casos/14107.xls.gz",
+    "comuna": "Paillaco",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/13404": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1691044,
+    "sha256": "8bb55da2dd4c9f7407fe947eafd5a104bdb9c381befdd97b41c77f21e74cf1cb",
+    "ruta": "data/raw/cead/2026-12-14/casos/13404.xls.gz",
+    "comuna": "Paine",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/10404": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685015,
+    "sha256": "ff20ce558054764b55f0ad10abc6fe776831b273dc56247eb9903e58ab70c1f6",
+    "ruta": "data/raw/cead/2026-12-14/casos/10404.xls.gz",
+    "comuna": "Palena",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/6306": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685948,
+    "sha256": "decfde5b73be0b9d66aa55e5f7881ee709efffe39ebde88d58937fea72a7ae1e",
+    "ruta": "data/raw/cead/2026-12-14/casos/6306.xls.gz",
+    "comuna": "Palmilla",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/14108": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1688985,
+    "sha256": "f66cb5020025cf86a4a90e82d5dff178bdaa403eebbf0b30240b91cc33d192bb",
+    "ruta": "data/raw/cead/2026-12-14/casos/14108.xls.gz",
+    "comuna": "Panguipulli",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/5704": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685652,
+    "sha256": "e9191af7b64a61d435725cba35a162931e9ec27de35a1beaac8f625df2e88b4e",
+    "ruta": "data/raw/cead/2026-12-14/casos/5704.xls.gz",
+    "comuna": "Panquehue",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/5403": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685748,
+    "sha256": "42de2cd6cbaecbb5a7bfa6c195c449ef570cd913387d4eba6a59f572801f4ab9",
+    "ruta": "data/raw/cead/2026-12-14/casos/5403.xls.gz",
+    "comuna": "Papudo",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/6206": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685433,
+    "sha256": "5ff236a3775a418d78b0fb2bf944fea9d7b5912b2dfde05243e87861960b4bc9",
+    "ruta": "data/raw/cead/2026-12-14/casos/6206.xls.gz",
+    "comuna": "Paredones",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/7404": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1689357,
+    "sha256": "abeff0729ed6791675dc42e380e55beb85a0c846ac2f11e82ad9e609f91c7fba",
+    "ruta": "data/raw/cead/2026-12-14/casos/7404.xls.gz",
+    "comuna": "Parral",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/13121": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1692955,
+    "sha256": "f6caa467adddd8f10dee020053020a407794ab260dd8dfd8e5f50b096edd828b",
+    "ruta": "data/raw/cead/2026-12-14/casos/13121.xls.gz",
+    "comuna": "Pedro Aguirre Cerda",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/7106": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685657,
+    "sha256": "2a530f3cca1995d06a6fe19bea13c8ab639406628f492440ed6dff39e1569565",
+    "ruta": "data/raw/cead/2026-12-14/casos/7106.xls.gz",
+    "comuna": "Pelarco",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/7203": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686377,
+    "sha256": "1f41a30eb484f730e726653417ee7d0032edb6fc997ff193b1e5f8c36630e1a4",
+    "ruta": "data/raw/cead/2026-12-14/casos/7203.xls.gz",
+    "comuna": "Pelluhue",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/16105": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685745,
+    "sha256": "4b497c4c93af2593fc08a641fb96cd996f1a26974395cc4b4982695d76df026c",
+    "ruta": "data/raw/cead/2026-12-14/casos/16105.xls.gz",
+    "comuna": "Pemuco",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/7107": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685987,
+    "sha256": "e538f4f01abe3c0f4fd1a12511df2f779c931d6ecb2ee635dd0686ea7c5626d9",
+    "ruta": "data/raw/cead/2026-12-14/casos/7107.xls.gz",
+    "comuna": "Pencahue",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/8107": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1690231,
+    "sha256": "f6a4e1649f5b72bd643a0859714930af57f824c79d998020c7a7eea11ac8df39",
+    "ruta": "data/raw/cead/2026-12-14/casos/8107.xls.gz",
+    "comuna": "Penco",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/13605": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1692104,
+    "sha256": "16252b1f3cde233514bf9d1dfe5a6259f25370cd25791961b3471885b813f329",
+    "ruta": "data/raw/cead/2026-12-14/casos/13605.xls.gz",
+    "comuna": "Peñaflor",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/13122": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1695645,
+    "sha256": "e3dd638843f78e5d31d6fdc4b1b099af5be7322f347552f349f24030e8155a3f",
+    "ruta": "data/raw/cead/2026-12-14/casos/13122.xls.gz",
+    "comuna": "Peñalolén",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/6307": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686214,
+    "sha256": "e312ba25af11e4ba9b5f5067374ff88dc8652da6c32d24a22cffd257ad64d03f",
+    "ruta": "data/raw/cead/2026-12-14/casos/6307.xls.gz",
+    "comuna": "Peralillo",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/9113": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685824,
+    "sha256": "71e574078fd0a4fc11ce51b89d5d802b18b88a780dc504d0769e0a3a14e70117",
+    "ruta": "data/raw/cead/2026-12-14/casos/9113.xls.gz",
+    "comuna": "Perquenco",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/5404": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685917,
+    "sha256": "cc86056e57b0eb7e9f31e67fe4d935422c2c2b30d734074cf7926fd578550445",
+    "ruta": "data/raw/cead/2026-12-14/casos/5404.xls.gz",
+    "comuna": "Petorca",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/6112": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686769,
+    "sha256": "7ed1b4bd8dadc070d012376f5588155a461960fa3a63dbd5b264b4d943f11189",
+    "ruta": "data/raw/cead/2026-12-14/casos/6112.xls.gz",
+    "comuna": "Peumo",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/1405": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686066,
+    "sha256": "2f6aadbe25cd882570a20b98f29a41bc7e119e7d47c1f5de0a5a60a869a09a88",
+    "ruta": "data/raw/cead/2026-12-14/casos/1405.xls.gz",
+    "comuna": "Pica",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/6113": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686896,
+    "sha256": "b9c2b01ae386728db640926d3024385f149f9bb153073c3993d23f8b4da5d100",
+    "ruta": "data/raw/cead/2026-12-14/casos/6113.xls.gz",
+    "comuna": "Pichidegua",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/6201": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1688174,
+    "sha256": "ec44dfdee27ee3a1a45241ef48ab57e49f1ea6f245fb5912defe30d2b25e71eb",
+    "ruta": "data/raw/cead/2026-12-14/casos/6201.xls.gz",
+    "comuna": "Pichilemu",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/16106": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686254,
+    "sha256": "71f5cf66ae336e3b03beaa3e00d7655556a8e7b8fd5b9e371686cfa6eedc07d1",
+    "ruta": "data/raw/cead/2026-12-14/casos/16106.xls.gz",
+    "comuna": "Pinto",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/13202": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1687800,
+    "sha256": "5f2adcba58e9d6d796f6dd86d9be4480c331ea8ccd091057d6622edd58635103",
+    "ruta": "data/raw/cead/2026-12-14/casos/13202.xls.gz",
+    "comuna": "Pirque",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/9114": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1688030,
+    "sha256": "4772beeabd1b5aa01333115fb433c2a67bc582f84bd443af0ac99738cb8e124e",
+    "ruta": "data/raw/cead/2026-12-14/casos/9114.xls.gz",
+    "comuna": "Pitrufquén",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/6308": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685898,
+    "sha256": "17237b2bf0483d17f00ff8829018a799e4e3b3c9a77edfa1b36f9e194d82cef2",
+    "ruta": "data/raw/cead/2026-12-14/casos/6308.xls.gz",
+    "comuna": "Placilla",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/16205": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1684965,
+    "sha256": "84a5feb1601e5ebb04b755b5a2106fa63b9564c191db036c161b16b88d28a5e6",
+    "ruta": "data/raw/cead/2026-12-14/casos/16205.xls.gz",
+    "comuna": "Portezuelo",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/12301": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686074,
+    "sha256": "c977b205ad71c9bb8e4f693b418f7bcbd039c2c40d71c584afbe95910f4e5024",
+    "ruta": "data/raw/cead/2026-12-14/casos/12301.xls.gz",
+    "comuna": "Porvenir",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/1401": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1688697,
+    "sha256": "21438342511bddb70c22287fd7a61ac6ea08c6ca77819b5e4ba7eaddd235a957",
+    "ruta": "data/raw/cead/2026-12-14/casos/1401.xls.gz",
+    "comuna": "Pozo Almonte",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/12302": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1684908,
+    "sha256": "efa81b282670483ba59da0bf5ad21a187690bb1c794c6c25e5126c35ca85e41d",
+    "ruta": "data/raw/cead/2026-12-14/casos/12302.xls.gz",
+    "comuna": "Primavera",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/13123": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1696599,
+    "sha256": "937f5f542566ed941db37424afc03f7fe242ef19e37cc4814f264726170eb1ac",
+    "ruta": "data/raw/cead/2026-12-14/casos/13123.xls.gz",
+    "comuna": "Providencia",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/5105": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1688650,
+    "sha256": "90ea4fbe27332cd34d018b6a270581b955ac8720a3c25fb30d47c87b7b87e699",
+    "ruta": "data/raw/cead/2026-12-14/casos/5105.xls.gz",
+    "comuna": "Puchuncaví",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/9115": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1689540,
+    "sha256": "76d555b03376415a76c30ee16355398058921a286e4c595eb6a5e22a516d7d7e",
+    "ruta": "data/raw/cead/2026-12-14/casos/9115.xls.gz",
+    "comuna": "Pucón",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/13124": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1696891,
+    "sha256": "5d966182f87eab65feb86578e08d0188635099129240c7e59844c2e61e361e3e",
+    "ruta": "data/raw/cead/2026-12-14/casos/13124.xls.gz",
+    "comuna": "Pudahuel",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/13201": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1701335,
+    "sha256": "647c64fca50070f4f03036a68315040f9056b9326b7130e879aa5d1c745e815e",
+    "ruta": "data/raw/cead/2026-12-14/casos/13201.xls.gz",
+    "comuna": "Puente Alto",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/10101": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1698189,
+    "sha256": "e2642fa14f1e42289a26883c9415536ca620828d45ffe7313a19012afc44cb3e",
+    "ruta": "data/raw/cead/2026-12-14/casos/10101.xls.gz",
+    "comuna": "Puerto Montt",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/10302": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686055,
+    "sha256": "7221e00083749c18f0e6fce750705628488a04dc17706b566e92129d92d9f42b",
+    "ruta": "data/raw/cead/2026-12-14/casos/10302.xls.gz",
+    "comuna": "Puerto Octay",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/10109": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1690082,
+    "sha256": "b4ca027cc0a431c5d4607a77022740ddc9c6068379f51576a0947b89ab5c0ace",
+    "ruta": "data/raw/cead/2026-12-14/casos/10109.xls.gz",
+    "comuna": "Puerto Varas",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/6309": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685089,
+    "sha256": "d076a86fc26007dafc4e5b559d507ba4dd8a0c53f9fcd0cfe3b774ec838f11c0",
+    "ruta": "data/raw/cead/2026-12-14/casos/6309.xls.gz",
+    "comuna": "Pumanque",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/4304": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686156,
+    "sha256": "5f68342ce1aac2cdcac7f37bc6d3bfabca3bdbe3b8959f6a0e4e2c6537d1fce2",
+    "ruta": "data/raw/cead/2026-12-14/casos/4304.xls.gz",
+    "comuna": "Punitaqui",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/12101": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1692254,
+    "sha256": "5e18a11909ee083ccca6cecb152a01a230d18ab84b8bca4c0ec1b4ddbef8400d",
+    "ruta": "data/raw/cead/2026-12-14/casos/12101.xls.gz",
+    "comuna": "Punta Arenas",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/10206": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685117,
+    "sha256": "8a004b28aa1f8a432aa7f0e6ae1f0725ecdf116d7c2ef4a84618b737283ed00f",
+    "ruta": "data/raw/cead/2026-12-14/casos/10206.xls.gz",
+    "comuna": "Puqueldón",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/9208": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686372,
+    "sha256": "d1a9aba5e647513b14de1e858839a76d98862c9a17892ab02007d71ef5637ed9",
+    "ruta": "data/raw/cead/2026-12-14/casos/9208.xls.gz",
+    "comuna": "Purén",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/10303": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1687584,
+    "sha256": "caa9fb5c13c309fa7d979166420925ad235044f36b2e98d69e60f9c3a62370e2",
+    "ruta": "data/raw/cead/2026-12-14/casos/10303.xls.gz",
+    "comuna": "Purranque",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/5705": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1687031,
+    "sha256": "8b69b09acf7f43b1a921d06041f187c6adaf2886c22e52e788ee312c31f570c4",
+    "ruta": "data/raw/cead/2026-12-14/casos/5705.xls.gz",
+    "comuna": "Putaendo",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/15201": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685257,
+    "sha256": "024fce55c7c513e64282c12c71142cdd75635cd8e78efcfe3c1dd528348cd6d0",
+    "ruta": "data/raw/cead/2026-12-14/casos/15201.xls.gz",
+    "comuna": "Putre",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/10304": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686141,
+    "sha256": "5bcacf7ee9a848c1e95ccf7a727f65333fa824f0dece91fc1eda07d52fd33220",
+    "ruta": "data/raw/cead/2026-12-14/casos/10304.xls.gz",
+    "comuna": "Puyehue",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/10207": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685286,
+    "sha256": "29238ab803bc0bde613b5815bdb35c6faf6e45a0d362c8fd86d8586fd0976ded",
+    "ruta": "data/raw/cead/2026-12-14/casos/10207.xls.gz",
+    "comuna": "Queilén",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/10208": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1688957,
+    "sha256": "d2f40b4d02682c3a46503a292b0ed246cbfe16fdbc5453405ac90decc1b9a392",
+    "ruta": "data/raw/cead/2026-12-14/casos/10208.xls.gz",
+    "comuna": "Quellón",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/10209": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685736,
+    "sha256": "e75933da80e62c04482791380d82bb06be64ef976c2cb974d44d98949c10f5e4",
+    "ruta": "data/raw/cead/2026-12-14/casos/10209.xls.gz",
+    "comuna": "Quemchi",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/8308": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685244,
+    "sha256": "2c9af4c21cfb8587d361c05ec1702fc92c670d2371182d5631efd2dc8cb9e066",
+    "ruta": "data/raw/cead/2026-12-14/casos/8308.xls.gz",
+    "comuna": "Quilaco",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/13125": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1695306,
+    "sha256": "7de12871dbd6133012dab0506c986328a53b0c2a1c19c3fc2c5bc013298eb18c",
+    "ruta": "data/raw/cead/2026-12-14/casos/13125.xls.gz",
+    "comuna": "Quilicura",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/8309": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685659,
+    "sha256": "28d90ff5d7ba0215b5ff75a1b744fff79baa765752989244efde9d6e30604b3b",
+    "ruta": "data/raw/cead/2026-12-14/casos/8309.xls.gz",
+    "comuna": "Quilleco",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/16107": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1687249,
+    "sha256": "0131a40ee5b14d9c1b8345ab6859857a21643d559a1707c4f592e8f02825907a",
+    "ruta": "data/raw/cead/2026-12-14/casos/16107.xls.gz",
+    "comuna": "Quillón",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/5501": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1691846,
+    "sha256": "3312f391f2ada735d8bb1533bbd4ced9a670ced47650b0337ecf9557746635b0",
+    "ruta": "data/raw/cead/2026-12-14/casos/5501.xls.gz",
+    "comuna": "Quillota",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/5801": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1694273,
+    "sha256": "c9f71f5a35b7112b602fae94b02d3175e64882b65f49d3d572750195bb195718",
+    "ruta": "data/raw/cead/2026-12-14/casos/5801.xls.gz",
+    "comuna": "Quilpué",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/10210": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686017,
+    "sha256": "393d62d6144135d056dd935e47a3460b058e0c53028e3c051c2741ff6ce27cb2",
+    "ruta": "data/raw/cead/2026-12-14/casos/10210.xls.gz",
+    "comuna": "Quinchao",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/6114": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686465,
+    "sha256": "42c50153ab380018130056a9afad2f9aa48b6ca0d85342e12960936a0b6bc3c6",
+    "ruta": "data/raw/cead/2026-12-14/casos/6114.xls.gz",
+    "comuna": "Quinta de Tilcoco",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/13126": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1693884,
+    "sha256": "57b27ad60b54c4b20fa2c51a592b6990ab37b682a434cd222d14188e18420b96",
+    "ruta": "data/raw/cead/2026-12-14/casos/13126.xls.gz",
+    "comuna": "Quinta Normal",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/5107": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1689986,
+    "sha256": "528468d34730bb05952f80c3244e9fc869453951c80ac1f23f54c48ad843e541",
+    "ruta": "data/raw/cead/2026-12-14/casos/5107.xls.gz",
+    "comuna": "Quintero",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/16201": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686571,
+    "sha256": "eecd7a6457b507e21e98a48e8a905f4a87df2ff7e96268cba0d14513765ca00b",
+    "ruta": "data/raw/cead/2026-12-14/casos/16201.xls.gz",
+    "comuna": "Quirihue",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/6101": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1698632,
+    "sha256": "d36f18efea4b7814c04337ea181aeee5311ea79722824553c0375908e938c7c9",
+    "ruta": "data/raw/cead/2026-12-14/casos/6101.xls.gz",
+    "comuna": "Rancagua",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/16206": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685258,
+    "sha256": "f51da545661411e1b063f8b036acd52c1cb499c9498fba1a72cee66c80901de3",
+    "ruta": "data/raw/cead/2026-12-14/casos/16206.xls.gz",
+    "comuna": "Ránquil",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/7305": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685782,
+    "sha256": "187d05d6c95c07a45da0078cd0269cde317ba179012a2947417fea6a0c42bfcc",
+    "ruta": "data/raw/cead/2026-12-14/casos/7305.xls.gz",
+    "comuna": "Rauco",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/13127": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1697102,
+    "sha256": "341fd0de4084a3ca8602bb20524bab20b4f93f3a6660fdc71e2c5f5df15b9602",
+    "ruta": "data/raw/cead/2026-12-14/casos/13127.xls.gz",
+    "comuna": "Recoleta",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/9209": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686492,
+    "sha256": "9ec55b3347f5627026a6c9bb19c6b2a5f51bac302f85c872f8e6b6bbe0e709dd",
+    "ruta": "data/raw/cead/2026-12-14/casos/9209.xls.gz",
+    "comuna": "Renaico",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/13128": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1694270,
+    "sha256": "a4bfcbd4f086b99e48f34d7f1e1f670875e692b38678d6a21f42ca7f67fdd1ca",
+    "ruta": "data/raw/cead/2026-12-14/casos/13128.xls.gz",
+    "comuna": "Renca",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/6115": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1690940,
+    "sha256": "9b951be1fb0370813801b9baa50f0203807cfb2f4e86ad4f769ee368bf0e5807",
+    "ruta": "data/raw/cead/2026-12-14/casos/6115.xls.gz",
+    "comuna": "Rengo",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/6116": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1688280,
+    "sha256": "1835411475da76684afe52ebbd4a47d6f7229434018fd07bb7775bb150f31f3a",
+    "ruta": "data/raw/cead/2026-12-14/casos/6116.xls.gz",
+    "comuna": "Requínoa",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/7405": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686772,
+    "sha256": "a45168df01d7dab4594f681f0265abc6c4ce4559630dd7ddb29ec72242eb3a0b",
+    "ruta": "data/raw/cead/2026-12-14/casos/7405.xls.gz",
+    "comuna": "Retiro",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/5303": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686117,
+    "sha256": "5936de45478b6df092ee34764f2036270536abaa020a54db7cd2b1d0dfafbe86",
+    "ruta": "data/raw/cead/2026-12-14/casos/5303.xls.gz",
+    "comuna": "Rinconada",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/14204": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1688492,
+    "sha256": "b4d71fb8a4304045490c1790c215eba449f9121d2ffc39c4a253ba1c983d7423",
+    "ruta": "data/raw/cead/2026-12-14/casos/14204.xls.gz",
+    "comuna": "Río Bueno",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/7108": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686327,
+    "sha256": "0ecf2e268f8968401eb8800b3bd1928708851a14246cacb18c6be204c7498f6a",
+    "ruta": "data/raw/cead/2026-12-14/casos/7108.xls.gz",
+    "comuna": "Río Claro",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/4305": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1684963,
+    "sha256": "a0626f49d5935a94a396993b378e8ce5f513af1683ed896818488cc40a887743",
+    "ruta": "data/raw/cead/2026-12-14/casos/4305.xls.gz",
+    "comuna": "Río Hurtado",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/11402": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685171,
+    "sha256": "a8402f41477d4e9b28856674ee87a6c9518d1fdde1a952bd2c56a505c7196253",
+    "ruta": "data/raw/cead/2026-12-14/casos/11402.xls.gz",
+    "comuna": "Río Ibáñez",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/10305": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686782,
+    "sha256": "6ccb4bfe6a2b91558e2c3b9a171d5362ae59da801ad22e934275c69bc6d7e562",
+    "ruta": "data/raw/cead/2026-12-14/casos/10305.xls.gz",
+    "comuna": "Río Negro",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/12103": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1684894,
+    "sha256": "a35c34a50d1c6dd39b813e03df99d9ed43d0822c8cc1b20b636e4f77023b79cd",
+    "ruta": "data/raw/cead/2026-12-14/casos/12103.xls.gz",
+    "comuna": "Río Verde",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/7306": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686854,
+    "sha256": "35bfcfcf639b2e02b71c5dff63529e1a579873a10700a48b4c4187df0db6e13a",
+    "ruta": "data/raw/cead/2026-12-14/casos/7306.xls.gz",
+    "comuna": "Romeral",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/9116": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686583,
+    "sha256": "a39670244df8e9ba171aabe799a35332e914185e8b8962418715970b1acab4c2",
+    "ruta": "data/raw/cead/2026-12-14/casos/9116.xls.gz",
+    "comuna": "Saavedra",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/7307": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686862,
+    "sha256": "a5902db603006c676f37863a50af90c8b65eac68a09a96c17790b5a39fcb9dd6",
+    "ruta": "data/raw/cead/2026-12-14/casos/7307.xls.gz",
+    "comuna": "Sagrada Familia",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/4204": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1687976,
+    "sha256": "ba5b0d2f4ebf2b28209fde531e8e3e869613c3f52bb499ece2448e26031f2e20",
+    "ruta": "data/raw/cead/2026-12-14/casos/4204.xls.gz",
+    "comuna": "Salamanca",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/5601": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1693774,
+    "sha256": "d0f6783acaa9cc46d0cfe185ce7342820c9716d8fe65e046deda813bc41e0edd",
+    "ruta": "data/raw/cead/2026-12-14/casos/5601.xls.gz",
+    "comuna": "San Antonio",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/13401": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1698789,
+    "sha256": "612561fb2931a8d5c513365b2e9ab59de647978d61060e51aec4e0788b55f2b0",
+    "ruta": "data/raw/cead/2026-12-14/casos/13401.xls.gz",
+    "comuna": "San Bernardo",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/16301": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1689729,
+    "sha256": "415ed11cbee91d9293d1ebd1d9f79c8ddfe0dbbbb0756943e05f670fafc4a016",
+    "ruta": "data/raw/cead/2026-12-14/casos/16301.xls.gz",
+    "comuna": "San Carlos",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/7109": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1688638,
+    "sha256": "28a388c68bf7bd875052dfe81621ce341563aafdce462515fdd019562e509a15",
+    "ruta": "data/raw/cead/2026-12-14/casos/7109.xls.gz",
+    "comuna": "San Clemente",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/5304": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686899,
+    "sha256": "861496196bc3ab97b6eddbfdc83ff31fc797fdf991c182125f836e61a21e8546",
+    "ruta": "data/raw/cead/2026-12-14/casos/5304.xls.gz",
+    "comuna": "San Esteban",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/16304": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685408,
+    "sha256": "35e7593d0e1643a27a404eedb1d41b5f5b6efffe36328dd358c198ef7dfb503a",
+    "ruta": "data/raw/cead/2026-12-14/casos/16304.xls.gz",
+    "comuna": "San Fabián",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/5701": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1692682,
+    "sha256": "ff044c4919df4b36b45fe72330dee73f3e186c71faa154cbbb1e44655797cbe0",
+    "ruta": "data/raw/cead/2026-12-14/casos/5701.xls.gz",
+    "comuna": "San Felipe",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/6301": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1692515,
+    "sha256": "59b76da01d93e0cd10f2195b7a36b86c2cb20941942d3cdbee6005443dd9c436",
+    "ruta": "data/raw/cead/2026-12-14/casos/6301.xls.gz",
+    "comuna": "San Fernando",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/12104": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1684894,
+    "sha256": "438a442a05b485723725d70973ab5d5d62ce8d9d802aaef5fbc15c71884249b8",
+    "ruta": "data/raw/cead/2026-12-14/casos/12104.xls.gz",
+    "comuna": "San Gregorio",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/16108": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686542,
+    "sha256": "2407fa0333c22d7f7ed4890aeb20f66e1fd8fa034dc5dbe9c88d1f4abd935633",
+    "ruta": "data/raw/cead/2026-12-14/casos/16108.xls.gz",
+    "comuna": "San Ignacio",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/7406": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1689588,
+    "sha256": "d9a9bf99500d8e40f1e97ab0dc3327a6a5a481dae194c94b0fcd38cc57e80e94",
+    "ruta": "data/raw/cead/2026-12-14/casos/7406.xls.gz",
+    "comuna": "San Javier",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/13129": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1692938,
+    "sha256": "0a2f629b7a2e3de5de9c41f88463792b027d029f9aca8b0d163d3d4c58ade86f",
+    "ruta": "data/raw/cead/2026-12-14/casos/13129.xls.gz",
+    "comuna": "San Joaquín",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/13203": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1687802,
+    "sha256": "e48afa04a4199f6109a48ab6f1ab74899d2c87a3238367d501e71715d9210cb4",
+    "ruta": "data/raw/cead/2026-12-14/casos/13203.xls.gz",
+    "comuna": "San José de Maipo",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/10306": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685870,
+    "sha256": "36f1aea4be114018cbc6e999af68f2d435fa54d6fdb2e0cfae1bbf0c25c457b6",
+    "ruta": "data/raw/cead/2026-12-14/casos/10306.xls.gz",
+    "comuna": "San Juan de la Costa",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/13130": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1693508,
+    "sha256": "4d1a13331cb76dc10e9ed168912e72360676af86d4c266dfa6ac18f719974774",
+    "ruta": "data/raw/cead/2026-12-14/casos/13130.xls.gz",
+    "comuna": "San Miguel",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/16305": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685977,
+    "sha256": "46b10d93d54e21bfe7e92e2e426361eeb443808243ea3e9108906616e2998edf",
+    "ruta": "data/raw/cead/2026-12-14/casos/16305.xls.gz",
+    "comuna": "San Nicolás",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/10307": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686152,
+    "sha256": "8dcdcc6963d9698479f1981dd547c2e9ff087e79cce33a0a5113308e309afec0",
+    "ruta": "data/raw/cead/2026-12-14/casos/10307.xls.gz",
+    "comuna": "San Pablo",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/13505": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685948,
+    "sha256": "9b1154b97011e2a57c8fbb34c05806ffc111c1ba1ed3fe955ace1c9b7ea0d53e",
+    "ruta": "data/raw/cead/2026-12-14/casos/13505.xls.gz",
+    "comuna": "San Pedro",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/2203": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1687145,
+    "sha256": "d6ba5c8ba91a47d5cff0330d9ab4d25094c64771f619e738d2ad65ec9c2adb04",
+    "ruta": "data/raw/cead/2026-12-14/casos/2203.xls.gz",
+    "comuna": "San Pedro de Atacama",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/8108": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1692523,
+    "sha256": "f6f213f545df89e59dc51f38b33bdc344ffeed93dd816939f9af574fa5c77bfc",
+    "ruta": "data/raw/cead/2026-12-14/casos/8108.xls.gz",
+    "comuna": "San Pedro de la Paz",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/7110": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685959,
+    "sha256": "e7851adeae0bfba1569c73c327688af01890e448176c3fd15ffe24521385c4ba",
+    "ruta": "data/raw/cead/2026-12-14/casos/7110.xls.gz",
+    "comuna": "San Rafael",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/13131": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1692368,
+    "sha256": "fa3ecd193e451cbb1de2e2e0972e03939ad99b4a9c404ad544865fb655464910",
+    "ruta": "data/raw/cead/2026-12-14/casos/13131.xls.gz",
+    "comuna": "San Ramón",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/8310": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685206,
+    "sha256": "52ab20831b51a15fbde64f4c594a0a0484b8167389803f6659e06a668dea9e4a",
+    "ruta": "data/raw/cead/2026-12-14/casos/8310.xls.gz",
+    "comuna": "San Rosendo",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/6117": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1689532,
+    "sha256": "e6131a1267ec20aca28c813d7ba21010c7e29265b6bfec4bbe430c77ef695a2d",
+    "ruta": "data/raw/cead/2026-12-14/casos/6117.xls.gz",
+    "comuna": "San Vicente",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/8311": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1687125,
+    "sha256": "ef2c82d58c12ecc00d2690c0c24294327c1b4de0cf30ce5d51ac12f3bdf0ba40",
+    "ruta": "data/raw/cead/2026-12-14/casos/8311.xls.gz",
+    "comuna": "Santa Bárbara",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/6310": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1689355,
+    "sha256": "10536a9b9bcbce941609c9f53ad87d4c44466ad361bf7daa0cb8590a30d92ed6",
+    "ruta": "data/raw/cead/2026-12-14/casos/6310.xls.gz",
+    "comuna": "Santa Cruz",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/8109": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686695,
+    "sha256": "da8acb42af445e7ab6eb5dc742106ce7e60f4829121c9b89861a2b2d1b180b02",
+    "ruta": "data/raw/cead/2026-12-14/casos/8109.xls.gz",
+    "comuna": "Santa Juana",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/5706": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686889,
+    "sha256": "001c5a3224d8a8a1a8432c506041ee23104675374b4a16f2125a5e7f54c10c7a",
+    "ruta": "data/raw/cead/2026-12-14/casos/5706.xls.gz",
+    "comuna": "Santa María",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/5606": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686320,
+    "sha256": "1ab2b80911b116553ac05021ee5cd1b1aeecc20ba6206971995373cae4063a33",
+    "ruta": "data/raw/cead/2026-12-14/casos/5606.xls.gz",
+    "comuna": "Santo Domingo",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/2103": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685907,
+    "sha256": "97c17ca0d234fa4849275a17e661d7bf0ce1cd136bd64eef32205d6a009a1c7e",
+    "ruta": "data/raw/cead/2026-12-14/casos/2103.xls.gz",
+    "comuna": "Sierra Gorda",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/13601": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1691728,
+    "sha256": "e918d277d812c31e34659ca160d585754ee90d651954b3a11a253d0e7e4db9e2",
+    "ruta": "data/raw/cead/2026-12-14/casos/13601.xls.gz",
+    "comuna": "Talagante",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/7101": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1696746,
+    "sha256": "98c0cf173a37e8f7e8c30ac725a51d24cdd116e9ce92d84726bb301e8ee276bb",
+    "ruta": "data/raw/cead/2026-12-14/casos/7101.xls.gz",
+    "comuna": "Talca",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/8110": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1693953,
+    "sha256": "765d7e80384422d82f87180b36cee3e5aedac3cdce904afdd55d09d279e7777f",
+    "ruta": "data/raw/cead/2026-12-14/casos/8110.xls.gz",
+    "comuna": "Talcahuano",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/2104": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1687054,
+    "sha256": "99950ed5e89e8b5a953d3cc4a1fe0fac6c989eda127e43cda0d316f4304e816a",
+    "ruta": "data/raw/cead/2026-12-14/casos/2104.xls.gz",
+    "comuna": "Taltal",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/9101": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1698133,
+    "sha256": "515035712fd9b478f131621895c9868ceb151466e475cf27f2ef159f84a630ea",
+    "ruta": "data/raw/cead/2026-12-14/casos/9101.xls.gz",
+    "comuna": "Temuco",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/7308": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1687747,
+    "sha256": "389d4431130c1249e12a827e4203fa243f5bd6af01b54fd0ff7dec1463118a27",
+    "ruta": "data/raw/cead/2026-12-14/casos/7308.xls.gz",
+    "comuna": "Teno",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/9117": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686752,
+    "sha256": "254ffbd6918c0bc38002d67c42cd13f1b4e78937f0908343772448902fec3615",
+    "ruta": "data/raw/cead/2026-12-14/casos/9117.xls.gz",
+    "comuna": "Teodoro Schmidt",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/3103": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1687523,
+    "sha256": "33d856d8b2c839b41e5da9da6184e8261e444b30095788030a2a065c75c6df95",
+    "ruta": "data/raw/cead/2026-12-14/casos/3103.xls.gz",
+    "comuna": "Tierra Amarilla",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/13303": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1687374,
+    "sha256": "1776b854270f90133c2b22ed96981c929e3b07116a7763168f018214954d2cb6",
+    "ruta": "data/raw/cead/2026-12-14/casos/13303.xls.gz",
+    "comuna": "Tiltil",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/12303": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1684892,
+    "sha256": "29ed7178dd615b9feb42b21c823dd105799040ce19bd85012128fc161ec2db86",
+    "ruta": "data/raw/cead/2026-12-14/casos/12303.xls.gz",
+    "comuna": "Timaukel",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/8207": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686346,
+    "sha256": "5c927b8bcbf77bfd3f423d6a226db73beb1308e2ac98a35edd526234a696080d",
+    "ruta": "data/raw/cead/2026-12-14/casos/8207.xls.gz",
+    "comuna": "Tirúa",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/2301": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1689332,
+    "sha256": "060caf76fdcbb37a21b042ce847948483b16d9151d9669e15abd84aac5279760",
+    "ruta": "data/raw/cead/2026-12-14/casos/2301.xls.gz",
+    "comuna": "Tocopilla",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/9118": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685995,
+    "sha256": "aa548a2c2ebdaadbfa02f8f3f1b88d466ea3e6f59d292081ce61535651ccba18",
+    "ruta": "data/raw/cead/2026-12-14/casos/9118.xls.gz",
+    "comuna": "Toltén",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/8111": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1690137,
+    "sha256": "b4917ec521071d3dd96f50c85cfb4c0b965ecb8e0243a1a6ea6c7bc52466a0a0",
+    "ruta": "data/raw/cead/2026-12-14/casos/8111.xls.gz",
+    "comuna": "Tomé",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/12402": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1684904,
+    "sha256": "a5b0f871f202abc2b17cfba2e36f5419c66bc2604d747dca42a7cc82142190a8",
+    "ruta": "data/raw/cead/2026-12-14/casos/12402.xls.gz",
+    "comuna": "Torres del Paine",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/11303": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1684892,
+    "sha256": "9ec75f193c79b4f19f968e6766b84edc1e753223735f33a9f5e3864596d215ea",
+    "ruta": "data/raw/cead/2026-12-14/casos/11303.xls.gz",
+    "comuna": "Tortel",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/9210": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1687588,
+    "sha256": "6e8861a97743166bbfa77bf39d50b296fe4acc7e74b366e668324d39bc7ea997",
+    "ruta": "data/raw/cead/2026-12-14/casos/9210.xls.gz",
+    "comuna": "Traiguén",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/16207": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685135,
+    "sha256": "25e5baec2bbc9a010ce33a5b7ddd041455d269f0ddc64b0401bf886cd7eb0873",
+    "ruta": "data/raw/cead/2026-12-14/casos/16207.xls.gz",
+    "comuna": "Treguaco",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/8312": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686763,
+    "sha256": "eee179b6905133b5d30d9654df052c92ce3fc11f1abb7e7669abf999956aa5ea",
+    "ruta": "data/raw/cead/2026-12-14/casos/8312.xls.gz",
+    "comuna": "Tucapel",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/14101": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1695318,
+    "sha256": "58e0804151ca406973bf96190684ea69014a11f2d717d3615d1f9c30229b9374",
+    "ruta": "data/raw/cead/2026-12-14/casos/14101.xls.gz",
+    "comuna": "Valdivia",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/3301": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1690866,
+    "sha256": "a8569ea8d450cd1c98e5459e9c880da3aa897cfa4b2e601a969048f79ba604fd",
+    "ruta": "data/raw/cead/2026-12-14/casos/3301.xls.gz",
+    "comuna": "Vallenar",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/5101": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1700993,
+    "sha256": "60116c87443f4e8540026f1917842333d7ec7d508110523efcb3e83eeea0925b",
+    "ruta": "data/raw/cead/2026-12-14/casos/5101.xls.gz",
+    "comuna": "Valparaíso",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/7309": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1685446,
+    "sha256": "d6e783d493dd6988f951d08c4e1a82c4a2d121c78e75c2026fe8cbc65918efe0",
+    "ruta": "data/raw/cead/2026-12-14/casos/7309.xls.gz",
+    "comuna": "Vichuquén",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/9211": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1688931,
+    "sha256": "35314346b3ac4cf0860093e6c658027159ae9db27015efed08975be0530fbd6a",
+    "ruta": "data/raw/cead/2026-12-14/casos/9211.xls.gz",
+    "comuna": "Victoria",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/4106": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1688720,
+    "sha256": "9b1e319921730e96e188257acec44af49a7c68145135b6a23b73e87654122565",
+    "ruta": "data/raw/cead/2026-12-14/casos/4106.xls.gz",
+    "comuna": "Vicuña",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/9119": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1687706,
+    "sha256": "7f62262e0c14a7475c5a909030c7edc6304b639b53c62b9dd9f17474e9e68842",
+    "ruta": "data/raw/cead/2026-12-14/casos/9119.xls.gz",
+    "comuna": "Vilcún",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/7407": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686960,
+    "sha256": "be52769bad53ab5b926b194753bffa3d2f8fa5a53d73c720d031e36c211253fa",
+    "ruta": "data/raw/cead/2026-12-14/casos/7407.xls.gz",
+    "comuna": "Villa Alegre",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/5804": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1692876,
+    "sha256": "e5a626324261d1c909c76f3c07a0bf751a6fc31c7091afcb253a112478b6387b",
+    "ruta": "data/raw/cead/2026-12-14/casos/5804.xls.gz",
+    "comuna": "Villa Alemana",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/9120": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1690416,
+    "sha256": "0e8cf67940faac8f127b3610a8f5dff430479aa39934fc12131d4d14fc3a5215",
+    "ruta": "data/raw/cead/2026-12-14/casos/9120.xls.gz",
+    "comuna": "Villarrica",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/5109": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1700151,
+    "sha256": "5999efdfb47fd7369ede84b16b60135e27561e1bea69368249c7f4554051a068",
+    "ruta": "data/raw/cead/2026-12-14/casos/5109.xls.gz",
+    "comuna": "Viña del Mar",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/13132": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1691578,
+    "sha256": "9579627428a248972de253f62b830f865b205646936ded24af7ef88b2685af03",
+    "ruta": "data/raw/cead/2026-12-14/casos/13132.xls.gz",
+    "comuna": "Vitacura",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/7408": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686717,
+    "sha256": "1ac6990e7ad768614a0674d5e27d861d9d488ba999c3bca63752b8d01e724db8",
+    "ruta": "data/raw/cead/2026-12-14/casos/7408.xls.gz",
+    "comuna": "Yerbas Buenas",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/8313": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1687804,
+    "sha256": "a4819411960f8c69335067cbca9ccc93b25ceb0794a6d24b0d0dc4b17b9c2c88",
+    "ruta": "data/raw/cead/2026-12-14/casos/8313.xls.gz",
+    "comuna": "Yumbel",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/16109": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1687206,
+    "sha256": "95ee14703921d66ed1c246dd7ef22e96c829600f3fe1f0f4753dc315a0748a79",
+    "ruta": "data/raw/cead/2026-12-14/casos/16109.xls.gz",
+    "comuna": "Yungay",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/5405": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1686622,
+    "sha256": "fe3bd131c5e4732c8acca5e882da44f215b583b6188388faf80107896087793f",
+    "ruta": "data/raw/cead/2026-12-14/casos/5405.xls.gz",
+    "comuna": "Zapallar",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/region_15": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1698772,
+    "sha256": "d97df28add8cd8ede1a23edbb0beba6d6492ca67161dce839b792c4f3955e6c4",
+    "ruta": "data/raw/cead/2026-12-14/casos/region_15.xls.gz",
+    "territorio": "Región de Arica y Parinacota",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/region_1": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1702315,
+    "sha256": "aa56f83e283237ce18ad2e8c03a3abef587501573e1bbd0db62003e400670809",
+    "ruta": "data/raw/cead/2026-12-14/casos/region_1.xls.gz",
+    "territorio": "Región de Tarapacá",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/region_2": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1705631,
+    "sha256": "fcf3e81ff929632826a733238e914651c95e7a3fdea727093912a4e3d0f4285a",
+    "ruta": "data/raw/cead/2026-12-14/casos/region_2.xls.gz",
+    "territorio": "Región de Antofagasta",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/region_3": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1699594,
+    "sha256": "965dd15110de977927af1b76411015f8e9412ed93625efed2aa62868eb85976a",
+    "ruta": "data/raw/cead/2026-12-14/casos/region_3.xls.gz",
+    "territorio": "Región de Atacama",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/region_4": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1705619,
+    "sha256": "6ef7084e6631fe35b6e2767de8912060d50dd6b325e34f14c1de10d293105828",
+    "ruta": "data/raw/cead/2026-12-14/casos/region_4.xls.gz",
+    "territorio": "Región de Coquimbo",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/region_5": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1712701,
+    "sha256": "a1769fb09a67fc0186df5845cd6546f59a1feb0a8c9ad651e7ac08a182f839fb",
+    "ruta": "data/raw/cead/2026-12-14/casos/region_5.xls.gz",
+    "territorio": "Región de Valparaíso",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/region_6": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1706601,
+    "sha256": "dc034134b1b29594132ee7249a94cf3b1960b012c958bea46b4fe892ff2a3189",
+    "ruta": "data/raw/cead/2026-12-14/casos/region_6.xls.gz",
+    "territorio": "Región del Lib. Bernardo O'Higgins",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/region_7": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1706786,
+    "sha256": "bebf8642d1b6055d69955926358a1ceb1f1d1284889fbba4633118b8db839a83",
+    "ruta": "data/raw/cead/2026-12-14/casos/region_7.xls.gz",
+    "territorio": "Región del Maule",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/region_16": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1700485,
+    "sha256": "363ef7da1488e4ad14c791afc75b23f90153e5acfd42aac70a681027498af271",
+    "ruta": "data/raw/cead/2026-12-14/casos/region_16.xls.gz",
+    "territorio": "Región de Ñuble",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/region_8": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1709883,
+    "sha256": "f487b83c8b0dcf9a411b50306e11a1d990571932524a951b3c7e69ba817b7015",
+    "ruta": "data/raw/cead/2026-12-14/casos/region_8.xls.gz",
+    "territorio": "Región del Biobío",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/region_9": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1706336,
+    "sha256": "01c4c8db87f2e26be1d77d0010561a9b517ab22ebfe27b7676bfe46734700cc6",
+    "ruta": "data/raw/cead/2026-12-14/casos/region_9.xls.gz",
+    "territorio": "Región de La Araucanía",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/region_14": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1699573,
+    "sha256": "bcfae73516eb5e0d253d8129250d687a7166a8668d45b22323668c9b9912b78e",
+    "ruta": "data/raw/cead/2026-12-14/casos/region_14.xls.gz",
+    "territorio": "Región de Los Ríos",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/region_10": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1706053,
+    "sha256": "8af68016517be01da03536359b53349634018177f6dba9980504c757d973eda6",
+    "ruta": "data/raw/cead/2026-12-14/casos/region_10.xls.gz",
+    "territorio": "Región de Los Lagos",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/region_11": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1693242,
+    "sha256": "9f441ad04305114bdfb6fd1cf57cd6f22fce3ec2bdd83ca9b5ce95e3cbad250b",
+    "ruta": "data/raw/cead/2026-12-14/casos/region_11.xls.gz",
+    "territorio": "Región de Aysén",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/region_12": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 1693609,
+    "sha256": "eb914c4ee60acb9e0a133f36c01fb0253bcd7e2a21a17809b631d392ae9ba635",
+    "ruta": "data/raw/cead/2026-12-14/casos/region_12.xls.gz",
+    "territorio": "Región de Magallanes",
+    "anios": [
+     2005,
+     2026
+    ]
+   }
+  ],
+  "casos/region_13@2005-2010": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 484767,
+    "sha256": "a2afc3d16cf0a2d1105bceb6e4903187ffab1cbbd037b227fc424d2ee989443b",
+    "ruta": "data/raw/cead/2026-12-14/casos/region_13@2005-2010.xls.gz",
+    "territorio": "Región Metropolitana",
+    "anios": [
+     2005,
+     2010
+    ]
+   }
+  ],
+  "casos/region_13@2011-2016": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 485000,
+    "sha256": "61ef51e29461736d4bacea8a20b8564267d60477516d734827da30539ec2146a",
+    "ruta": "data/raw/cead/2026-12-14/casos/region_13@2011-2016.xls.gz",
+    "territorio": "Región Metropolitana",
+    "anios": [
+     2011,
+     2016
+    ]
+   }
+  ],
+  "casos/region_13@2017-2022": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 484814,
+    "sha256": "83007e8720d246f43c08610f8a1d5f51e5a67df7663d3770078f3d2686fef417",
+    "ruta": "data/raw/cead/2026-12-14/casos/region_13@2017-2022.xls.gz",
+    "territorio": "Región Metropolitana",
+    "anios": [
+     2017,
+     2022
+    ]
+   }
+  ],
+  "casos/region_13@2023-2026": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://cead.minsegpublica.gob.cl/wp-content/themes/gobcl-wp-master/data/get_estadisticas_delictuales.php",
+    "bytes": 329215,
+    "sha256": "268949ae54cf7a16cb0261919bd587e789718420f1a0b0df020ba1d1c892d49b",
+    "ruta": "data/raw/cead/2026-12-14/casos/region_13@2023-2026.xls.gz",
+    "territorio": "Región Metropolitana",
+    "anios": [
+     2023,
+     2026
+    ]
+   }
+  ]
+ }
+}

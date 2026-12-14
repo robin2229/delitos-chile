@@ -1,0 +1,70 @@
+{
+ "fuente": "ine_enusc_sae",
+ "archivos": {
+  "inventario": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://www.ine.gob.cl/estadisticas-experimentales/seguridad-ciudadana",
+    "bytes": 1739,
+    "sha256": "008c51a643f3dd70a016bffe35d0e1d4b353839d0dd1b471ae2e9a6f84db363c",
+    "ruta": "data/raw/ine_enusc_sae/2026-12-14/inventario.json"
+   }
+  ],
+  "CUADROS ESTADÍSTICOS > 2024 > Tabulados SAE -ENUSC 2024 VHDV.xlsx": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://www.ine.gob.cl/docs/default-source/estadisticas-experimentales-seguridad-ciudadana/cuadros-estadisticos/2024/tabulados-sae--enusc-2024-vhdv.xlsx?sfvrsn=671c099f_4",
+    "bytes": 31063,
+    "sha256": "ad9503826fd21590eca7cf37629872df09f3115ad0c6d80dfe5cedcb63c3d4ba",
+    "ruta": "data/raw/ine_enusc_sae/2026-12-14/cuadros_estadísticos_2024__tabulados_sae_-enusc_2024_vhdv.xlsx",
+    "motivo": "Estimaciones comunales experimentales (SAE)"
+   }
+  ],
+  "PUBLICACIONES Y ANUARIOS > 2024 > Presentación metodología SAE - ENUSC 2024.pdf": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://www.ine.gob.cl/docs/default-source/estadisticas-experimentales-seguridad-ciudadana/publicaciones-y-anuarios/2024/presentación-metodología-sae---enusc-2024.pdf?sfvrsn=473dbdac_2",
+    "bytes": 3491753,
+    "sha256": "690b857516c84ab31c0582bb7acfd90fe9630dd45cb0f6f9a264949bfeae9526",
+    "ruta": "data/raw/ine_enusc_sae/2026-12-14/publicaciones_y_anuarios_2024__presentación_metodología_sae_-_enusc_2024.pdf",
+    "motivo": "Metodología SAE"
+   }
+  ],
+  "METODOLOGÍAS > 2024 > Informe Metodológico SAE - ENUSC 2024.pdf": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://www.ine.gob.cl/docs/default-source/estadisticas-experimentales-seguridad-ciudadana/metodologias/2024/informe-metodológico-sae---enusc-2024ba64c625c46b4af58f6870b894869005.pdf?sfvrsn=43dcb068_3",
+    "bytes": 2278777,
+    "sha256": "cd4756496e1c4cef092c39ae9a28f966b41b812b40921fa6bef12faac0c7b579",
+    "ruta": "data/raw/ine_enusc_sae/2026-12-14/metodologías_2024__informe_metodológico_sae_-_enusc_2024.pdf",
+    "motivo": "Metodología SAE"
+   }
+  ],
+  "COMITÉS Y NOTAS TÉCNICAS > 2024 > Síntesis metodológica SAE - ENUSC 2024.pdf": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://www.ine.gob.cl/docs/default-source/estadisticas-experimentales-seguridad-ciudadana/comites-y-notas-tecnicas/2024/síntesis-metodológica-sae---enusc-202401c4975fff74419bb2bac567959baf5f.pdf?sfvrsn=622e118d_3",
+    "bytes": 762328,
+    "sha256": "182a174e0fad78ca23f4391a3af5ddaa6c07bb28b836e284e07421d58335f386",
+    "ruta": "data/raw/ine_enusc_sae/2026-12-14/comités_y_notas_técnicas_2024__síntesis_metodológica_sae_-_enusc_2024.pdf",
+    "motivo": "Metodología SAE"
+   }
+  ],
+  "METADATOS > 2024 > Ficha metodológica multifuente+[SAE-ENUSC].pdf": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://www.ine.gob.cl/docs/default-source/estadisticas-experimentales-seguridad-ciudadana/metadatos/2024/ficha-metodológica-multifuente-sae-enusc54b025cbaa494cf8a546b5158e9518cf.pdf?sfvrsn=9300f8f3_3",
+    "bytes": 209412,
+    "sha256": "89402746f7d00b8e7b97f751a8ec54ca8868ff62a28b6903c48f781f12c152a6",
+    "ruta": "data/raw/ine_enusc_sae/2026-12-14/metadatos_2024__ficha_metodológica_multifuente_sae-enusc.pdf",
+    "motivo": "Metodología SAE"
+   }
+  ]
+ }
+}

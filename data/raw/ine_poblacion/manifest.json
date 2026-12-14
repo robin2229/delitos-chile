@@ -1,0 +1,70 @@
+{
+ "fuente": "ine_poblacion",
+ "archivos": {
+  "inventario": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://www.ine.gob.cl/estadisticas-por-tema/demografia-y-poblacion/estimaciones-y-proyecciones-de-poblacion",
+    "bytes": 18794,
+    "sha256": "ad537a24b8371d1c53ad6be09496300077ff5ed2fd4b6e823316c98dc6df6597",
+    "ruta": "data/raw/ine_poblacion/2026-12-14/inventario.json"
+   }
+  ],
+  "CUADROS ESTADÍSTICOS > Proyección base 2024 > Estimaciones y proyecciones de población 2002-2050_Base 2024_Nivel_Regional_Tabulados.xlsx": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://www.ine.gob.cl/docs/default-source/proyecciones-de-poblacion/cuadros-estadisticos/proyección-base-2024/estimaciones-y-proyecciones-de-población-2002-2050_base-2024_nivel_regional_tabulados.xlsx?sfvrsn=45c08956_5",
+    "bytes": 247964,
+    "sha256": "23e1676aa76bca3fd7e07e0021f39645f5c25d3e4587a2cfea263962cf628146",
+    "ruta": "data/raw/ine_poblacion/2026-12-14/cuadros_estadísticos_proyección_base_2024__estimaciones_y_proyecciones_de_población_2002-2050_base_2024_nivel_regional_tabulados.xlsx",
+    "motivo": "Proyecciones base Censo 2024 (regional)"
+   }
+  ],
+  "CUADROS ESTADÍSTICOS > Proyección base 2024 > Estimaciones y proyecciones de población 2002-2050_Base 2024_Nivel_Regional_Base de datos.xlsx": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://www.ine.gob.cl/docs/default-source/proyecciones-de-poblacion/cuadros-estadisticos/proyección-base-2024/estimaciones-y-proyecciones-de-población-2002-2050_base-2024_nivel_regional_base-de-datos.xlsx?sfvrsn=f588a5fe_4",
+    "bytes": 14875716,
+    "sha256": "8827ac7def8a3530ae036a729da60f66e92d9d9fafced4045d9a70b52580f66d",
+    "ruta": "data/raw/ine_poblacion/2026-12-14/cuadros_estadísticos_proyección_base_2024__estimaciones_y_proyecciones_de_población_2002-2050_base_2024_nivel_regional_base_de_datos.xlsx",
+    "motivo": "Proyecciones base Censo 2024 (regional)"
+   }
+  ],
+  "CUADROS ESTADÍSTICOS > Proyección base 2024 > Estimaciones y proyecciones de población 1992-2070_Base 2024_Tabulados.xlsx": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://www.ine.gob.cl/docs/default-source/proyecciones-de-poblacion/cuadros-estadisticos/proyección-base-2024/estimaciones-y-proyecciones-de-población-1992-2070_base-2024_tabulados.xlsx?sfvrsn=2508a40e_13",
+    "bytes": 405930,
+    "sha256": "2a3bc5a62a33038befd81b2613837f8fcb2362b77798087f6a73e19c626a7e01",
+    "ruta": "data/raw/ine_poblacion/2026-12-14/cuadros_estadísticos_proyección_base_2024__estimaciones_y_proyecciones_de_población_1992-2070_base_2024_tabulados.xlsx",
+    "motivo": "Proyecciones base Censo 2024 (regional)"
+   }
+  ],
+  "CUADROS ESTADÍSTICOS > Proyección base 2024 > Estimaciones y proyecciones de población 1992-2070_Base 2024_Base de datos.xlsx": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://www.ine.gob.cl/docs/default-source/proyecciones-de-poblacion/cuadros-estadisticos/proyección-base-2024/estimaciones-y-proyecciones-de-población-1992-2070_base-2024_base-de-datos.xlsx?sfvrsn=8e7df320_6",
+    "bytes": 918408,
+    "sha256": "d7d4e4c8128d5af007b6bf22ae1353c63c0b026a2612a1b80031cd27f4dec28e",
+    "ruta": "data/raw/ine_poblacion/2026-12-14/cuadros_estadísticos_proyección_base_2024__estimaciones_y_proyecciones_de_población_1992-2070_base_2024_base_de_datos.xlsx",
+    "motivo": "Proyecciones base Censo 2024 (regional)"
+   }
+  ],
+  "CUADROS ESTADÍSTICOS > Proyección base 2017 > Estimaciones y proyecciones 2002-2035, comunas.csv": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://www.ine.gob.cl/docs/default-source/proyecciones-de-poblacion/cuadros-estadisticos/base-2017/ine_estimaciones-y-proyecciones-2002-2035_base-2017_comunas0381d25bc2224f51b9770a705a434b74.csv?sfvrsn=b6e930a7_3&download=true",
+    "bytes": 9768366,
+    "sha256": "c2a8847168b2a733410bd55e586dec67c08781f584caf3476c92ad6767a0656c",
+    "ruta": "data/raw/ine_poblacion/2026-12-14/cuadros_estadísticos_proyección_base_2017__estimaciones_y_proyecciones_2002-2035_comunas.csv",
+    "motivo": "Proyecciones comunales base 2017 (2002-2035)"
+   }
+  ]
+ }
+}

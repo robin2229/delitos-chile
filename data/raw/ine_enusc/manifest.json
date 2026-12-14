@@ -1,0 +1,114 @@
+{
+ "fuente": "ine_enusc",
+ "archivos": {
+  "inventario": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://www.ine.gob.cl/estadisticas-por-tema/sociedad-y-condiciones-de-vida/seguridad-ciudadana",
+    "bytes": 154562,
+    "sha256": "94cd6e0c50409b642d19cbb62bf8b918e83b598dca4fc41c8923e5d89d9f24d9",
+    "ruta": "data/raw/ine_enusc/2026-12-14/inventario.json"
+   }
+  ],
+  "CUADROS ESTADÍSTICOS > 2025 > Tabulados comunales - ENUSC 2025.xlsx": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://www.ine.gob.cl/docs/default-source/seguridad-ciudadana/cuadros-estadisticos/2025/tabulados-comunales---enusc-2025.xlsx?sfvrsn=d9c4ef3f_4",
+    "bytes": 3971900,
+    "sha256": "d66223bcd525a00fe824bb5cb4c64697ebeefb711d0b34f38c71673fb165edd4",
+    "ruta": "data/raw/ine_enusc/2026-12-14/cuadros_estadísticos_2025__tabulados_comunales_-_enusc_2025.xlsx",
+    "motivo": "Tabulados oficiales ENUSC comunales y regionales"
+   }
+  ],
+  "CUADROS ESTADÍSTICOS > 2025 > Tabulados regionales - ENUSC 2025.xlsx": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://www.ine.gob.cl/docs/default-source/seguridad-ciudadana/cuadros-estadisticos/2025/tabulados-regionales---enusc-2025.xlsx?sfvrsn=e2d722a9_4",
+    "bytes": 3333176,
+    "sha256": "0beffeb18cc84a21fe11ff96a7faa9a04293ded7eabce95d93b04eddd4ec18f6",
+    "ruta": "data/raw/ine_enusc/2026-12-14/cuadros_estadísticos_2025__tabulados_regionales_-_enusc_2025.xlsx",
+    "motivo": "Tabulados oficiales ENUSC comunales y regionales"
+   }
+  ],
+  "CUADROS ESTADÍSTICOS > 2023 > Tabulados Regionales ENUSC 2023.xlsx": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://www.ine.gob.cl/docs/default-source/seguridad-ciudadana/cuadros-estadisticos/2023/tabulados-regionales-enusc-2023.xlsx?sfvrsn=f5756f1f_2",
+    "bytes": 759038,
+    "sha256": "f274682f25d078c10c8430cbce555e90321439750944014fd7d51082029f8110",
+    "ruta": "data/raw/ine_enusc/2026-12-14/cuadros_estadísticos_2023__tabulados_regionales_enusc_2023.xlsx",
+    "motivo": "Tabulados oficiales ENUSC comunales y regionales"
+   }
+  ],
+  "CUADROS ESTADÍSTICOS > 2023 > Tabulados Comunales ENUSC 2023.xlsx": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://www.ine.gob.cl/docs/default-source/seguridad-ciudadana/cuadros-estadisticos/2023/tabulados-comunales-enusc-2023.xlsx?sfvrsn=b908f5b4_2",
+    "bytes": 1040853,
+    "sha256": "acfb4fb951e17dfa34eb733ce3f4df9f3e1d832b5b1253d0e4e5bf64bd808ad0",
+    "ruta": "data/raw/ine_enusc/2026-12-14/cuadros_estadísticos_2023__tabulados_comunales_enusc_2023.xlsx",
+    "motivo": "Tabulados oficiales ENUSC comunales y regionales"
+   }
+  ],
+  "MANUALES > 2025 > Diccionario de variables - ENUSC 2025.xlsx": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://www.ine.gob.cl/docs/default-source/seguridad-ciudadana/manuales/2025/diccionario-de-variables---enusc-2025.xlsx?sfvrsn=3df7c78a_4",
+    "bytes": 673791,
+    "sha256": "b5798707eaef9780e3adfa51c39bee2ffd94e435a4f7a17975757b70578e5cf4",
+    "ruta": "data/raw/ine_enusc/2026-12-14/manuales_2025__diccionario_de_variables_-_enusc_2025.xlsx",
+    "motivo": "Libro de códigos de cada año"
+   }
+  ],
+  "MANUALES > 2024 > Diccionario de variables - ENUSC 2024.xlsx": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://www.ine.gob.cl/docs/default-source/seguridad-ciudadana/manuales/2024/diccionario-de-variables---enusc-2024.xlsx?sfvrsn=9580ff23_2",
+    "bytes": 186299,
+    "sha256": "c37b8e97ada0bfb6d7a5a2bc4aa467c0f79411bb7d0e77c9fb166daedbf36ce7",
+    "ruta": "data/raw/ine_enusc/2026-12-14/manuales_2024__diccionario_de_variables_-_enusc_2024.xlsx",
+    "motivo": "Libro de códigos de cada año"
+   }
+  ],
+  "MANUALES > 2024 > Diccionario de variables - ENUSC 2024.pdf": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://www.ine.gob.cl/docs/default-source/seguridad-ciudadana/manuales/2024/diccionario-de-variables---enusc-2024e7482a2568a84bbbba377cfddc160293.pdf?sfvrsn=30e0abc8_2",
+    "bytes": 3175326,
+    "sha256": "97dbb785ae7032ac5bcd0a7469b16c273ae6d559dd404766dd87fd4f90721233",
+    "ruta": "data/raw/ine_enusc/2026-12-14/manuales_2024__diccionario_de_variables_-_enusc_2024.pdf",
+    "motivo": "Libro de códigos de cada año"
+   }
+  ],
+  "MANUALES > 2023 > Diccionario de variables ENUSC 2023.pdf": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://www.ine.gob.cl/docs/default-source/seguridad-ciudadana/manuales/2023/diccionario-de-variables-enusc-2023.pdf?sfvrsn=656b0ac8_2",
+    "bytes": 3956041,
+    "sha256": "19e1f346ef88441226dcdfde47af000c90833500655c98de91b622c124027b37",
+    "ruta": "data/raw/ine_enusc/2026-12-14/manuales_2023__diccionario_de_variables_enusc_2023.pdf",
+    "motivo": "Libro de códigos de cada año"
+   }
+  ],
+  "BASES DE DATOS > 2025 > Base de datos - Interanual 2008 - 2025.csv": [
+   {
+    "descargado": "2026-12-14",
+    "verificado": "2026-12-14",
+    "url": "https://www.ine.gob.cl/docs/default-source/seguridad-ciudadana/bbdd/2025/base-de-datos---interanual-2008---2025d639b9c1b0d24cab976c8ee292ee7a7c.csv?sfvrsn=e8ebf516_4&download=true",
+    "bytes": 68775681,
+    "sha256": "9e227b97ffb4d78b1b20ee5806bd0c98996330655e607f5008fa2848b39bc333",
+    "ruta": "data/raw/ine_enusc/2026-12-14/bases_de_datos_2025__base_de_datos_-_interanual_2008_-_2025.csv",
+    "motivo": "Base interanual 2008-2025 (serie regional larga)"
+   }
+  ]
+ }
+}
