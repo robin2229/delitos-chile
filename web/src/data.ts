@@ -90,6 +90,14 @@ export interface Carabineros {
   valores: Record<string, Record<string, (Estimacion | null)[]>>; // cut → indicador → por categoría
 }
 
+/** Serie regional larga ENUSC (base interanual del INE): valores[indicador][cut] por año, null si no hay dato. */
+export interface SerieEnusc {
+  anios: number[];
+  quiebre: number; // desde este año, nuevo marco muestral: comparar con antes es solo referencial
+  indicadores: { id: string; nombre: string; unidad: "persona" | "hogar" }[];
+  valores: Record<string, Record<string, (Estimacion | null)[]>>;
+}
+
 export interface Datos {
   cubo: Cubo;
   catalogo: Familia[];
@@ -98,6 +106,7 @@ export interface Datos {
   percepcion: Percepcion;
   ine: Ine;
   carabineros: Carabineros;
+  serieEnusc: SerieEnusc;
   comunasGeo: FeatureCollection<Geometry, Props>;
   regionesGeo: FeatureCollection<Geometry, Props>;
   sinDemarcarGeo: FeatureCollection<Geometry, Props>;
@@ -112,7 +121,7 @@ async function json<T>(f: string): Promise<T> {
 }
 
 export async function cargarDatos(): Promise<Datos> {
-  const [indice, bin, catalogo, busqueda, meta, percepcion, ine, carabineros, topo] = await Promise.all([
+  const [indice, bin, catalogo, busqueda, meta, percepcion, ine, carabineros, serieEnusc, topo] = await Promise.all([
     json<Omit<Cubo, "casos">>("cubo.json"),
     fetch(url("casos.bin")).then((r) => {
       if (!r.ok) throw new Error(`No se pudo cargar casos.bin (${r.status})`);
@@ -124,6 +133,7 @@ export async function cargarDatos(): Promise<Datos> {
     json<Percepcion>("percepcion.json"),
     json<Ine>("ine.json"),
     json<Carabineros>("carabineros.json"),
+    json<SerieEnusc>("serie_enusc.json"),
     json<Topology>("chile.topojson"),
   ]);
   const casos = new Uint16Array(bin);
@@ -138,6 +148,7 @@ export async function cargarDatos(): Promise<Datos> {
     meta,
     percepcion,
     ine,
+    serieEnusc,
     carabineros,
     comunasGeo: capa("comunas"),
     regionesGeo: capa("regiones"),

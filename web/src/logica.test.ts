@@ -280,3 +280,18 @@ describe("Notas de series", () => {
     expect(notasDe("robos", cat)).toEqual([]);
   });
 });
+
+describe("Serie larga ENUSC", () => {
+  const S = JSON.parse(readFileSync(new URL("../public/data/serie_enusc.json", import.meta.url), "utf8"));
+  it("cubre 2008-2025 con huecos donde el INE no tiene dato", () => {
+    expect(S.anios[0]).toBe(2008);
+    expect(S.anios.at(-1)).toBe(2025);
+    const i14 = S.anios.indexOf(2014);
+    expect(S.valores.VH_DMCS["13"][i14]).toBeNull();
+    expect(S.valores.VH_DMCS["0"][i14]).not.toBeNull();
+    expect(S.valores.VH_DMCS["16"].slice(0, S.anios.indexOf(2018)).every((x: unknown) => x === null)).toBe(true);
+  });
+  it("cada indicador tiene país y 16 regiones", () => {
+    for (const ind of S.indicadores) expect(Object.keys(S.valores[ind.id]).length).toBe(17);
+  });
+});

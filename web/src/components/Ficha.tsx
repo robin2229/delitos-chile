@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import type { Datos, Estimacion } from "../data";
 import { casosAnuales, comunasDe, desglose, poblacionAnio, idxMes, mesDeIdx, nombreDelito, POBLACION_PEQUENA, ranking, serieMensual, tasaMovil, type calcular, type Valor } from "../calc";
 import type { Estado } from "../url";
@@ -178,6 +178,8 @@ export default function Ficha({ datos, estado, r, cut, nombre, tema, enComparado
       )}
 
       {estado.capa !== "enusc" && percepcion}
+
+      <BloqueSerieEnusc datos={datos} cutReg={cutReg} esComuna={esComuna} regionNombre={regionNombre ?? ""} tema={tema} />
 
       <BloqueCarabineros datos={datos} cut={cut} cutReg={esComuna ? cutReg : cut} esComuna={esComuna} regionNombre={regionNombre ?? ""} nombre={nombre} tema={tema} />
 
@@ -410,6 +412,91 @@ function BloqueCarabineros({ datos, cut, cutReg, esComuna, regionNombre, nombre,
             ))}
           </tbody>
         </table>
+      </details>
+    </section>
+  );
+}
+
+const CUT_NUBLE = 16;
+const CUT_BIOBIO = 8;
+
+function BloqueSerieEnusc({ datos, cutReg, esComuna, regionNombre, tema }: { datos: Datos; cutReg: number; esComuna: boolean; regionNombre: string; tema: Tema }) {
+  const S = datos.serieEnusc;
+  const [id, setId] = useState(S.indicadores[0].id);
+  const ind = S.indicadores.find((x) => x.id === id) ?? S.indicadores[0];
+  const reg = S.valores[ind.id]?.[String(cutReg)] ?? [];
+  const pais = S.valores[ind.id]?.["0"] ?? [];
+  const valor = (e: Estimacion | null | undefined) => (e && e[0] !== null ? e[0] : null);
+  const neutro = tema === "oscuro" ? "#a3aab2" : "#59616a";
+  const iq = S.anios.indexOf(S.quiebre);
+  const ultimo = S.anios.length - 1;
+  const conDato = S.anios.map((a, i) => ({ a, e: reg[i] })).filter((x) => valor(x.e) !== null);
+  const poco = conDato.filter((x) => x.e![3] !== "f").map((x) => x.a);
+  if (!conDato.length) return null;
+  const min = conDato.reduce((m, x) => (valor(x.e)! < valor(m.e)! ? x : m));
+  const max = conDato.reduce((m, x) => (valor(x.e)! > valor(m.e)! ? x : m));
+  const fin = reg[ultimo];
+  const corto = datos.cubo.regiones.find((r) => r.cut === cutReg)?.corto ?? "Región";
+
+  return (
+    <section className="ficha-bloque">
+      <h3>Serie de la encuesta desde {S.anios[0]}</h3>
+      <p className="ficha-nota">
+        ENUSC {S.anios[0]}–{S.anios[ultimo]} en la {regionNombre}{esComuna ? " (el INE no tiene una serie larga por comuna)" : ""}.
+        Base interanual del INE: zonas urbanas de las 102 comunas que la encuesta mide desde {S.anios[0]}.
+      </p>
+      <label className="ficha-campo">
+        <span>Indicador</span>
+        <select value={ind.id} onChange={(e) => setId(e.target.value)}>
+          {S.indicadores.map((x) => <option key={x.id} value={x.id}>{x.nombre}</option>)}
+        </select>
+      </label>
+      <Descargable titulo={`${ind.nombre}: ${regionNombre} y el país, ${S.anios[0]}–${S.anios[ultimo]}`}
+        subtitulo={`Porcentaje de ${ind.unidad === "hogar" ? "hogares" : "personas"}. Sombreado: desde ${S.quiebre}, nuevo diseño de la encuesta (comparar con antes es referencial).`}
+        fuente="Fuente: Encuesta Nacional Urbana de Seguridad Ciudadana (ENUSC), base interanual 2008-2025 del INE; zonas urbanas de 102 comunas." tema={tema}>
+        <Lineas
+          series={[
+            { id: "r", nombre: corto, valores: reg.map(valor), color: SERIES[tema][0] },
+            { id: "p", nombre: "País", valores: pais.map(valor), color: neutro, trazo: "guiones" },
+          ]}
+          desde={0} porAnio={1} leyenda banda={[iq, ultimo]} etiqueta={(j) => String(S.anios[j])} anio={(j) => S.anios[j]} esEnero={() => true}
+          formato={fmt.porcentaje} formatoEje={(v) => `${fmt.entero(v)} %`}
+          titulo={`${ind.nombre} en la ${regionNombre} y el país, ${S.anios[0]} a ${S.anios[ultimo]}`}
+        />
+      </Descargable>
+      <p className="enusc-frase">
+        {valor(fin) !== null && `${corto}, ${S.anios[ultimo]}: ${fmt.porcentaje(valor(fin)!)} (intervalo ${fmt.intervalo(fin![1], fin![2])}). `}
+        Desde {conDato[0].a}, su valor más bajo fue {fmt.porcentaje(valor(min.e)!)} en {min.a} y el más alto {fmt.porcentaje(valor(max.e)!)} en {max.a}.
+      </p>
+      <p className="ficha-nota">
+        Desde {S.quiebre} (tramo sombreado) la encuesta usa un nuevo diseño muestral: el INE advierte que comparar con años
+        anteriores es solo referencial. En 2014 la muestra no alcanzó para regiones.
+        {cutReg === CUT_NUBLE && ` Ñuble tiene datos desde 2018; antes se contaba dentro de Biobío.`}
+        {cutReg === CUT_BIOBIO && ` Hasta 2017, Biobío incluye a Ñuble.`}
+        {poco.length > 0 && ` Estimaciones poco fiables según el INE: ${poco.join(", ")}.`}
+        {" "}Los valores de {S.anios[ultimo]} pueden diferir un poco de los de arriba, que cubren 136 comunas.
+      </p>
+      <details className="ficha-tabla">
+        <summary>Ver la tabla con intervalos</summary>
+        <table>
+          <thead>
+            <tr><th scope="col">Año</th><th scope="col">{esComuna ? "Región" : regionNombre}</th><th scope="col">País</th></tr>
+          </thead>
+          <tbody>
+            {S.anios.map((a, i) => (
+              <tr key={a}>
+                <th scope="row">{a}</th>
+                {[reg[i], pais[i]].map((e, k) => (
+                  <td key={k}>
+                    {valor(e) === null ? "—" : `${fmt.porcentaje(valor(e)!)}${e![3] !== "f" ? " *" : ""}`}
+                    {e && e[1] !== null && <small>{fmt.intervalo(e[1], e[2])}</small>}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {poco.length > 0 && <p className="ficha-nota">* Estimación poco fiable.</p>}
       </details>
     </section>
   );

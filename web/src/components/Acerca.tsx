@@ -84,6 +84,14 @@ export default function Acerca({ datos }: { datos: Datos }) {
           así que en casos al límite su conclusión puede diferir).
         </li>
         <li>
+          La serie desde {datos.serieEnusc.anios[0]} de la ficha sale de la base interanual del INE, que reúne los indicadores
+          comparables de todas las ediciones. Se calcula como indica el INE en su manual: zonas urbanas de las 102 comunas que la
+          encuesta mide desde {datos.serieEnusc.anios[0]}, con el factor de expansión de cada período, y con el mismo método de
+          error estándar y calidad que usa el INE (reproduce exacto sus tabulados regionales {datos.serieEnusc.anios.at(-1)}). Es
+          regional: la encuesta no tiene serie larga por comuna. En 2014 no hay datos regionales, Ñuble aparece desde 2018 y desde{" "}
+          {datos.serieEnusc.quiebre} cambió el diseño muestral, así que comparar con los años anteriores es solo referencial.
+        </li>
+        <li>
           La evaluación de Carabineros ({datos.carabineros.anio}) se muestra con el reparto completo de respuestas, cada una con su
           intervalo. El total "bueno o muy bueno" suma dos estimaciones y no tiene intervalo propio. La encuesta comunal de 2023
           no publicó estos resultados por comuna, así que no hay comparación entre años.

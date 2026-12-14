@@ -9,6 +9,7 @@
               más la estimación SAE experimental para comunas fuera de la muestra.
 - carabineros.json  ENUSC: evaluación del trabajo de Carabineros (6 aspectos) y presencia en el barrio,
               con el reparto completo de respuestas y el IC de cada categoría.
+- serie_enusc.json  serie regional larga ENUSC 2008-2025 (base interanual del INE, 102 comunas históricas).
 - ine.json    estadísticas policiales anuales del INE por región (denuncias, detenciones, víctimas).
 - territorios.json, delitos_catalogo.json, meta.json, chile.topojson (copias).
 """
@@ -167,6 +168,42 @@ def ine() -> dict:
     return {"anios": anios, "publicacion": int(d.publicacion.max()), "regiones": out}
 
 
+# Serie larga: nombre y unidad de cada indicador de enusc_serie_regional (ver etl/enusc_serie.py).
+SERIE_ENUSC = [
+    ("VH_DMCS", "Hogares víctimas de delitos de mayor connotación social", "hogar"),
+    ("PAD", "Cree que la delincuencia aumentó en el país", "persona"),
+    ("PADB", "Cree que la delincuencia aumentó en su barrio", "persona"),
+    ("PED", "Cree que será víctima de un delito en los próximos 12 meses", "persona"),
+    ("RVI", "Hogares víctimas de robo con violencia o intimidación", "hogar"),
+    ("RPS", "Hogares víctimas de robo por sorpresa", "hogar"),
+    ("RFV", "Hogares víctimas de robo con fuerza en la vivienda", "hogar"),
+    ("HUR", "Hogares víctimas de hurto", "hogar"),
+]
+
+
+def serie_enusc() -> dict:
+    """serie_enusc.json: valores[indicador][cut] = [valor, inf, sup, calidad] por año, o null.
+
+    null: 2014 (sin representatividad regional) y Ñuble antes de 2018 (estaba dentro de Biobío).
+    """
+    s = read("enusc_serie_regional")
+    r1 = lambda x: round(float(x), 1)  # noqa: E731
+    anios = list(range(int(s.anio.min()), int(s.anio.max()) + 1))
+    faltan = {i for i, _, _ in SERIE_ENUSC} ^ set(s.indicador.unique())
+    if faltan:
+        raise ValueError(f"serie_enusc: indicadores sin calzar {faltan}")
+    valores: dict[str, dict[str, list]] = {}
+    for (ind, cut), g in s.groupby(["indicador", "cut"]):
+        por = {int(x.anio): [r1(x.valor), r1(x.inf), r1(x.sup), CALIDAD[x.calidad]] for x in g.itertuples()}
+        valores.setdefault(ind, {})[str(int(cut))] = [por.get(a) for a in anios]
+    return {
+        "anios": anios,
+        "quiebre": 2023,  # nuevo marco muestral: comparar con años anteriores es solo referencial
+        "indicadores": [{"id": i, "nombre": n, "unidad": u} for i, n, u in SERIE_ENUSC],
+        "valores": valores,
+    }
+
+
 def main() -> None:
     DEST.mkdir(parents=True, exist_ok=True)
     d = read("delitos_comuna_mes")
@@ -206,6 +243,7 @@ def main() -> None:
 
     (DEST / "carabineros.json").write_text(json.dumps(carabineros(), ensure_ascii=False, separators=(",", ":")))
     (DEST / "ine.json").write_text(json.dumps(ine(), ensure_ascii=False, separators=(",", ":")))
+    (DEST / "serie_enusc.json").write_text(json.dumps(serie_enusc(), ensure_ascii=False, separators=(",", ":")))
 
     for f in ("territorios.json", "delitos_catalogo.json", "meta.json"):
         shutil.copy(OUT / "json" / f, DEST / f)

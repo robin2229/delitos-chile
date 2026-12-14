@@ -310,3 +310,37 @@ def test_carabineros_web_reparto_completo_con_intervalos():
         for ind, es in inds.items():
             n = len(d["escala_presencia" if ind == "PRESENCIA_CARABINEROS" else "escala"]) + len(d["sin_respuesta"])
             assert len(es) == n, (cut, ind)
+
+
+def test_estimador_enusc_reproduce_tabulados_regionales_2025():
+    """El estimador de la serie larga da lo mismo que los tabulados oficiales 2025 del INE
+    (valor, intervalo logit-t y calidad), usando el factor 2023-2025 y las 136 comunas."""
+    from enusc_serie import estimar, leer
+
+    d = leer()
+    a = d[d.anio == 2025].reset_index(drop=True)
+    tab = read("percepcion_territorio")
+    tab = tab[(tab.anio == 2025) & (tab.cut < 100)]
+    for ind, var in [("PAD", "pad"), ("PADB", "padb"), ("PED", "ped")]:
+        for cut in [0, 1, 11, 13, 16]:
+            dom = pd.Series(True, index=a.index) if cut == 0 else a.region16 == cut
+            e = estimar(a, var, "fact_pers_2023_2025", dom)
+            o = tab[(tab.indicador == ind) & (tab.cut == cut)].iloc[0]
+            assert round(e["valor"], 1) == round(o.valor_pct, 1), (ind, cut)
+            assert abs(e["inf"] - o.ic_inf) <= 0.051 and abs(e["sup"] - o.ic_sup) <= 0.051, (ind, cut)
+            assert e["calidad"] == o.calidad, (ind, cut)
+
+
+def test_serie_enusc_regional():
+    s = read("enusc_serie_regional")
+    assert s.anio.min() == 2008 and s.anio.max() == 2025
+    assert set(s[s.anio == 2014].cut) == {0}, "2014 solo tiene representatividad nacional"
+    assert s[s.cut == 16].anio.min() == 2018, "Ñuble existe desde 2018"
+    assert s.calidad.isin(["fiable", "poco_fiable", "no_fiable"]).all()
+    assert ((s.inf <= s.valor) & (s.valor <= s.sup)).all()
+    # Victimización DMCS nacional publicada por el INE (base interanual, 102 comunas).
+    pais = s[(s.cut == 0) & (s.indicador == "VH_DMCS")].set_index("anio").valor.round(1)
+    assert pais[2016] == 27.3 and pais[2017] == 28.0 and pais[2020] == 19.2 and pais[2021] == 16.9
+    web = json.loads((OUT.parent.parent / "web" / "public" / "data" / "serie_enusc.json").read_text())
+    assert len(web["anios"]) == 18 and web["quiebre"] == 2023
+    assert web["valores"]["PAD"]["8"][web["anios"].index(2014)] is None

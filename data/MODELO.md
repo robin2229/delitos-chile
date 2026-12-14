@@ -57,6 +57,12 @@ Todo se regenera con `python etl/run_all.py` desde `data/raw/`. La llave territo
   `sin_respuesta`. No se suman categorías (la suma no tiene IC publicado); 2023 comunal no trae estos tabulados.
 - `ine.json`: estadísticas policiales anuales del INE por región (`regiones[cut][medida]` = valores por año, cut 0 = país);
   medidas `den`/`det`/`pd`/`vic` + `_c` (Carabineros) o `_p` (PDI). Sin dato = `null` (la PDI no separa Ñuble antes de 2019).
+- `serie_enusc.json`: serie regional larga ENUSC 2008-2025 (`valores[indicador][cut]` = `[valor, ic_inf, ic_sup, calidad]`
+  por año, o `null`). Se calcula en `etl/enusc_serie.py` desde la base interanual del INE siguiendo su manual: 102 comunas
+  históricas (`com102`), factores 2008-2019 hasta 2018 y 2019-2025 desde 2019, `region` hasta 2017 y `region16` desde 2018.
+  Error estándar por linealización (UPM en estratos, estratos de una UPM sin varianza), IC logit con t de gl grados de
+  libertad y calidad con las reglas del paquete `calidad` del INE (n ≥ 60, gl ≥ 9, se ≤ p^(2/3)/9). Reproduce exacto los
+  tabulados regionales 2025 (test). `null`: 2014 regional y Ñuble antes de 2018. `quiebre` = 2023 (nuevo marco muestral).
 - `territorios.json`, `delitos_catalogo.json`, `meta.json` y `chile.topojson`, copiados de `data/processed`.
 
 El front calcula todo lo demás (tasas, variaciones, tasa móvil de 12 meses, rankings, desglose por delito)
