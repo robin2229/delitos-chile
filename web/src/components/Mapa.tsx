@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import maplibregl, { type LngLatBoundsLike, type Map as MLMap, type MapGeoJSONFeature } from "maplibre-gl";
+import maplibregl, { type Map as MLMap, type MapGeoJSONFeature } from "maplibre-gl";
 import type { Feature, Geometry, Position } from "geojson";
 import type { Datos, Props } from "../data";
 import type { Nivel } from "../calc";
 import { MAPA, type Tema } from "../colores";
 import { OPACIDAD_ATENUADA } from "./Leyenda";
 
-export const CHILE_CONTINENTAL: LngLatBoundsLike = [[-76.2, -56.1], [-66.0, -17.4]];
+export const CHILE_CONTINENTAL: [[number, number], [number, number]] = [[-76.2, -56.1], [-66.0, -17.4]];
 
 export interface Enfoque {
   cut: number;
@@ -21,6 +21,7 @@ interface PropsMapa {
   clase: (cut: number) => number | null;
   atenuado: (cut: number) => boolean; // estimación poco fiable: se pinta con opacidad baja
   rayado: (cut: number) => boolean; // poca población: rayado encima del color, que se sigue viendo
+  capturar?: { current: (() => Promise<HTMLCanvasElement>) | null }; // el mapa deja aquí cómo sacar su imagen
   tip: (cut: number) => ReactNode; // contenido del tooltip (null: sin tooltip)
   seleccion: number | null;
   enfoque: Enfoque | null;
@@ -134,6 +135,34 @@ export default function Mapa(p: PropsMapa) {
       ultimo.current.onSeleccionar(f ? Number(f.id) : null);
     });
     mapa.current = m;
+    // Imagen del lienzo WebGL: hay que copiarla dentro del evento render, antes de que se limpie el búfer.
+    // Se normaliza a 2 píxeles por punto, igual que el resto de la imagen descargable.
+    if (ultimo.current.capturar) ultimo.current.capturar.current = () => new Promise((res) => {
+      m.once("render", () => {
+        // Recorta a lo que se ve de Chile continental (no a todo el ancho de la pantalla), con un ancho
+        // mínimo que deja lugar a la leyenda. Coordenadas en píxeles CSS del contenedor.
+        const src = m.getCanvas();
+        const box = m.getContainer();
+        const W = box.clientWidth, H = box.clientHeight;
+        const [[o, s], [e, n]] = CHILE_CONTINENTAL;
+        const a = m.project([o, n]), b = m.project([e, s]);
+        let x0 = Math.max(0, Math.min(a.x, b.x) - 24), x1 = Math.min(W, Math.max(a.x, b.x) + 24);
+        const y0 = Math.max(0, Math.min(a.y, b.y) - 24), y1 = Math.min(H, Math.max(a.y, b.y) + 24);
+        const minimo = Math.min(W, 560);
+        if (x1 - x0 < minimo) {
+          const cx = (x0 + x1) / 2;
+          x0 = Math.max(0, Math.min(W - minimo, cx - minimo / 2));
+          x1 = x0 + minimo;
+        }
+        const k = src.width / W; // píxeles del lienzo por píxel CSS
+        const c = document.createElement("canvas");
+        c.width = Math.round((x1 - x0) * 2);
+        c.height = Math.round((y1 - y0) * 2);
+        c.getContext("2d")!.drawImage(src, x0 * k, y0 * k, (x1 - x0) * k, (y1 - y0) * k, 0, 0, c.width, c.height);
+        res(c);
+      });
+      m.triggerRepaint();
+    });
     return () => {
       ro.disconnect();
       m.remove();

@@ -10,7 +10,8 @@ import { anioDe, estimacion, indicador, NOMBRE_CALIDAD, valorUsable } from "./pe
 import Mapa, { type Enfoque } from "./components/Mapa";
 import Buscador from "./components/Buscador";
 import Filtros from "./components/Filtros";
-import Leyenda, { coloresPorClase, type Extra } from "./components/Leyenda";
+import Leyenda, { coloresPorClase, entradasLeyenda, type Extra } from "./components/Leyenda";
+import { descargarImagen, nombreArchivo, type EntradaLeyenda } from "./imagen";
 import Franja from "./components/Franja";
 import Ficha from "./components/Ficha";
 import Ranking from "./components/Ranking";
@@ -25,9 +26,6 @@ const PESTANAS: [Vista, string][] = [
   ["percepcion", "Percepción vs. casos"],
   ["acerca", "Acerca de los datos"],
 ];
-
-const nombreArchivo = (s: string) =>
-  s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 function temaInicial(): Tema {
   const t = document.documentElement.dataset.theme;
@@ -75,6 +73,8 @@ function Tablero({ datos }: { datos: Datos }) {
   const [enfoque, setEnfoque] = useState<Enfoque | null>(() => (estado.territorio ? { cut: estado.territorio, n: 0 } : null));
   const [tema, setTema] = useState<Tema>(temaInicial);
   const exportar = useRef<Exportador | null>(null);
+  const capturaMapa = useRef<(() => Promise<HTMLCanvasElement>) | null>(null);
+  const [generando, setGenerando] = useState(false);
 
   // Estado ↔ URL (compartible). replaceState para no llenar el historial con cada filtro.
   useEffect(() => {
@@ -171,6 +171,8 @@ function Tablero({ datos }: { datos: Datos }) {
 
   // ---- Leyenda, franja y tooltip según la capa
   let leyenda;
+  let leyendaImagen: { titulo: string; entradas: EntradaLeyenda[] };
+  let fuenteMapa: string;
   let valorFranja: (cut: number) => number | null;
   let formatoFranja: (v: number | null) => string;
   if (enusc) {
@@ -183,19 +185,23 @@ function Tablero({ datos }: { datos: Datos }) {
         titulo={`${ind.nombre}, ${anioE}`} subtitulo={ind.unidad === "hogar" ? "Porcentaje de hogares" : "Porcentaje de personas"}
         nota={`Encuesta ENUSC del INE, solo zonas urbanas.${estado.nivel === "comuna" ? ` ${enMuestra} comunas en la muestra.` : ""}`} />
     );
+    leyendaImagen = { titulo: `${ind.unidad === "hogar" ? "% de hogares" : "% de personas"}`, entradas: entradasLeyenda(esc, coloresClase, (v) => fmt.porcentaje(v), extras) };
+    fuenteMapa = `Fuente: Encuesta Nacional Urbana de Seguridad Ciudadana (ENUSC) ${anioE}, INE; solo zonas urbanas. Límites: BCN.`;
     valorFranja = (cut) => valorUsable(est(cut));
     formatoFranja = (v) => (v === null ? "sin dato" : fmt.porcentaje(v));
   } else {
     const haySinDato = lista.some((v) => valorMetrica(v, estado.metrica) === null);
+    const formatoLeyenda = (v: number) => (estado.metrica === "variacion" ? fmt.pctEntero(v) : fmt.valor(estado.metrica, v));
+    const extras: Extra[] = [
+      ...(marcaPequenas ? [{ color: coloresClase[Math.floor(coloresClase.length / 2)], texto: `menos de ${fmt.entero(POBLACION_PEQUENA)} habitantes`, rayado: true }] : []),
+      ...(haySinDato ? [{ color: t.sinDato, texto: estado.metrica === "variacion" ? "sin casos el año anterior" : "sin datos" }] : []),
+    ];
     leyenda = (
-      <Leyenda escala={esc} coloresClase={coloresClase}
-        formato={(v) => (estado.metrica === "variacion" ? fmt.pctEntero(v) : fmt.valor(estado.metrica, v))}
-        titulo={`${delitoNombre}, ${periodoTxt}`} subtitulo={fmt.NOMBRE_METRICA[estado.metrica]}
-        extras={[
-          ...(marcaPequenas ? [{ color: coloresClase[Math.floor(coloresClase.length / 2)], texto: `menos de ${fmt.entero(POBLACION_PEQUENA)} habitantes`, rayado: true }] : []),
-          ...(haySinDato ? [{ color: t.sinDato, texto: estado.metrica === "variacion" ? "sin casos el año anterior" : "sin datos" }] : []),
-        ]} />
+      <Leyenda escala={esc} coloresClase={coloresClase} formato={formatoLeyenda}
+        titulo={`${delitoNombre}, ${periodoTxt}`} subtitulo={fmt.NOMBRE_METRICA[estado.metrica]} extras={extras} />
     );
+    leyendaImagen = { titulo: fmt.NOMBRE_METRICA[estado.metrica], entradas: entradasLeyenda(esc, coloresClase, formatoLeyenda, extras) };
+    fuenteMapa = `Fuente: casos policiales del CEAD (Subsecretaría de Prevención del Delito); población proyectada por el INE. Límites: BCN.`;
     valorFranja = (cut) => { const v = valores.get(cut); return v ? valorMetrica(v, estado.metrica) : null; };
     formatoFranja = (v) => fmt.valor(estado.metrica, v);
   }
@@ -257,6 +263,22 @@ function Tablero({ datos }: { datos: Datos }) {
     if (x) descargarCsv(nombreArchivo(x.nombre), x.encabezados, x.filas);
   };
 
+  // ---- Imagen del mapa con título, leyenda, fuente y crédito.
+  const descargarMapa = async () => {
+    if (!capturaMapa.current || generando) return;
+    setGenerando(true);
+    try {
+      const nivelTxt = estado.nivel === "comuna" ? "por comuna" : "por región";
+      await descargarImagen(await capturaMapa.current(), enusc
+        ? { titulo: `${ind.nombre}, ${nivelTxt}`, subtitulo: `Encuesta ENUSC ${anioE}`, fuente: fuenteMapa, tema,
+            archivo: nombreArchivo(`mapa-enusc-${ind.id}-${anioE}-${estado.nivel}`), leyenda: leyendaImagen }
+        : { titulo: `${delitoNombre}: ${fmt.NOMBRE_METRICA[estado.metrica].toLowerCase()} ${nivelTxt}`, subtitulo: periodoTxt, fuente: fuenteMapa, tema,
+            archivo: nombreArchivo(`mapa-${estado.delito}-${estado.metrica}-${periodoTxt}-${estado.nivel}`), leyenda: leyendaImagen });
+    } finally {
+      setGenerando(false);
+    }
+  };
+
   const sel = estado.territorio;
   const ficha = estado.vista === "mapa" && sel !== null && valores.has(sel) ? (
     <Ficha datos={datos} estado={estado} r={r} cut={sel} nombre={nombres.get(sel)?.nombre ?? String(sel)} tema={tema}
@@ -314,12 +336,17 @@ function Tablero({ datos }: { datos: Datos }) {
             clase={claseDe}
             atenuado={atenuado}
             rayado={rayado}
+            capturar={capturaMapa}
             tip={tip}
             seleccion={sel}
             enfoque={enfoque}
             onSeleccionar={(cut) => seleccionar(cut)}
           />
           {leyenda}
+          <button type="button" className="boton-mapa-imagen" onClick={descargarMapa} disabled={generando}
+            title="Descarga el mapa como imagen PNG, con leyenda, fuente y crédito">
+            {generando ? "Generando…" : "Descargar imagen"}
+          </button>
         </div>
         {ficha && <aside className="panel">{ficha}</aside>}
       </main>

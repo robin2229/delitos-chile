@@ -93,6 +93,10 @@ export default function Acerca({ datos }: { datos: Datos }) {
       </p>
       <Cita texto={cita(new Date().getFullYear())} />
       <p>
+        El mapa y cada gráfico tienen un botón <strong>Descargar imagen</strong>: el PNG ya incluye el título, la fuente
+        de los datos y el crédito, así que se puede publicar tal cual.
+      </p>
+      <p>
         Para consultas, colaboraciones o usos en medios: WhatsApp{" "}
         <a href={WHATSAPP.url} target="_blank" rel="noopener">{WHATSAPP.texto}</a>.
       </p>

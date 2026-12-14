@@ -27,6 +27,17 @@ export function coloresPorClase(escala: Escala, rampa: string[]): string[] {
 
 export const OPACIDAD_ATENUADA = 0.4;
 
+/** Las mismas entradas que muestra la leyenda, para dibujarlas en la imagen descargable del mapa. */
+export function entradasLeyenda(escala: Escala, coloresClase: string[], formato: (v: number) => string, extras: Extra[]) {
+  const c = escala.cortes;
+  const n = c.length + 1;
+  const rango = (k: number) => (c.length === 0 ? "todos iguales" : k === 0 ? `menos de ${formato(c[0])}` : k === n - 1 ? `${formato(c[k - 1])} o más` : `${formato(c[k - 1])} a ${formato(c[k])}`);
+  return [
+    ...Array.from({ length: n }, (_, k) => ({ color: coloresClase[k], texto: rango(k) })),
+    ...extras.map((x) => ({ color: x.color, texto: x.texto, rayado: x.rayado, atenuado: x.atenuado })),
+  ];
+}
+
 const CONSULTA_MOVIL = "(max-width: 860px)";
 
 /** true en pantallas angostas (mismo corte que el CSS móvil); sigue los cambios de tamaño. */

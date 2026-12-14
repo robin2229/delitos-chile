@@ -565,3 +565,11 @@ button, input, select { font: inherit; color: inherit; }
 .cita figcaption { font-size: 0.8rem; color: var(--tinta-2); margin-bottom: 4px; }
 .cita blockquote { margin: 0 0 10px; line-height: 1.5; }
 .vista-acerca a { color: var(--tinta); text-underline-offset: 2px; }
+
+/* Descargar imagen */
+.boton-mapa-imagen { position: absolute; top: 10px; left: 10px; z-index: 4; padding: 5px 10px; font: inherit; font-size: 0.8rem; color: var(--tinta); background: color-mix(in srgb, var(--superficie) 94%, transparent); border: 1px solid var(--linea); border-radius: 6px; cursor: pointer; }
+.boton-mapa-imagen:hover { border-color: var(--tinta-2); }
+.boton-mapa-imagen:focus-visible, .boton-imagen:focus-visible { outline: 2px solid var(--tinta); outline-offset: 2px; }
+.descargable { display: flex; flex-direction: column; }
+.boton-imagen { align-self: flex-end; margin: 0 0 4px; padding: 2px 8px; font: inherit; font-size: 0.75rem; color: var(--tinta-2); background: none; border: 1px solid var(--linea); border-radius: 4px; cursor: pointer; }
+.boton-imagen:hover { color: var(--tinta); border-color: var(--tinta-2); }

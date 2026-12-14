@@ -9,6 +9,7 @@ import type { Celda, RefExportador } from "../csv";
 import { anioDe, estimacion, indicador, valorUsable } from "../percepcion";
 import Buscador from "./Buscador";
 import { Lineas, type Serie } from "./graficos";
+import Descargable, { FUENTE_CEAD } from "./Descargable";
 
 interface Props {
   datos: Datos;
@@ -159,11 +160,14 @@ export default function Comparador({ datos, estado, r, nombres, tema, onCambiar,
           <section className="bloque-grafico">
             <h3>Tasa de los últimos 12 meses</h3>
             <p className="vista-nota">Casos de cada 12 meses por 100.000 habitantes. La línea de guiones es el país; el período elegido va sombreado.</p>
+            <Descargable titulo={`Tasa de ${nombreDelito(estado.delito, catalogo).toLowerCase()} de los últimos 12 meses: ${cuts.map(nombre).join(", ")} y el país`}
+              subtitulo={`Casos de cada 12 meses por 100.000 habitantes. Sombreado: ${fmt.periodo(estado.desde, estado.hasta)}`} fuente={FUENTE_CEAD} tema={tema}>
             <Lineas
               series={lineas} desde={desde} banda={[i0, i1]} leyenda alto={240}
               etiqueta={(i) => fmt.mesCorto(mesDeIdx(cubo, i))} anio={(i) => mesDeIdx(cubo, i)[0]} esEnero={(i) => mesDeIdx(cubo, i)[1] === 1}
               formato={fmt.tasa} titulo={`Tasa móvil de 12 meses de ${cuts.map(nombre).join(", ")} y el país`}
             />
+            </Descargable>
           </section>
         </>
       )}

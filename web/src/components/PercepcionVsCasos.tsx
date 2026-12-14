@@ -7,6 +7,7 @@ import * as fmt from "../formato";
 import type { RefExportador } from "../csv";
 import { anioDe, estimacion, indicador, NOMBRE_CALIDAD } from "../percepcion";
 import { Dispersion, type Punto } from "./graficos";
+import Descargable, { FUENTE_CEAD, fuenteEnusc } from "./Descargable";
 
 interface Props {
   datos: Datos;
@@ -77,6 +78,9 @@ export default function PercepcionVsCasos({ datos, estado, r, nombres, tema, onC
       </p>
 
       {pais && pais[0] !== null && (
+        <Descargable titulo={`${ind.nombre} contra la tasa de ${delito.toLowerCase()}`}
+          subtitulo={`${puntos.length} comunas de la muestra ENUSC ${anio}; casos ${periodo}. Las líneas marcan el valor del país; puntos huecos: estimaciones poco fiables.`}
+          fuente={`${fuenteEnusc(anio)} ${FUENTE_CEAD.replace("Fuente: c", "C")}`} tema={tema}>
         <Dispersion
           puntos={puntos}
           xRef={r.pais.tasa}
@@ -106,6 +110,7 @@ export default function PercepcionVsCasos({ datos, estado, r, nombres, tema, onC
             );
           }}
         />
+        </Descargable>
       )}
       <p className="vista-nota">
         Leer con cuidado: la encuesta es urbana y mide lo que la gente siente y vive, incluidos delitos que no se denuncian; los casos

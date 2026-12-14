@@ -7,6 +7,7 @@ import * as fmt from "../formato";
 import { anioDe, diferencia, estimacion, indicador, NOMBRE_CALIDAD, valorUsable } from "../percepcion";
 import { COMPARABLE_CEAD, INDICADORES_INE, serieIne } from "../ine";
 import { Barras, BarrasDivergentes, Lineas, type Serie } from "./graficos";
+import Descargable, { FUENTE_CEAD, fuenteEnusc } from "./Descargable";
 
 interface Props {
   datos: Datos;
@@ -133,22 +134,27 @@ export default function Ficha({ datos, estado, r, cut, nombre, tema, enComparado
       <section className="ficha-bloque">
         <h3>Casos por mes</h3>
         <p className="ficha-nota">El período elegido va sombreado.</p>
+        <Descargable titulo={`Casos por mes de ${delito.toLowerCase()} en ${nombre}`} subtitulo={`Sombreado: ${fmt.periodo(estado.desde, estado.hasta)}`} fuente={FUENTE_CEAD} tema={tema}>
         <Lineas
           series={[{ id: "c", nombre: "Casos", valores: series.mensual, color: SERIES[tema][0] }]}
           desde={desde} banda={[i0, i1]} etiqueta={etiquetaMes}
           anio={(i) => mesDeIdx(cubo, i)[0]} esEnero={(i) => mesDeIdx(cubo, i)[1] === 1}
           formato={fmt.entero} titulo={`Casos por mes de ${delito} en ${nombre}`}
         />
+        </Descargable>
       </section>
 
       <section className="ficha-bloque">
         <h3>Tasa de los últimos 12 meses</h3>
         <p className="ficha-nota">Casos de cada 12 meses por 100.000 habitantes, comparada con {esComuna ? "la región y " : ""}el país.</p>
+        <Descargable titulo={`Tasa de ${delito.toLowerCase()} de los últimos 12 meses: ${nombre}${esComuna ? `, ${regionNombre ?? "su región"}` : ""} y el país`}
+          subtitulo="Casos de cada 12 meses por 100.000 habitantes" fuente={FUENTE_CEAD} tema={tema}>
         <Lineas
           series={lineasTasa} desde={Math.max(11, desde)} leyenda etiqueta={etiquetaMes}
           anio={(i) => mesDeIdx(cubo, i)[0]} esEnero={(i) => mesDeIdx(cubo, i)[1] === 1}
           formato={fmt.tasa} titulo={`Tasa móvil de 12 meses de ${delito} en ${nombre}, su región y el país`}
         />
+        </Descargable>
       </section>
 
       {partes.length > 1 && (
@@ -157,6 +163,7 @@ export default function Ficha({ datos, estado, r, cut, nombre, tema, enComparado
           <p className="ficha-nota">
             Casos en el período{partes.some((x) => x.actual) ? "; en negrita, el delito elegido entre los de su grupo" : ""}.
           </p>
+          <Descargable titulo={`${delito}: casos por tipo de delito en ${nombre}`} subtitulo={fmt.periodo(estado.desde, estado.hasta)} fuente={FUENTE_CEAD} tema={tema}>
           <Barras
             titulo={`Casos por tipo de delito en ${nombre}`}
             items={partes.map((x) => ({
@@ -164,12 +171,13 @@ export default function Ficha({ datos, estado, r, cut, nombre, tema, enComparado
               texto: `${fmt.entero(x.casos)} (${totalPartes ? fmt.entero((x.casos / totalPartes) * 100) : 0} %)`,
             }))}
           />
+          </Descargable>
         </section>
       )}
 
       {estado.capa !== "enusc" && percepcion}
 
-      <BloqueCarabineros datos={datos} cut={cut} cutReg={esComuna ? cutReg : cut} esComuna={esComuna} regionNombre={regionNombre ?? ""} tema={tema} />
+      <BloqueCarabineros datos={datos} cut={cut} cutReg={esComuna ? cutReg : cut} esComuna={esComuna} regionNombre={regionNombre ?? ""} nombre={nombre} tema={tema} />
 
       <BloqueIne datos={datos} cutReg={cutReg} esComuna={esComuna} regionNombre={regionNombre ?? ""} tema={tema} />
 
@@ -306,6 +314,8 @@ function BloqueIne({ datos, cutReg, esComuna, regionNombre, tema }: { datos: Dat
         })}
       </dl>
       <p className="ficha-nota">Casos policiales del CEAD (todos los delitos) y denuncias más detenciones del INE, por año.</p>
+      <Descargable titulo={`Casos del CEAD y denuncias más detenciones del INE, ${regionNombre}`} subtitulo="Todos los delitos, por año"
+        fuente={`Fuente: estadísticas policiales del INE (publicación ${ine.publicacion}) y casos policiales del CEAD.`} tema={tema}>
       <Lineas
         series={[
           { id: "cead", nombre: "CEAD", valores: series.cead, color: SERIES[tema][0] },
@@ -315,6 +325,7 @@ function BloqueIne({ datos, cutReg, esComuna, regionNombre, tema }: { datos: Dat
         formato={fmt.entero} formatoEje={fmt.corto}
         titulo={`Casos policiales del CEAD y denuncias más detenciones del INE por año, ${regionNombre}`}
       />
+      </Descargable>
       {c !== null && i !== null && (
         <p className="enusc-frase">
           En {anio}, el CEAD registra {fmt.entero(c)} casos y el INE {fmt.entero(i)} denuncias y detenciones
@@ -329,7 +340,7 @@ function BloqueIne({ datos, cutReg, esComuna, regionNombre, tema }: { datos: Dat
   );
 }
 
-function BloqueCarabineros({ datos, cut, cutReg, esComuna, regionNombre, tema }: { datos: Datos; cut: number; cutReg: number; esComuna: boolean; regionNombre: string; tema: Tema }) {
+function BloqueCarabineros({ datos, cut, cutReg, esComuna, regionNombre, nombre, tema }: { datos: Datos; cut: number; nombre: string; cutReg: number; esComuna: boolean; regionNombre: string; tema: Tema }) {
   const C = datos.carabineros;
   const enMuestra = Boolean(C.valores[String(cut)]);
   const vals = C.valores[String(enMuestra ? cut : cutReg)];
@@ -362,8 +373,11 @@ function BloqueCarabineros({ datos, cut, cutReg, esComuna, regionNombre, tema }:
         Encuesta ENUSC {C.anio}: cómo evalúan las personas el trabajo de Carabineros en su comuna.{" "}
         {!enMuestra && esComuna && `Esta comuna no está en la muestra comunal; se muestran los valores de la ${regionNombre}.`}
       </p>
+      <Descargable titulo={`Evaluación del trabajo de Carabineros en ${enMuestra ? nombre : regionNombre}`}
+        subtitulo="Porcentaje de personas por respuesta" fuente={fuenteEnusc(C.anio)} tema={tema}>
       <BarrasDivergentes filas={filas} escala={C.escala} colores={ESCALA_RESPUESTA[tema]}
         titulo={`Evaluación del trabajo de Carabineros por aspecto, ENUSC ${C.anio}`} />
+      </Descargable>
       <p className="ficha-nota">
         Lo que falta para 100 % es "no sabe" o "no responde". El total "bueno o muy bueno" suma dos estimaciones y no tiene
         intervalo propio.{hayAtenuadas ? " Los tramos atenuados son estimaciones poco fiables." : ""}
