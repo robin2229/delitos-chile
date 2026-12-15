@@ -11,7 +11,7 @@ import Mapa, { type Enfoque } from "./components/Mapa";
 import Buscador from "./components/Buscador";
 import Filtros from "./components/Filtros";
 import Leyenda, { coloresPorClase, entradasLeyenda, type Extra } from "./components/Leyenda";
-import { descargarImagen, nombreArchivo, type EntradaLeyenda } from "./imagen";
+import { capturarNodo, descargarImagen, nombreArchivo, type EntradaLeyenda } from "./imagen";
 import Franja from "./components/Franja";
 import Ficha from "./components/Ficha";
 import Ranking from "./components/Ranking";
@@ -19,6 +19,8 @@ import Comparador from "./components/Comparador";
 import PercepcionVsCasos from "./components/PercepcionVsCasos";
 import Acerca from "./components/Acerca";
 import Compartir from "./components/Compartir";
+import { FUENTE_CEAD, fuenteEnusc } from "./components/Descargable";
+import { crearHistoria } from "./historia";
 
 const REGION_INICIAL = 13; // Metropolitana
 
@@ -319,6 +321,38 @@ function Tablero({ datos }: { datos: Datos }) {
         : estado.vista === "mapa" && enusc ? `${ind.nombre}${lugar ? ` en ${lugar}` : ", por comuna"}, ENUSC ${anioE}`
           : `${delitoNombre} en ${estado.vista === "mapa" && lugar ? lugar : "Chile"}, ${periodoTxt}`;
 
+  // Historia de Instagram: el mapa, o el gráfico de la vista. El ranking y "Acerca" no tienen una imagen que mostrar.
+  const conHistoria = estado.vista === "mapa" || estado.vista === "percepcion" || (estado.vista === "comparar" && estado.comparar.length > 0);
+  const historia = async () => {
+    if (estado.vista !== "mapa") {
+      const nodo = document.querySelector<HTMLElement>(".cuerpo-vista .descargable > div");
+      if (!nodo) throw new Error("La vista no tiene gráfico");
+      const comparar = estado.vista === "comparar";
+      return crearHistoria({
+        titulo: comparar ? `${delitoNombre}: ${estado.comparar.map((c) => nombres.get(c)?.nombre ?? c).join(", ")}` : `${ind.nombre} y tasa de ${delitoNombre.toLowerCase()}`,
+        subtitulo: comparar ? "Tasa de los últimos 12 meses por 100.000 habitantes" : `Por comuna. Encuesta ${anioE}; casos ${periodoTxt}`,
+        fuente: comparar ? FUENTE_CEAD : `${FUENTE_CEAD} ${fuenteEnusc(anioE).replace(/^Fuente: e/i, "E")}`,
+        tema, archivo: nombreArchivo(`historia-${textoCompartir}`), esMapa: false, grafico: await capturarNodo(nodo, tema, 480),
+      });
+    }
+    if (!capturaMapa.current) throw new Error("El mapa no está listo");
+    const nivelTxt = estado.nivel === "comuna" ? "por comuna" : "por región";
+    const v = sel !== null ? valores.get(sel) : undefined;
+    const e = sel !== null && enusc ? est(sel) : undefined;
+    const pct = valorUsable(e);
+    const chica = !!v && v.poblacion < POBLACION_PEQUENA; // con poca población la tasa engaña: se muestran los casos
+    const destacado = enusc
+      ? e && pct !== null ? { valor: fmt.porcentaje(pct), detalle: [`intervalo: ${fmt.intervalo(e[1], e[2])}`, ...(e[3] !== "f" ? [`estimación ${NOMBRE_CALIDAD[e[3]]}`] : [])] } : undefined
+      : v ? { valor: chica ? fmt.entero(v.casos) : fmt.tasa(v.tasa),
+          detalle: [chica ? "casos" : "casos por 100.000 habitantes", ...(v.variacion !== null && !chica ? [`${fmt.pct(v.variacion)} en un año`] : [])] } : undefined;
+    return crearHistoria({
+      titulo: enusc ? `${ind.nombre}${lugar ? `: ${lugar}` : ""}` : `${delitoNombre} ${lugar ? `en ${lugar}` : nivelTxt}`,
+      subtitulo: enusc ? `Encuesta ENUSC ${anioE}` : periodoTxt,
+      destacado, fuente: fuenteMapa, tema, archivo: nombreArchivo(`historia-${textoCompartir}`),
+      esMapa: true, grafico: await capturaMapa.current(), leyenda: leyendaImagen,
+    });
+  };
+
   return (
     <div className="app">
       <header className="cabecera">
@@ -340,7 +374,8 @@ function Tablero({ datos }: { datos: Datos }) {
             Descargar CSV
           </button>
         )}
-        <Compartir texto={textoCompartir} url={() => `${SITIO}/${escribirUrl(estado)}`} />
+        <Compartir texto={textoCompartir} url={() => `${SITIO}/${escribirUrl(estado)}`}
+          historia={conHistoria ? historia : undefined} />
         <button type="button" className="tema" onClick={() => setTema(tema === "oscuro" ? "claro" : "oscuro")}
           aria-label={tema === "oscuro" ? "Usar modo claro" : "Usar modo oscuro"}>
           {tema === "oscuro" ? "Modo claro" : "Modo oscuro"}

@@ -25,25 +25,26 @@ export const nombreArchivo = (s: string) =>
   s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 const ESCALA = 2; // píxeles por punto: nítido en pantallas densas y al imprimir
-const TINTAS: Record<Tema, { fondo: string; tinta: string; tinta2: string; linea: string }> = {
+export const TINTAS: Record<Tema, { fondo: string; tinta: string; tinta2: string; linea: string }> = {
   claro: { fondo: "#ffffff", tinta: "#16191d", tinta2: "#59616a", linea: "#d5d9dc" },
   oscuro: { fondo: "#1b1e22", tinta: "#f1f3f4", tinta2: "#a3aab2", linea: "#343940" },
 };
-const FAMILIA = '"Atkinson Hyperlegible", system-ui, sans-serif';
+export const FAMILIA = '"Atkinson Hyperlegible", system-ui, sans-serif';
 
 const ANCHO_EXPORTE = 600; // px CSS: los gráficos de la ficha son angostos; al exportar se dibujan a este ancho
 const PROPIEDADES_SVG = ["fill", "fill-opacity", "stroke", "stroke-width", "stroke-dasharray", "stroke-opacity", "opacity",
   "stroke-linejoin", "stroke-linecap", "paint-order", "font-family", "font-size", "font-weight", "text-anchor", "dominant-baseline"];
 const cuadro = () => new Promise((r) => requestAnimationFrame(() => r(null)));
 
-/** Imagen de un nodo del DOM (gráficos SVG o HTML). Los elementos con clase "no-exportar" se omiten. */
-export async function capturarNodo(nodo: HTMLElement, tema: Tema): Promise<HTMLCanvasElement> {
+/** Imagen de un nodo del DOM (gráficos SVG o HTML). Los elementos con clase "no-exportar" se omiten.
+ *  `ancho` (px CSS) lo redibuja a esa medida; sin él, solo se ensancha si es más angosto que ANCHO_EXPORTE. */
+export async function capturarNodo(nodo: HTMLElement, tema: Tema, ancho?: number): Promise<HTMLCanvasElement> {
   const anchoAntes = nodo.style.width;
-  const ensanchar = nodo.clientWidth < ANCHO_EXPORTE;
+  const ensanchar = ancho !== undefined || nodo.clientWidth < ANCHO_EXPORTE;
   const estilos: [Element, string | null][] = [];
   try {
     if (ensanchar) {
-      nodo.style.width = `${ANCHO_EXPORTE}px`;
+      nodo.style.width = `${ancho ?? ANCHO_EXPORTE}px`;
       // Los gráficos miden su ancho con ResizeObserver y se vuelven a dibujar.
       await cuadro(); await cuadro(); await cuadro();
     }
@@ -66,7 +67,7 @@ export async function capturarNodo(nodo: HTMLElement, tema: Tema): Promise<HTMLC
 }
 
 /** Parte un texto en líneas que caben en `ancho`. */
-function lineas(ctx: CanvasRenderingContext2D, texto: string, ancho: number): string[] {
+export function lineas(ctx: CanvasRenderingContext2D, texto: string, ancho: number): string[] {
   const out: string[] = [];
   let actual = "";
   for (const p of texto.split(/\s+/)) {
@@ -82,7 +83,7 @@ function lineas(ctx: CanvasRenderingContext2D, texto: string, ancho: number): st
 
 const fuenteCss = (px: number, peso = 400) => `${peso} ${px * ESCALA}px ${FAMILIA}`;
 
-function rayar(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number) {
+export function rayar(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number) {
   ctx.save();
   ctx.beginPath();
   ctx.rect(x, y, w, h);
@@ -95,6 +96,21 @@ function rayar(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h
     ctx.beginPath(); ctx.moveTo(x + d + 1.5 * ESCALA, y + h); ctx.lineTo(x + d + h + 1.5 * ESCALA, y); ctx.stroke();
   }
   ctx.restore();
+}
+
+/** PNG del lienzo con autor, licencia y enlace de origen en los metadatos. */
+export async function aPngFirmado(c: HTMLCanvasElement, op: { titulo: string; subtitulo?: string; fuente: string }) {
+  const blob = await new Promise<Blob | null>((res) => c.toBlob(res, "image/png"));
+  if (!blob) throw new Error("No se pudo generar la imagen");
+  return firmarPng(new Uint8Array(await blob.arrayBuffer()), {
+    titulo: op.subtitulo ? `${op.titulo}. ${op.subtitulo}` : op.titulo,
+    descripcion: op.fuente,
+    autor: autoria(),
+    derechos: `© ${new Date().getFullYear()} ${autoria()}. Licencia ${LICENCIA.nombre}: se puede reutilizar citando la fuente. ${SITIO}`,
+    licencia: LICENCIA.url,
+    origen: `${SITIO}/${location.hash}`,
+    fecha: new Date().toISOString(),
+  });
 }
 
 /** Arma la imagen final (título, gráfico, leyenda del mapa, fuente y crédito) y la descarga. */
@@ -148,17 +164,7 @@ export async function descargarImagen(grafico: HTMLCanvasElement, op: Imagen): P
   ctx.font = fuenteCss(12);
   for (const l of pie) { ctx.fillText(l, m, y); y += 17 * ESCALA; }
 
-  const blob = await new Promise<Blob | null>((res) => c.toBlob(res, "image/png"));
-  if (!blob) throw new Error("No se pudo generar la imagen");
-  const firmado = firmarPng(new Uint8Array(await blob.arrayBuffer()), {
-    titulo: op.subtitulo ? `${op.titulo}. ${op.subtitulo}` : op.titulo,
-    descripcion: op.fuente,
-    autor: autoria(),
-    derechos: `© ${new Date().getFullYear()} ${autoria()}. Licencia ${LICENCIA.nombre}: se puede reutilizar citando la fuente. ${SITIO}`,
-    licencia: LICENCIA.url,
-    origen: `${SITIO}/${location.hash}`,
-    fecha: new Date().toISOString(),
-  });
+  const firmado = await aPngFirmado(c, op);
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([firmado], { type: "image/png" }));
   a.download = `${op.archivo}.png`;

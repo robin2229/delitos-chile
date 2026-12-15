@@ -8,6 +8,7 @@ import type { Carabineros, Cubo, EntradaBusqueda, Familia, Ine, Percepcion } fro
 import { COMPARABLE_CEAD, serieIne } from "./ine";
 import { enlacesCompartir } from "./compartir";
 import { crc32, firmarPng } from "./autoriaPng";
+import { encajar } from "./historia";
 import { aCsv } from "./csv";
 import { rearmarCasos } from "./cubo";
 import { anioDe, diferencia, estimacion, indicador, valorUsable } from "./percepcion";
@@ -321,13 +322,18 @@ describe("Homicidios (informe oficial)", () => {
 });
 
 describe("compartir", () => {
-  it("el enlace conserva la vista completa y codifica acentos y #", () => {
+  it("solo WhatsApp y LinkedIn, con la vista completa en el enlace", () => {
     const url = "https://delitos-chile.protonproducciones.cl/#v=mapa&d=robos&t=13120";
     const enlaces = enlacesCompartir("Todos los robos en Ñuñoa", url);
-    expect(enlaces.map((e) => e.nombre)).toEqual(["WhatsApp", "X", "Facebook", "LinkedIn", "Correo"]);
+    expect(enlaces.map((e) => e.nombre)).toEqual(["WhatsApp", "LinkedIn"]);
     expect(new URL(enlaces[0].href).searchParams.get("text")).toBe(`Todos los robos en Ñuñoa\n${url}`);
     expect(new URL(enlaces[1].href).searchParams.get("url")).toBe(url);
-    expect(new URL(enlaces[2].href).searchParams.get("u")).toBe(url);
+  });
+
+  it("la historia recorta el mapa apaisado al centro y nunca recorta Chile ni los gráficos", () => {
+    expect(encajar(2000, 1000, 500, 500, true)).toEqual({ sx: 500, sw: 1000, dx: 0, dy: 0, dw: 500, dh: 500 });
+    expect(encajar(500, 1000, 500, 500, true)).toEqual({ sx: 0, sw: 500, dx: 125, dy: 0, dw: 250, dh: 500 });
+    expect(encajar(2000, 1000, 500, 500, false)).toEqual({ sx: 0, sw: 2000, dx: 0, dy: 125, dw: 500, dh: 250 });
   });
 });
 
