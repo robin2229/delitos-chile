@@ -7,6 +7,7 @@ import { calcular, casosAnuales, comunasDe, poblacionAnio, delitosDe, desglose, 
 import type { Carabineros, Cubo, EntradaBusqueda, Familia, Ine, Percepcion } from "./data";
 import { COMPARABLE_CEAD, serieIne } from "./ine";
 import { enlacesCompartir } from "./compartir";
+import { crc32, firmarPng } from "./autoriaPng";
 import { aCsv } from "./csv";
 import { rearmarCasos } from "./cubo";
 import { anioDe, diferencia, estimacion, indicador, valorUsable } from "./percepcion";
@@ -327,5 +328,36 @@ describe("compartir", () => {
     expect(new URL(enlaces[0].href).searchParams.get("text")).toBe(`Todos los robos en Ñuñoa\n${url}`);
     expect(new URL(enlaces[1].href).searchParams.get("url")).toBe(url);
     expect(new URL(enlaces[2].href).searchParams.get("u")).toBe(url);
+  });
+});
+
+describe("autoría en el PNG", () => {
+  const png = new Uint8Array(readFileSync(new URL("../public/proton-96.png", import.meta.url)));
+  const firmado = firmarPng(png, {
+    titulo: "Robos en Ñuñoa <& más>", descripcion: "Fuente: CEAD", autor: "Robin de Protón Producciones", derechos: "© 2026",
+    licencia: "https://creativecommons.org/licenses/by/4.0/deed.es", origen: "https://x.cl/#v=mapa&t=13120", fecha: "2026-12-15T00:00:00Z",
+  });
+  const bloques = (b: Uint8Array) => {
+    const v = new DataView(b.buffer, b.byteOffset), r: { tipo: string; datos: Uint8Array; ok: boolean }[] = [];
+    for (let i = 8; i < b.length;) {
+      const n = v.getUint32(i), cuerpo = b.subarray(i + 4, i + 8 + n);
+      r.push({ tipo: new TextDecoder().decode(cuerpo.subarray(0, 4)), datos: cuerpo.subarray(4), ok: v.getUint32(i + 8 + n) === crc32(cuerpo) });
+      i += 12 + n;
+    }
+    return r;
+  };
+
+  it("agrega los textos sin tocar los demás bloques y con CRC válido", () => {
+    const antes = bloques(png), ahora = bloques(firmado);
+    expect(ahora.every((b) => b.ok)).toBe(true);
+    expect(ahora[0].tipo).toBe("IHDR");
+    expect(ahora.filter((b) => b.tipo !== "iTXt")).toEqual(antes.filter((b) => b.tipo !== "iTXt"));
+    const textos = ahora.filter((b) => b.tipo === "iTXt").map((b) => new TextDecoder().decode(b.datos));
+    expect(textos).toContain("Author\0\0\0\0\0Robin de Protón Producciones");
+    expect(textos.at(-1)).toContain("Robos en Ñuñoa &lt;&amp; más&gt;");
+  });
+
+  it("rechaza lo que no es PNG", () => {
+    expect(() => firmarPng(new Uint8Array(40), {} as never)).toThrow("no es un PNG");
   });
 });

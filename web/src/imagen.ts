@@ -1,5 +1,6 @@
 // Descarga de gráficos y del mapa como PNG con título, fuente y crédito, para que la autoría viaje con la imagen.
 import { toCanvas } from "html-to-image";
+import { firmarPng } from "./autoriaPng";
 import type { Tema } from "./colores";
 import { autoria, LICENCIA, SITIO } from "./credito";
 
@@ -149,8 +150,17 @@ export async function descargarImagen(grafico: HTMLCanvasElement, op: Imagen): P
 
   const blob = await new Promise<Blob | null>((res) => c.toBlob(res, "image/png"));
   if (!blob) throw new Error("No se pudo generar la imagen");
+  const firmado = firmarPng(new Uint8Array(await blob.arrayBuffer()), {
+    titulo: op.subtitulo ? `${op.titulo}. ${op.subtitulo}` : op.titulo,
+    descripcion: op.fuente,
+    autor: autoria(),
+    derechos: `© ${new Date().getFullYear()} ${autoria()}. Licencia ${LICENCIA.nombre}: se puede reutilizar citando la fuente. ${SITIO}`,
+    licencia: LICENCIA.url,
+    origen: `${SITIO}/${location.hash}`,
+    fecha: new Date().toISOString(),
+  });
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
+  a.href = URL.createObjectURL(new Blob([firmado], { type: "image/png" }));
   a.download = `${op.archivo}.png`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
