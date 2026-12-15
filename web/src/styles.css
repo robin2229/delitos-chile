@@ -106,7 +106,7 @@ button, input, select { font: inherit; color: inherit; }
   border-top: 1px solid var(--linea);
   background: var(--superficie);
 }
-.pie p { margin: 0; max-width: 130ch; }
+.pie p { margin: 0; }
 .pie .enlace { color: var(--tinta); }
 
 /* Pestañas de vista: texto plano con subrayado en la actual. */
@@ -176,7 +176,16 @@ button, input, select { font: inherit; color: inherit; }
 }
 .enlace:hover { text-decoration-color: currentColor; }
 .tema.descargar { margin-left: auto; }
-.tema.descargar + .tema { margin-left: 0; }
+.compartir { order: 3; position: relative; margin-left: auto; }
+.tema.descargar + .compartir { margin-left: 0; }
+.compartir .tema { margin: 0; }
+.compartir + .tema { margin-left: 0; }
+.compartir-menu { position: absolute; top: calc(100% + 6px); right: 0; z-index: 30; width: 240px; padding: 10px; background: var(--superficie); border: 1px solid var(--linea); border-radius: 8px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18); font-size: 0.9rem; }
+.compartir-menu p { margin: 0 6px 8px; font-size: 0.8rem; color: var(--tinta-2); }
+.compartir-menu ul { list-style: none; margin: 0; padding: 0; }
+.compartir-menu li > * { display: block; width: 100%; box-sizing: border-box; padding: 8px 6px; border: 0; border-radius: 4px; background: none; color: var(--tinta); font: inherit; text-align: left; text-decoration: none; cursor: pointer; }
+.compartir-menu li > *:hover { background: var(--pagina); }
+.compartir-menu label { display: grid; gap: 4px; margin: 6px; font-size: 0.8rem; }
 
 /* Tablas */
 .tabla-envoltura { overflow-x: auto; border: 1px solid var(--linea); border-radius: 6px; background: var(--superficie); }
@@ -499,6 +508,10 @@ button, input, select { font: inherit; color: inherit; }
   .pestanas { order: 5; flex: 1 1 100%; min-width: 0; overflow-x: auto; }
   .cabecera h1 { font-size: 1.1rem; }
   .cabecera .tema { padding: 5px 8px; font-size: 0.85rem; }
+  /* El botón puede quedar a cualquier lado al partirse la cabecera: el menú se ancla a la cabecera, no al botón. */
+  .cabecera { position: relative; }
+  .compartir { position: static; }
+  .compartir-menu { left: 14px; right: 14px; top: 84px; width: auto; }
   .vista { padding: 14px 14px 32px; }
   .vista-ranking .tabla-envoltura { max-height: none; }
 
@@ -561,7 +574,8 @@ button, input, select { font: inherit; color: inherit; }
 .leyenda-boton:focus-visible { outline: 2px solid var(--tinta); outline-offset: 2px; border-radius: 3px; }
 
 /* Crédito y cita */
-.pie-credito { margin-top: 2px !important; }
+.pie-credito { margin-top: 2px !important; font-style: italic; }
+.pie-credito .enlace { font-style: inherit; }
 .pie a { color: var(--tinta); }
 .cita { position: relative; margin: 10px 0 14px; padding: 12px 14px; border: 1px solid var(--linea); border-radius: 6px; background: var(--superficie); }
 .cita figcaption { font-size: 0.8rem; color: var(--tinta-2); margin-bottom: 4px; }

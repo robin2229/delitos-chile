@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 import { calcular, casosAnuales, comunasDe, poblacionAnio, delitosDe, desglose, escala, idxMes, mesDeIdx, ranking, serieMensual, tasaMovil } from "./calc";
 import type { Carabineros, Cubo, EntradaBusqueda, Familia, Ine, Percepcion } from "./data";
 import { COMPARABLE_CEAD, serieIne } from "./ine";
+import { enlacesCompartir } from "./compartir";
 import { aCsv } from "./csv";
 import { rearmarCasos } from "./cubo";
 import { anioDe, diferencia, estimacion, indicador, valorUsable } from "./percepcion";
@@ -315,5 +316,16 @@ describe("Homicidios (informe oficial)", () => {
       const t = (H.regiones[String(cut)][k] / poblacionAnio(cubo, comunasDe(cubo, cut), 2025)) * 1e5;
       expect(Math.abs(t - esperado)).toBeLessThan(0.1);
     }
+  });
+});
+
+describe("compartir", () => {
+  it("el enlace conserva la vista completa y codifica acentos y #", () => {
+    const url = "https://delitos-chile.protonproducciones.cl/#v=mapa&d=robos&t=13120";
+    const enlaces = enlacesCompartir("Todos los robos en Ñuñoa", url);
+    expect(enlaces.map((e) => e.nombre)).toEqual(["WhatsApp", "X", "Facebook", "LinkedIn", "Correo"]);
+    expect(new URL(enlaces[0].href).searchParams.get("text")).toBe(`Todos los robos en Ñuñoa\n${url}`);
+    expect(new URL(enlaces[1].href).searchParams.get("url")).toBe(url);
+    expect(new URL(enlaces[2].href).searchParams.get("u")).toBe(url);
   });
 });

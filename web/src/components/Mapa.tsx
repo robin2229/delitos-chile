@@ -41,6 +41,20 @@ function bbox(f: Feature<Geometry>): [[number, number], [number, number]] {
   return [[x0, y0], [x1, y1]];
 }
 
+/** Lleva el mapa a un territorio (0 = Chile continental). Con n = 0, el encuadre inicial, no anima. */
+function encuadrar(m: MLMap, datos: Datos, { cut, n }: Enfoque, animar = true) {
+  m.resize(); // el mapa pudo estar oculto (otra vista) hasta este mismo render
+  const quieto = !animar || n === 0 || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (cut === 0) {
+    m.fitBounds(CHILE_CONTINENTAL, { padding: 24, duration: quieto ? 0 : 600 });
+    return;
+  }
+  const geo = cut < 100 ? datos.regionesGeo : datos.comunasGeo;
+  const campo = cut < 100 ? "cut_region" : "cut_comuna";
+  const f = geo.features.find((x) => (x.properties as Props)[campo] === cut);
+  if (f) m.fitBounds(bbox(f), { padding: n === 0 ? 24 : 64, maxZoom: 10, duration: quieto ? 0 : 900 });
+}
+
 /** Índice de color por territorio → expresión de MapLibre sobre el feature-state "c".
  *  Sin dato va como -1: to-number(null) da 0 y lo pintaría como la primera clase. */
 function pintura(colores: string[], sinDato: string) {
@@ -111,7 +125,14 @@ export default function Mapa(p: PropsMapa) {
       setListo(true);
     });
     // La ficha abre y cierra un panel al lado: el lienzo debe seguir el tamaño del contenedor.
-    const ro = new ResizeObserver(() => m.resize());
+    // Si estaba oculto (se entró por otra vista), el encuadre se calculó sin tamaño: se rehace al mostrarse.
+    let oculto = div.current!.clientWidth === 0;
+    const ro = new ResizeObserver(() => {
+      if (!div.current?.clientWidth) return; // sigue oculto
+      if (oculto && m.getSource("comunas")) encuadrar(m, ultimo.current.datos, ultimo.current.enfoque ?? { cut: 0, n: 0 }, false);
+      else m.resize();
+      oculto = false;
+    });
     ro.observe(div.current!);
 
     const capas = ["comunas-relleno", "regiones-relleno"];
@@ -225,21 +246,7 @@ export default function Mapa(p: PropsMapa) {
 
   // Enfocar un territorio (búsqueda, franja de regiones, islas).
   useEffect(() => {
-    const m = mapa.current;
-    if (!m || !listo || !p.enfoque) return;
-    const cut = p.enfoque.cut;
-    if (cut === 0) {
-      m.resize();
-      m.fitBounds(CHILE_CONTINENTAL, { padding: 24, duration: 600 });
-      return;
-    }
-    const geo = cut < 100 ? p.datos.regionesGeo : p.datos.comunasGeo;
-    const campo = cut < 100 ? "cut_region" : "cut_comuna";
-    const f = geo.features.find((x) => (x.properties as Props)[campo] === cut);
-    if (!f) return;
-    m.resize(); // el mapa pudo estar oculto (otra vista) hasta este mismo render
-    const reduccion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    m.fitBounds(bbox(f), { padding: 64, maxZoom: 10, duration: reduccion ? 0 : 900 });
+    if (mapa.current && listo && p.enfoque) encuadrar(mapa.current, p.datos, p.enfoque);
   }, [p.enfoque, listo, p.datos]);
 
   const contenido = tip ? p.tip(tip.cut) : null;

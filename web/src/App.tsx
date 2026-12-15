@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { autoria, LICENCIA, MARCA, MARCA_URL } from "./credito";
+import { autoria, LICENCIA, MARCA, MARCA_URL, SITIO, WHATSAPP } from "./credito";
 import { cargarDatos, type Datos, type EntradaBusqueda } from "./data";
 import { calcular, escala as crearEscala, nombreDelito, POBLACION_PEQUENA, valorMetrica, type Mes } from "./calc";
 import { DIVERGENTE, MAPA, SECUENCIAL, SECUENCIAL_PERCEPCION, type Tema } from "./colores";
@@ -18,6 +18,9 @@ import Ranking from "./components/Ranking";
 import Comparador from "./components/Comparador";
 import PercepcionVsCasos from "./components/PercepcionVsCasos";
 import Acerca from "./components/Acerca";
+import Compartir from "./components/Compartir";
+
+const REGION_INICIAL = 13; // Metropolitana
 
 const PESTANAS: [Vista, string][] = [
   ["mapa", "Mapa"],
@@ -70,7 +73,9 @@ function Tablero({ datos }: { datos: Datos }) {
   }, [fin, P]);
 
   const [estado, setEstado] = useState<Estado>(() => leerUrl(location.hash, base));
-  const [enfoque, setEnfoque] = useState<Enfoque | null>(() => (estado.territorio ? { cut: estado.territorio, n: 0 } : null));
+  const [enfoque, setEnfoque] = useState<Enfoque | null>(() =>
+    // El mapa abre en la Región Metropolitana, salvo que el enlace traiga un territorio o la vista por regiones.
+    estado.territorio ? { cut: estado.territorio, n: 0 } : estado.nivel === "comuna" ? { cut: REGION_INICIAL, n: 0 } : null);
   const [tema, setTema] = useState<Tema>(temaInicial);
   const exportar = useRef<Exportador | null>(null);
   const capturaMapa = useRef<(() => Promise<HTMLCanvasElement>) | null>(null);
@@ -138,7 +143,12 @@ function Tablero({ datos }: { datos: Datos }) {
     return !!v && v.poblacion < POBLACION_PEQUENA;
   }, [marcaPequenas, valores]);
 
-  const cambiar = (c: Partial<Estado>) => setEstado((e) => {
+  const cambiar = (c: Partial<Estado>) => {
+    // Por regiones no sirve quedarse encuadrado en una sola: se muestra el país.
+    if (c.nivel === "region" && estado.nivel !== "region") setEnfoque((f) => ({ cut: 0, n: (f?.n ?? 0) + 1 }));
+    aplicar(c);
+  };
+  const aplicar = (c: Partial<Estado>) => setEstado((e) => {
     const n = { ...e, ...c };
     // Si cambia el nivel, una selección del otro nivel deja de tener sentido en el mapa.
     if (c.nivel && c.nivel !== e.nivel && e.territorio !== null) {
@@ -301,6 +311,14 @@ function Tablero({ datos }: { datos: Datos }) {
       onComparar={() => alternarComparar(sel)} onCerrar={cerrarFicha} />
   ) : null;
 
+  const lugar = sel !== null ? nombres.get(sel)?.nombre : undefined;
+  const textoCompartir = estado.vista === "acerca" ? "Delitos en Chile por comuna"
+    : estado.vista === "comparar" && estado.comparar.length > 0
+      ? `${delitoNombre} en ${estado.comparar.map((c) => nombres.get(c)?.nombre ?? c).join(", ")}, ${periodoTxt}`
+      : estado.vista === "percepcion" ? "Percepción de inseguridad y casos policiales por comuna en Chile"
+        : estado.vista === "mapa" && enusc ? `${ind.nombre}${lugar ? ` en ${lugar}` : ", por comuna"}, ENUSC ${anioE}`
+          : `${delitoNombre} en ${estado.vista === "mapa" && lugar ? lugar : "Chile"}, ${periodoTxt}`;
+
   return (
     <div className="app">
       <header className="cabecera">
@@ -322,6 +340,7 @@ function Tablero({ datos }: { datos: Datos }) {
             Descargar CSV
           </button>
         )}
+        <Compartir texto={textoCompartir} url={() => `${SITIO}/${escribirUrl(estado)}`} />
         <button type="button" className="tema" onClick={() => setTema(tema === "oscuro" ? "claro" : "oscuro")}
           aria-label={tema === "oscuro" ? "Usar modo claro" : "Usar modo oscuro"}>
           {tema === "oscuro" ? "Modo claro" : "Modo oscuro"}
@@ -396,9 +415,8 @@ function Tablero({ datos }: { datos: Datos }) {
 
       <footer className="pie">
         <p>
-          Casos policiales del CEAD (denuncias y detenciones en flagrancia de Carabineros y PDI), hasta{" "}
-          {fmt.MESES[fin[1] - 1]} de {fin[0]}; no incluyen delitos que no se denuncian. Percepción: encuesta ENUSC del INE (urbana).
-          Población: proyecciones del INE.{" "}
+          Casos policiales del CEAD hasta {fmt.MESES[fin[1] - 1]} de {fin[0]} (denuncias y detenciones en flagrancia; no incluyen lo
+          que no se denuncia). Percepción: ENUSC del INE (urbana). Población: INE.{" "}
           <button type="button" className="enlace" onClick={() => cambiar({ vista: "acerca" })}>Acerca de los datos</button>
         </p>
         <p className="pie-credito">
@@ -408,6 +426,8 @@ function Tablero({ datos }: { datos: Datos }) {
             onClick={() => { cambiar({ vista: "acerca" }); setTimeout(() => document.getElementById("como-citar")?.scrollIntoView(), 0); }}>
             Cómo citar
           </button>
+          . ¿Necesitas un panel o un análisis como este?{" "}
+          <a href={WHATSAPP.url} target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
         </p>
       </footer>
     </div>
