@@ -5,7 +5,11 @@
 # La lanza launchd (ver scripts/instalar_actualizador.sh) sobre una copia del repo fuera del
 # Escritorio, que macOS no deja leer a las tareas programadas.
 #
-# Uso: scripts/actualizar.sh [--forzar]   # --forzar publica aunque no haya datos nuevos
+# Uso: scripts/actualizar.sh [--forzar | --solo-sitio]
+#   (sin opciones)  la corrida de los lunes: revisa las fuentes y publica solo si hay datos nuevos.
+#   --solo-sitio    para publicar cambios de código: no consulta las fuentes (unos 30 min menos) y usa
+#                   los datos que ya están en esta copia. Si el cambio agrega una fuente nueva, usar --forzar.
+#   --forzar        revisa las fuentes y publica aunque no haya datos nuevos.
 #
 # Si algo falla (fuente caída, test que no pasa) no se publica: el sitio queda como estaba
 # y aparece una notificación de macOS.
@@ -33,7 +37,13 @@ fi
 trap 'rc=$?; rmdir "$CANDADO"; if [ $rc -ne 0 ]; then echo "=== FALLÓ (código $rc)"; avisar "La actualización falló. Revisa $RAIZ/$LOG"; fi' EXIT
 
 FORZAR=0
-[ "${1:-}" = "--forzar" ] && FORZAR=1
+SOLO_SITIO=0
+case "${1:-}" in
+  "") ;;
+  --forzar) FORZAR=1 ;;
+  --solo-sitio) SOLO_SITIO=1 ;;
+  *) echo "Opción desconocida: $1 (usar --forzar o --solo-sitio)"; exit 2 ;;
+esac
 
 # 1. Código al día con GitHub (esta copia no se edita a mano). --rebase por si quedó un
 #    commit de manifest sin subir de una corrida anterior.
@@ -44,11 +54,16 @@ git pull --rebase --autostash --quiet
 [ web/node_modules/.package-lock.json -nt web/package-lock.json ] || npm ci --prefix web --silent
 
 # 3. Descarga. data/raw/ persiste entre corridas: solo baja lo que cambió.
-.venv/bin/python etl/download/run_all.py
-NUEVOS=$(.venv/bin/python -c "import json;print(len(json.load(open('data/raw/ultimo_resumen.json'))['cambios']))")
-echo "Fuentes con datos nuevos: $NUEVOS"
-if [ "$NUEVOS" = "0" ] && [ $FORZAR -eq 0 ]; then
-  echo "=== $(date '+%H:%M:%S') sin datos nuevos; no se publica"; exit 0
+if [ $SOLO_SITIO -eq 1 ]; then
+  NUEVOS=0
+  echo "Solo el sitio: se usan los datos ya descargados."
+else
+  .venv/bin/python etl/download/run_all.py
+  NUEVOS=$(.venv/bin/python -c "import json;print(len(json.load(open('data/raw/ultimo_resumen.json'))['cambios']))")
+  echo "Fuentes con datos nuevos: $NUEVOS"
+  if [ "$NUEVOS" = "0" ] && [ $FORZAR -eq 0 ]; then
+    echo "=== $(date '+%H:%M:%S') sin datos nuevos; no se publica"; exit 0
+  fi
 fi
 
 # 4. ETL + tests + build.

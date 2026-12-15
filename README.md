@@ -32,7 +32,7 @@ Corre en un Mac con IP chilena:
   de launchd los lunes a las 9:00 (requiere sesión de `npx wrangler login`).
 - `scripts/actualizar.sh` descarga, y solo si hay datos nuevos corre ETL, tests, build y
   `wrangler pages deploy`; luego sube a GitHub los manifest de las fuentes. Con `--forzar` publica
-  siempre. Deja un log por día en `logs/` y avisa con una notificación si algo falla.
+  siempre; con `--solo-sitio` publica cambios de código sin consultar las fuentes. Deja un log por día en `logs/` y avisa con una notificación si algo falla.
 
 En GitHub Actions solo queda la verificación del código (`.github/workflows/verificar.yml`).
 
