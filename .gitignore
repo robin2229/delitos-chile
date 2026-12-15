@@ -8,6 +8,7 @@ node_modules/
 # los manifest (trazabilidad: URL, fecha, sha256) y los LEEME.
 data/raw/*/20*/
 data/raw/ultimo_resumen.json
+data/raw/publicado.json
 
 # Salidas del ETL: se regeneran con `python etl/run_all.py` (son ~15 MB y cambian en cada corrida).
 data/processed/

@@ -6,13 +6,14 @@
 # Escritorio, que macOS no deja leer a las tareas programadas.
 #
 # Uso: scripts/actualizar.sh [--forzar | --solo-sitio]
-#   (sin opciones)  la corrida de los lunes: revisa las fuentes y publica solo si hay datos nuevos.
+#   (sin opciones)  la corrida de los lunes: revisa las fuentes y publica solo si hay datos sin publicar.
 #   --solo-sitio    para publicar cambios de código: no consulta las fuentes (unos 30 min menos) y usa
 #                   los datos que ya están en esta copia. Si el cambio agrega una fuente nueva, usar --forzar.
 #   --forzar        revisa las fuentes y publica aunque no haya datos nuevos.
 #
 # Si algo falla (fuente caída, test que no pasa) no se publica: el sitio queda como estaba
-# y aparece una notificación de macOS.
+# y aparece una notificación de macOS. Los datos descargados quedan pendientes y la corrida
+# siguiente los publica aunque las fuentes no hayan vuelto a cambiar (ver etl/download/publicado.py).
 set -euo pipefail
 
 RAIZ="$(cd "$(dirname "$0")/.." && pwd)"
@@ -55,15 +56,16 @@ git pull --rebase --autostash --quiet
 
 # 3. Descarga. data/raw/ persiste entre corridas: solo baja lo que cambió.
 if [ $SOLO_SITIO -eq 1 ]; then
-  NUEVOS=0
   echo "Solo el sitio: se usan los datos ya descargados."
 else
   .venv/bin/python etl/download/run_all.py
-  NUEVOS=$(.venv/bin/python -c "import json;print(len(json.load(open('data/raw/ultimo_resumen.json'))['cambios']))")
-  echo "Fuentes con datos nuevos: $NUEVOS"
-  if [ "$NUEVOS" = "0" ] && [ $FORZAR -eq 0 ]; then
-    echo "=== $(date '+%H:%M:%S') sin datos nuevos; no se publica"; exit 0
-  fi
+fi
+# Se compara con lo último publicado, no con la descarga anterior: así no se pierde lo que una corrida
+# fallida alcanzó a bajar.
+NUEVOS=$(.venv/bin/python etl/download/publicado.py contar)
+echo "Fuentes con datos sin publicar: $NUEVOS"
+if [ "$NUEVOS" = "0" ] && [ $FORZAR -eq 0 ] && [ $SOLO_SITIO -eq 0 ]; then
+  echo "=== $(date '+%H:%M:%S') sin datos nuevos; no se publica"; exit 0
 fi
 
 # 4. ETL + tests + build.
@@ -74,6 +76,7 @@ npm run build --prefix web --silent
 
 # 5. Publicar.
 npx --yes wrangler@4 pages deploy web/dist --project-name="$PROYECTO_CF" --branch=main --commit-dirty=true
+.venv/bin/python etl/download/publicado.py marcar
 
 # 6. Registrar en git qué versión de cada fuente quedó publicada.
 if [ "$NUEVOS" != "0" ]; then

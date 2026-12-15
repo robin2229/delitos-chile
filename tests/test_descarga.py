@@ -41,3 +41,17 @@ def test_tiene_local_exige_archivo_en_disco(tmp_path, monkeypatch):
     assert not m.tiene_local("a", "https://x/a?v=2")  # URL versionada distinta: hay que bajar
     ruta.unlink()
     assert not m.tiene_local("a", "https://x/a?v=1")  # CI: hay que bajarlo aunque la URL sea igual
+
+
+def test_datos_sin_publicar_siguen_pendientes(tmp_path, monkeypatch):
+    import publicado
+
+    monkeypatch.setattr(publicado, "PUBLICADO", tmp_path / "publicado.json")
+    datos = {"cead": {"casos": "a"}, "ine": {"enusc": "b"}}
+    monkeypatch.setattr(publicado, "huella", lambda: datos)
+    assert publicado.pendientes(datos, publicado.leer()) == ["cead", "ine"]  # nunca se ha publicado
+    publicado.marcar()
+    assert publicado.pendientes(datos, publicado.leer()) == []
+    nuevos = {**datos, "cead": {"casos": "a2"}}
+    for _ in range(2):  # la publicación falló: la semana siguiente sigue pendiente
+        assert publicado.pendientes(nuevos, publicado.leer()) == ["cead"]

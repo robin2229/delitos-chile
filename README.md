@@ -30,7 +30,7 @@ Corre en un Mac con IP chilena:
 
 - `scripts/instalar_actualizador.sh` clona el repo en `~/delitos-chile-auto` y programa una tarea
   de launchd los lunes a las 9:00 (requiere sesión de `npx wrangler login`).
-- `scripts/actualizar.sh` descarga, y solo si hay datos nuevos corre ETL, tests, build y
+- `scripts/actualizar.sh` descarga, y solo si hay datos sin publicar (aunque vengan de una corrida que falló) corre ETL, tests, build y
   `wrangler pages deploy`; luego sube a GitHub los manifest de las fuentes. Con `--forzar` publica
   siempre; con `--solo-sitio` publica cambios de código sin consultar las fuentes. Deja un log por día en `logs/` y avisa con una notificación si algo falla.
 
