@@ -8,6 +8,9 @@ import * as fmt from "./formato";
 import { descargarCsv, type Celda, type Exportador } from "./csv";
 import { anioDe, estimacion, indicador, NOMBRE_CALIDAD, valorUsable } from "./percepcion";
 import Mapa, { type Enfoque } from "./components/Mapa";
+import LimiteMapa from "./components/LimiteMapa";
+import TablaMapa from "./components/TablaMapa";
+import { hayWebGL } from "./webgl";
 import Buscador from "./components/Buscador";
 import Filtros from "./components/Filtros";
 import Leyenda, { coloresPorClase, entradasLeyenda, type Extra } from "./components/Leyenda";
@@ -82,6 +85,8 @@ function Tablero({ datos }: { datos: Datos }) {
   const exportar = useRef<Exportador | null>(null);
   const capturaMapa = useRef<(() => Promise<HTMLCanvasElement>) | null>(null);
   const [generando, setGenerando] = useState(false);
+  // Por qué no hay mapa (null: lo hay). Se revisa antes de crearlo; si falla después, avisa LimiteMapa.
+  const [sinMapa, setSinMapa] = useState<"webgl" | "error" | null>(() => (hayWebGL() ? null : "webgl"));
 
   // Estado ↔ URL (compartible). replaceState para no llenar el historial con cada filtro.
   useEffect(() => {
@@ -271,6 +276,36 @@ function Tablero({ datos }: { datos: Datos }) {
     );
   };
 
+  // ---- Sin mapa: los mismos valores en una tabla
+  const tablaMapa = () => (
+    <TablaMapa
+      motivo={sinMapa!}
+      titulo={enusc ? `${ind.nombre}, ${anioE}` : `${delitoNombre}, ${periodoTxt}`}
+      nota={enusc ? `Porcentaje de ${ind.unidad === "hogar" ? "hogares" : "personas"}. Encuesta ENUSC del INE, solo zonas urbanas.`
+        : "Tasa por 100.000 habitantes; variación respecto del mismo período del año anterior."}
+      nivel={estado.nivel}
+      regiones={cubo.regiones}
+      comunas={cubo.comunas}
+      regionDeComuna={cubo.region_de_comuna}
+      nombre={(cut) => nombres.get(cut)?.nombre ?? String(cut)}
+      columnas={enusc ? ["Porcentaje", "Intervalo", "Calidad"] : ["Casos", "Tasa", "Variación"]}
+      celdas={(cut) => {
+        if (enusc) {
+          const e = est(cut);
+          const v = valorUsable(e);
+          return !e || v === null ? ["sin datos", "", ""] : [fmt.porcentaje(v), fmt.intervalo(e[1], e[2]), NOMBRE_CALIDAD[e[3]]];
+        }
+        const v = valores.get(cut);
+        return v ? [fmt.entero(v.casos), fmt.tasa(v.tasa), fmt.pct(v.variacion)] : ["sin datos", "", ""];
+      }}
+      marca={(cut) => (rayado(cut) ? `menos de ${fmt.entero(POBLACION_PEQUENA)} habitantes` : null)}
+      seleccion={sel}
+      enfoque={enfoque}
+      visible={estado.vista === "mapa"}
+      onSeleccionar={(cut) => seleccionar(cut)}
+    />
+  );
+
   // ---- Descarga: en el mapa, la tabla de territorios del nivel visible; en las otras vistas, lo que registra cada una.
   const descargar = () => {
     let x: ReturnType<Exportador> | null = null;
@@ -322,7 +357,7 @@ function Tablero({ datos }: { datos: Datos }) {
           : `${delitoNombre} en ${estado.vista === "mapa" && lugar ? lugar : "Chile"}, ${periodoTxt}`;
 
   // Historia de Instagram: el mapa, o el gráfico de la vista. El ranking y "Acerca" no tienen una imagen que mostrar.
-  const conHistoria = estado.vista === "mapa" || estado.vista === "percepcion" || (estado.vista === "comparar" && estado.comparar.length > 0);
+  const conHistoria = (estado.vista === "mapa" && !sinMapa) || estado.vista === "percepcion" || (estado.vista === "comparar" && estado.comparar.length > 0);
   const historia = async () => {
     if (estado.vista !== "mapa") {
       const nodo = document.querySelector<HTMLElement>(".cuerpo-vista .descargable > div");
@@ -400,25 +435,31 @@ function Tablero({ datos }: { datos: Datos }) {
           onLugar={(cut) => (cut === 0 ? (seleccionar(null), setEnfoque((f) => ({ cut: 0, n: (f?.n ?? 0) + 1 }))) : seleccionar(cut, true))}
         />
         <div className="zona-mapa">
-          <Mapa
-            datos={datos}
-            nivel={estado.nivel}
-            tema={tema}
-            colores={coloresClase}
-            clase={claseDe}
-            atenuado={atenuado}
-            rayado={rayado}
-            capturar={capturaMapa}
-            tip={tip}
-            seleccion={sel}
-            enfoque={enfoque}
-            onSeleccionar={(cut) => seleccionar(cut)}
-          />
-          {leyenda}
-          <button type="button" className="boton-mapa-imagen" onClick={descargarMapa} disabled={generando}
-            title="Descarga el mapa como imagen PNG, con leyenda, fuente y crédito">
-            {generando ? "Generando…" : "Descargar imagen"}
-          </button>
+          {sinMapa ? tablaMapa() : (
+            <>
+              <LimiteMapa onFalla={() => setSinMapa("error")}>
+                <Mapa
+                  datos={datos}
+                  nivel={estado.nivel}
+                  tema={tema}
+                  colores={coloresClase}
+                  clase={claseDe}
+                  atenuado={atenuado}
+                  rayado={rayado}
+                  capturar={capturaMapa}
+                  tip={tip}
+                  seleccion={sel}
+                  enfoque={enfoque}
+                  onSeleccionar={(cut) => seleccionar(cut)}
+                />
+              </LimiteMapa>
+              {leyenda}
+              <button type="button" className="boton-mapa-imagen" onClick={descargarMapa} disabled={generando}
+                title="Descarga el mapa como imagen PNG, con leyenda, fuente y crédito">
+                {generando ? "Generando…" : "Descargar imagen"}
+              </button>
+            </>
+          )}
         </div>
         {ficha && <aside className="panel">{ficha}</aside>}
         <p className="visualmente-oculto" role="status">{ficha ? `Ficha de ${nombres.get(sel!)?.nombre ?? sel} abierta` : ""}</p>

@@ -68,6 +68,8 @@ export default function Mapa(p: PropsMapa) {
   const div = useRef<HTMLDivElement>(null);
   const mapa = useRef<MLMap | null>(null);
   const [listo, setListo] = useState(false);
+  const [fallo, setFallo] = useState<Error | null>(null);
+  if (fallo) throw fallo; // falló dentro de un evento del mapa: se pasa a LimiteMapa, que solo ve errores de React
   const [tip, setTip] = useState<{ x: number; y: number; cut: number } | null>(null);
   const hover = useRef<{ fuente: string; id: number } | null>(null);
   const ultimo = useRef(p);
@@ -88,7 +90,7 @@ export default function Mapa(p: PropsMapa) {
     });
     m.touchZoomRotate.disableRotation();
     m.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
-    m.on("load", () => {
+    const alCargar = () => {
       const d = ultimo.current.datos;
       m.addSource("comunas", { type: "geojson", data: d.comunasGeo, promoteId: "cut_comuna" });
       m.addSource("regiones", { type: "geojson", data: d.regionesGeo, promoteId: "cut_region" });
@@ -123,6 +125,13 @@ export default function Mapa(p: PropsMapa) {
       m.resize();
       if (!ultimo.current.enfoque) m.fitBounds(CHILE_CONTINENTAL, { padding: 24, duration: 0 });
       setListo(true);
+    };
+    m.on("load", () => {
+      try {
+        alCargar();
+      } catch (e) {
+        setFallo(e instanceof Error ? e : new Error(String(e)));
+      }
     });
     // La ficha abre y cierra un panel al lado: el lienzo debe seguir el tamaño del contenedor.
     // Si estaba oculto (se entró por otra vista), el encuadre se calculó sin tamaño: se rehace al mostrarse.
@@ -184,7 +193,9 @@ export default function Mapa(p: PropsMapa) {
       });
       m.triggerRepaint();
     });
+    const { capturar } = ultimo.current;
     return () => {
+      if (capturar) capturar.current = null;
       ro.disconnect();
       m.remove();
     };
